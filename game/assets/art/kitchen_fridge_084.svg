@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="350" viewBox="0 0 240 350">
+ <defs>
+  <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffefa"/><stop offset=".3" stop-color="#eaf3ed"/><stop offset=".75" stop-color="#d3deda"/><stop offset="1" stop-color="#a7b8b5"/></linearGradient>
+  <linearGradient id="side"><stop offset="0" stop-color="#a5b5b0"/><stop offset="1" stop-color="#718985"/></linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c7d4cc"/></linearGradient>
+  <linearGradient id="door" x1="0" x2=".95" y1="0" y2=".25"><stop offset="0" stop-color="#fbfffb"/><stop offset=".7" stop-color="#e7eee8"/><stop offset="1" stop-color="#cddbd3"/></linearGradient>
+  <linearGradient id="metal" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#607e7d"/><stop offset=".28" stop-color="#e5efef"/><stop offset=".52" stop-color="#8ea6a4"/><stop offset="1" stop-color="#526b6b"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#162721" stop-opacity=".28"/><stop offset="1" stop-color="#162721" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="122" cy="330" rx="103" ry="17" fill="url(#shadow)"/>
+ <!-- roof panel isometric -->
+ <path d="M32 67 L106 29 Q117 25 126 29 L205 68 L130 109Z" fill="url(#top)" stroke="#68817e" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M130 109 L205 68 L205 280 L131 320Z" fill="url(#side)" stroke="#556f6b" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M32 67 L130 109 L131 320 L32 273Z" fill="url(#front)" stroke="#66817d" stroke-width="5" stroke-linejoin="round"/>
+ <!-- upper compartment door -->
+ <path d="M39 78 L123 113 L123 204 L39 167Z" fill="url(#door)" stroke="#8ba3a0" stroke-width="2"/>
+ <path d="M39 176 L122 213 L122 313 L39 271Z" fill="url(#door)" stroke="#8aa2a0" stroke-width="2"/>
+ <path d="M39 167 L130 206 L206 168" fill="none" stroke="#718c88" stroke-width="6"/>
+ <path d="M40 175 L127 214" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+ <path d="M36 79 L36 272 M129 113 L130 321" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>
+ <!-- Handles on right part of front doors -->
+ <path d="M106 128 L106 169" stroke="#607a77" stroke-width="10" stroke-linecap="round"/>
+ <path d="M104 127 L104 165" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/>
+ <path d="M106 234 L106 275" stroke="#607a77" stroke-width="10" stroke-linecap="round"/>
+ <path d="M104 234 L104 273" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/>
+ <!-- Panels and soft highlights -->
+ <path d="M46 91 L52 94 L52 145" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+ <path d="M46 189 L52 193 L52 260" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
+ <path d="M138 111 L197 80 L197 177 L137 208" fill="#e2eeea" opacity=".25"/>
+ <path d="M138 217 L198 184 L198 276 L138 310" fill="#d8e2dd" opacity=".22"/>
+ <!-- small magnets, note and kitchen detail -->
+ <rect x="55" y="113" width="29" height="33" rx="2" fill="#fbe4a1" stroke="#b99a57" stroke-width="1.5" transform="skewY(25)"/>
+ <path d="M58 130 L76 130 M58 136 L70 136" stroke="#9c9e8b" stroke-width="1.5" transform="skewY(25)"/>
+ <circle cx="60" cy="124" r="4" fill="#db6261" transform="skewY(25)"/>
+ <circle cx="88" cy="188" r="3.5" fill="#6f9fc2"/>
+ <!-- feet -->
+ <path d="M41 273 L41 283 L56 290 L56 280Z M177 294 L177 306 L189 299 L189 286Z" fill="#52645e"/>
+</svg>

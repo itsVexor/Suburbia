@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "name": "Maxwell \u2022 auburn",
+  "outfit": {
+    "gender": 0,
+    "skin": 1,
+    "hair": 5,
+    "hairColor": 5,
+    "eye": 0,
+    "top": 0,
+    "pants": 1,
+    "shoes": 0
+  },
+  "anchor": [
+    192,
+    360
+  ],
+  "height": 328,
+  "clips": {
+    "idle": {
+      "fps": 8,
+      "views": {
+        "right": [
+          "assets/characters/0-1-5-5-0-0-1-0/idle/right/000.png"
+        ],
+        "front": [
+          "assets/characters/0-1-5-5-0-0-1-0/idle/front/000.png"
+        ],
+        "left": [
+          "assets/characters/0-1-5-5-0-0-1-0/idle/left/000.png"
+        ]
+      }
+    },
+    "walk": {
+      "fps": 8,
+      "views": {
+        "right": [
+          "assets/characters/0-1-5-5-0-0-1-0/walk/right/000.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/right/001.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/right/002.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/right/003.png"
+        ],
+        "front": [
+          "assets/characters/0-1-5-5-0-0-1-0/walk/front/000.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/front/001.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/front/002.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/front/003.png"
+        ],
+        "left": [
+          "assets/characters/0-1-5-5-0-0-1-0/walk/left/000.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/left/001.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/left/002.png",
+          "assets/characters/0-1-5-5-0-0-1-0/walk/left/003.png"
+        ]
+      }
+    },
+    "sit": {
+      "fps": 8,
+      "views": {
+        "right": [
+          "assets/characters/0-1-5-5-0-0-1-0/sit/right/000.png"
+        ],
+        "front": [
+          "assets/characters/0-1-5-5-0-0-1-0/sit/front/000.png"
+        ],
+        "left": [
+          "assets/characters/0-1-5-5-0-0-1-0/sit/left/000.png"
+        ]
+      },
+      "anchors": {
+        "right": [
+          [
+            191.35125732421875,
+            271.12147521972656
+          ]
+        ],
+        "front": [
+          [
+            192.0,
+            271.1604881286621
+          ]
+        ],
+        "left": [
+          [
+            192.64874267578125,
+            271.12147521972656
+          ]
+        ]
+      }
+    },
+    "cook": {
+      "fps": 8,
+      "views": {
+        "right": [
+          "assets/characters/0-1-5-5-0-0-1-0/cook/right/000.png",
+          "assets/characters/0-1-5-5-0-0-1-0/cook/right/001.png"
+        ],
+        "front": [
+          "assets/characters/0-1-5-5-0-0-1-0/cook/front/000.png",
+          "assets/characters/0-1-5-5-0-0-1-0/cook/front/001.png"
+        ],
+        "left": [
+          "assets/characters/0-1-5-5-0-0-1-0/cook/left/000.png",
+          "assets/characters/0-1-5-5-0-0-1-0/cook/left/001.png"
+        ]
+      }
+    }
+  },
+  "sleep": {
+    "path": "assets/characters/0-1-5-5-0-0-1-0/sleep/right/000.png",
+    "head": [
+      303.9008331298828,
+      207.76345825195312
+    ],
+    "foot": [
+      80.0991268157959,
+      176.23651885986328
+    ]
+  },
+  "thumb": "assets/characters/0-1-5-5-0-0-1-0/idle/right/000.png",
+  "newHair": true
+}

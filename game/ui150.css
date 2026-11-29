@@ -1,0 +1,5 @@
+/* Beta 150 — activity panel with a readable second line and stop target. */
+#activity119{width:274px;padding:8px 11px;background:linear-gradient(155deg,#fffefa 8%,#edf6fa 92%);border-color:#9bbfce;gap:11px}
+.activity119copy{gap:3px}.activity119copy small{font-size:8px;letter-spacing:1.6px}.activity119copy strong{font-size:11px;letter-spacing:.15px}
+#activityStage150{font-size:10px;line-height:1.25;color:#516c7a;overflow-wrap:anywhere}#activityTime119{font-size:15px;min-width:28px;text-align:right}#activityBar119{height:7px;margin-top:2px}#activityStop119{width:30px;height:32px;flex-shrink:0}
+@media (prefers-reduced-motion: reduce){#activity119 *{transition:none!important;animation:none!important}}

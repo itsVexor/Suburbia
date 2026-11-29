@@ -1,0 +1,8 @@
+/* Beta 159: classic cream and blue object actions. No changes to hit targets. */
+#objectMenu:has(.objectMenuChoice){background:linear-gradient(155deg,#fffdf0,#e4efed);border-color:#8eb4bc;box-shadow:0 5px 0 #658d98,0 12px 25px #263e4660}
+#objectMenu .objectMenuChoice{background:linear-gradient(#fffef8,#f2ecdc)!important;border-color:#c4c0a5!important;color:#4f5653;box-shadow:0 2px 0 #c6c4ac;grid-template-columns:38px minmax(0,1fr) 47px!important}
+#objectMenu .objectMenuChoice:hover:not(:disabled),#objectMenu .objectMenuChoice:focus-visible{background:linear-gradient(#fff8dc,#f2dfad)!important;border-color:#b9a06a!important;transform:none}
+#objectMenu .objectMenuChoice.edit159{background:linear-gradient(#f7fbfd,#e2edf0)!important;border-color:#a6bec6!important;box-shadow:0 2px 0 #b5cbd0}
+#objectMenu .objectMenuChoice:not(.edit159)+.edit159{margin-top:9px}
+#objectMenu .objectMenuChoice small{font-size:10px;color:#526f84;font-variant-numeric:tabular-nums}
+#objectMenu .objectMenuChoice:disabled{opacity:.62;cursor:default;transform:none}

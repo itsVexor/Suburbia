@@ -1,0 +1,20 @@
+/* Beta 122 — shared cinematic framing; artwork remains the original local assets. */
+#modalRoot .case68Film{background:radial-gradient(ellipse at 50% 40%,#293c4a,#101820 82%)!important;backdrop-filter:none}
+#modalRoot .case68Shot{width:88%;height:86%;border:1px solid #7894a3;border-radius:12px;isolation:isolate;box-shadow:0 12px 42px #000b;background-position:center;background-size:cover;animation:srShot122 .45s ease both}
+#modalRoot .case68Shot::before{content:"";position:absolute;inset:0;background-image:inherit;background-size:cover;background-position:center;pointer-events:none;z-index:-1;animation:srPan122 11s cubic-bezier(.15,.55,.3,1) both}
+#modalRoot .case68Shot::after{content:"";position:absolute;inset:0;pointer-events:none;border-top:24px solid #081019;border-bottom:24px solid #081019;box-sizing:border-box;z-index:0}
+#modalRoot .case68Shot .case68Bars{z-index:1;align-items:flex-start;text-align:left;padding:42px 52px 44px;background:linear-gradient(180deg,#07121a45 0%,transparent 34%,#08131bc7 60%,#08131bf7 95%);}
+#modalRoot .case68Bars>span{font:700 12px Verdana,sans-serif;letter-spacing:2px;color:#b9dbe9;text-shadow:0 1px 3px #000}
+#modalRoot .case68Bars h1{font:700 40px Georgia,serif;color:#fff4df;letter-spacing:.5px;margin:9px 0 7px;text-shadow:0 2px 6px #000;max-width:95%}
+#modalRoot .case68Bars p{font:16px/1.5 Verdana,sans-serif;max-width:720px;color:#eaf3f6;margin:0 0 10px;text-shadow:0 1px 3px #000}
+#modalRoot .case68Bars small{color:#c6dce7;font:700 12px Verdana,sans-serif;letter-spacing:1px;margin-bottom:12px}
+#modalRoot .case68Bars>div{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+#modalRoot .case68Bars button{min-height:38px;min-width:110px;border-radius:7px;box-shadow:0 3px 9px #0004}
+#modalRoot .case68Bars .btnBlue{background:#243e50;color:#edf8ff;border-color:#789bab}
+#modalRoot .case68Bars button:focus-visible,#modalRoot .storyVideoRetry122:focus-visible{outline:2px solid #f8d883;outline-offset:3px}
+.storyVideoRetry122{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);z-index:4;padding:15px 25px;border:1px solid #a1ccde;border-radius:8px;background:#22495e;color:#fff;font:bold 16px Verdana;cursor:pointer;box-shadow:0 4px 16px #0009}
+.storyVideoRetry122[hidden]{display:none}
+@keyframes srShot122{from{opacity:.55}to{opacity:1}}
+@keyframes srPan122{from{transform:scale(1.015) translate(0,0)}to{transform:scale(1.085) translate(-.5%,.35%)}}
+#modalRoot.quietCinema122 .case68Shot,#modalRoot.quietCinema122 .case68Shot::before{animation:none}
+@media(prefers-reduced-motion:reduce){#modalRoot .case68Shot,#modalRoot .case68Shot::before{animation:none}}

@@ -1,0 +1,17 @@
+/* Beta 123 — restrained botanical trim, non-overlapping HUD and compact controls. */
+#game #cameraControls.cameraControls{top:12px!important;right:11px!important;bottom:auto!important}
+#game #questBadge{top:73px;left:12px}
+#game #rendererInfo{display:none!important}
+/* A visit's return button has its own slot beside the options, below the meters. */
+#game #btnReturnHome.returnHome{top:64px;right:141px}
+#game:has(#cameraControls.collapsed112) #btnReturnHome.returnHome{right:60px}
+/* Decorative branches sit on the frame, never over the interactive button area. */
+#game #bottom .dockContent::before,#game #bottom .dockActions::after{
+ display:block!important;content:"";position:absolute;top:-15px;bottom:auto;pointer-events:none;width:62px;height:22px;
+ background:url('assets/ui/dock_sprig123.svg') center/contain no-repeat;z-index:3;filter:drop-shadow(0 1px 1px #334e3c60);opacity:.94;
+}
+#game #bottom .dockContent::before{left:-8px;transform:none}
+#game #bottom .dockActions::after{right:-8px;transform:scaleX(-1)}
+#game #bottom .dockContent,#game #bottom .dockActions{border-radius:9px!important}
+#game.christmas110 #bottom .dockContent::before,#game.christmas110 #bottom .dockActions::after{filter:drop-shadow(0 -1px 0 #f3fbff) drop-shadow(0 1px 1px #334e3c50)}
+#game #hud{right:140px!important}

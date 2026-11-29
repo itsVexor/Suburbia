@@ -1,0 +1,15 @@
+/* Beta 139 — compact, non-interactive notification stack and visible quest count. */
+#toastStack139{position:absolute;top:63px;left:50%;transform:translateX(-50%);z-index:26;display:flex;flex-direction:column;align-items:center;gap:5px;width:max-content;max-width:570px;pointer-events:none}
+#toastStack139:has(#toast.hidden){display:none}
+#game #toastStack139 #toast.toast{position:relative;inset:auto;transform:none;max-width:100%;padding:9px 16px!important;pointer-events:none;overflow-wrap:anywhere;box-shadow:0 3px 8px #18394a55!important}
+#toastPrevious139{max-width:100%;padding:5px 12px;border:1px solid #9dbbc7;border-radius:7px;background:#eff7faed;color:#335d70;font:600 10px/1.35 Verdana;text-align:center;box-shadow:0 2px 6px #19394733;overflow-wrap:anywhere}
+#toastPrevious139[hidden]{display:none}
+#game:has(#modalRoot .overlay) #toastStack139{top:9px;z-index:95}
+#game:has(.finale79) #toastStack139{display:none}
+#game #bottom #questHint{position:relative}
+#game #questCount139{position:absolute;right:5px;top:3px;color:#32647b;font:bold 9px/12px Verdana;letter-spacing:0;border-radius:4px;padding:0 3px;background:#d9eef5;min-width:24px;text-align:center}
+#game #questCount139[hidden]{display:none}
+#game #questHint:has(#questCount139:not([hidden])) #questName{padding-right:34px}
+#game #questProgress{height:3px;bottom:2px;left:6px;right:6px;background:#d2e3eb}
+#game #questProgress:after{background:linear-gradient(90deg,#4f8ba7,#8ec6d8)}
+@media(prefers-reduced-motion:reduce){#questProgress:after{transition:none!important}}

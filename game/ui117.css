@@ -1,0 +1,20 @@
+/* Beta 117 — restrained, classic blue and warm paper; no new game systems. */
+#modalRoot .npcBubble{background:linear-gradient(155deg,#fffefa,#f5f8f6)!important;border-color:#94bfcd!important;box-shadow:0 6px 0 #668b9c,0 13px 22px #19374650,inset 0 0 0 2px #fff!important;padding:24px 28px!important;color:#35546b!important}
+#modalRoot .npcBubble:before{background:#fffefa!important;border-color:#94bfcd!important}
+#modalRoot .npcBubble h2{color:#2e617d!important;font-family:Georgia,serif!important;border-bottom:1px solid #c5dce3;padding-bottom:10px}
+#modalRoot .npcBubble p{color:#354e60!important;font-size:15px!important;line-height:1.55!important}
+#modalRoot .dialogEyebrow54{color:#527d93!important;letter-spacing:1.2px}
+#modalRoot .dialogTask54{background:#e7f2f7!important;border:1px solid #adcedc!important;border-left:4px solid #639bb7!important;color:#315b71!important}
+#modalRoot .npcBubble .dialogButtons{gap:9px!important}
+#modalRoot .npcBubble .btnBlue{background:linear-gradient(#fff,#d8ecf5)!important;color:#315e76!important;border-color:#8eb6cb!important;box-shadow:0 2px #6b9db980!important}
+#game #toast.toast{background:linear-gradient(160deg,#fff,#e8f4fa)!important;color:#254d64!important;border:1px solid #92b7cc!important;border-left:5px solid #548caf!important;border-radius:10px!important;box-shadow:0 5px 15px #1a384c42!important;line-height:1.4!important;font-size:13px!important}
+#objectMenu{background:linear-gradient(#f6fbfd,#d8eaf3)!important;border-color:#81afc6!important;box-shadow:0 4px #537f97,0 10px 24px #172f4550!important;max-height:440px;overflow:auto;overscroll-behavior:contain}
+#objectMenu .objectMenuTitle{color:#2b5670!important;border-color:#aecbd9!important;line-height:1.25!important}
+#objectMenu .objectMenuChoice{background:linear-gradient(#fff,#ecf5fa)!important;border-color:#adc9d7!important;color:#2c4d62!important;min-height:43px}
+#objectMenu .objectMenuChoice:hover{background:#d6eaf5!important;border-color:#78a9c2!important;transform:none!important}
+#objectMenu .objectMenuChoice small{color:#43697f!important}
+#modalRoot .shopV2 .shopFilters54{gap:7px;align-items:center;color:#36576a!important}
+#modalRoot .shopV2 .productTitle{white-space:normal!important;line-height:1.13!important;max-width:100%!important;min-height:24px;display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;font-size:10px!important}
+#modalRoot .shopV2 .productArt .modelAngle22{background:linear-gradient(#fff,#dbedf5)!important;border-color:#8cb5c9!important;color:#2d5b75!important}
+#modalRoot .shopV2 .product button.cannotAfford{opacity:.68!important}
+@media(prefers-reduced-motion:reduce){#objectMenu,#objectMenu *,#toast{animation:none!important;transition:none!important}}

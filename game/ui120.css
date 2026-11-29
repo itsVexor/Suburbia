@@ -1,0 +1,13 @@
+/* Beta 120 — neighborhood visits, consistent with the blue interface. */
+#game.visiting120 #bottom button:disabled{opacity:.42;filter:saturate(.55);cursor:not-allowed;pointer-events:none;transform:none}
+#game #btnReturnHome.returnHome{right:18px;top:82px;display:flex;align-items:center;gap:7px;z-index:31;padding:7px 10px;border:1px solid #91b9cd;border-radius:8px;background:linear-gradient(#f7fcff,#cfe7f3);color:#315a74;font:bold 10px Verdana;text-shadow:none;box-shadow:0 3px #668da4,0 5px 12px #20384940}
+#game #btnReturnHome.hidden{display:none!important}
+#game #btnReturnHome:focus-visible{outline:2px solid #266f9e;outline-offset:3px}
+#game:has(#modalRoot .overlay) #btnReturnHome{pointer-events:none;visibility:hidden}
+#game .travelCard{background:linear-gradient(150deg,#fffefa,#e1edf4)!important;border-color:#a1c2d2!important;box-shadow:0 8px #64899d,0 14px 28px #182f22a0!important;color:#325a70}
+#game .travelPath{background:linear-gradient(#f5f8ee 55%,#c7ddc7 55%,#9fbf9c)!important}
+#modalRoot .map87Header,#modalRoot .map87Footer{background:linear-gradient(#fffefa,#e4f0f5)!important;border-color:#a3c4d5!important}
+#modalRoot .map87Header h1,#modalRoot .map87Footer b{color:#315c74!important}
+#modalRoot .map87Header p,#modalRoot .map87Footer span{color:#517386!important}
+#modalRoot .map87Footer .btnGreen{background:linear-gradient(#f5fbff,#c4dfec)!important;border-color:#8eb4c9!important;color:#315b74!important;text-shadow:none!important}
+@media(max-width:850px){#game #btnReturnHome.returnHome{right:7px;top:74px;padding:5px 7px;font-size:9px}}

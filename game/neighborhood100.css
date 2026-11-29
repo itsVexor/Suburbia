@@ -1,0 +1,21 @@
+/* Warm cream, muted rose and marine blue: Facebook-era neighborhood card. */
+.visit100Overlay{background:rgba(30,40,43,.54);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;}
+.visit100Panel{width:min(920px,92%);color:#445761;background:#f8eedc;border:2px solid #bca47d;border-radius:20px;box-shadow:0 12px 38px #1f303a66,inset 0 0 0 4px #fff9ee;overflow:hidden;font-family:Georgia,serif;animation:visit100appear .32s ease-out;}
+.visit100Panel header{background:linear-gradient(180deg,#517e87,#3f6875);color:#fff3dd;display:flex;align-items:center;justify-content:space-between;padding:15px 20px;letter-spacing:1.6px;font-weight:bold;}
+.visit100Panel header .btnRed{position:static;flex:none;}
+.visit100body{display:grid;grid-template-columns:145px minmax(0,1fr) 248px;align-items:center;gap:20px;padding:26px 23px;}
+.visit100portrait{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border-right:1px solid #d5c6a9;padding-right:10px;}
+.visit100portrait img{width:128px;height:176px;object-fit:contain;filter:drop-shadow(0 5px 5px #8d795c38);}
+.visit100portrait span,.visit100kicker{font:700 11px Arial,sans-serif;letter-spacing:1.6px;color:#a86a54;}
+.visit100story h1{font-size:29px;line-height:1.07;color:#385963;margin:8px 0 12px;}
+.visit100story p{font-size:16px;line-height:1.5;margin:0 0 18px;}
+.visit100choices{display:grid;gap:8px;}
+.visit100choices button{padding:10px 12px;text-align:left;background:linear-gradient(#fffdf5,#f0e3c9);border:1px solid #c1a982;border-radius:9px;color:#385963;box-shadow:0 2px 0 #b8a38266;cursor:pointer;transition:background .15s,transform .15s;font-family:Georgia,serif;}
+.visit100choices button:hover,.visit100choices button:focus-visible{background:#e2eef0;transform:translateY(-1px);outline:2px solid #7197a0;}
+.visit100choices b{font-size:15px;display:block;}.visit100choices small{font:11px/1.3 Arial,sans-serif;color:#796e5b;display:block;margin-top:3px;}
+.visit100print{background:#fffaf0;border:1px solid #d1bc9a;padding:10px 10px 14px;box-shadow:0 5px 13px #83694d38;transform:rotate(2deg);text-align:center;align-self:center;}
+.visit100photo{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#e8d8ba;}.visit100print b{display:block;margin-top:10px;font:italic 20px Georgia,serif;color:#526c76;}.visit100print small{color:#987c5d;font-size:12px;}
+.visit100Panel footer{display:flex;justify-content:space-between;align-items:center;padding:11px 22px;background:#eadcc3;border-top:1px solid #d7c3a4;font:12px Arial,sans-serif;color:#796b57;}
+@keyframes visit100appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.visit100Panel{animation:none}.visit100choices button{transition:none}}
+@media(max-width:850px){.visit100body{grid-template-columns:105px minmax(0,1fr) 190px;gap:12px;padding:20px 14px}.visit100portrait img{width:95px;height:132px}.visit100story h1{font-size:24px}.visit100story p{font-size:14px}}

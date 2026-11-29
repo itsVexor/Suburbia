@@ -86,22 +86,43 @@ window.SRRenderedAvatar=(()=>{
   const arm=(ex,ey,points)=>({ex,ey,points,len:Math.max(...points.map(p=>p[1]))-ey});
   const arms=female?(front?[arm(159,162,[[153,161],[168,161],[165,180],[160,195],[155,200],[154,190]]),arm(223,162,[[216,161],[230,161],[230,196],[228,214],[224,205],[222,188]])]:[arm(159,160,[[153,159],[168,159],[166,175],[160,188],[154,192],[154,181]]),arm(224,160,[[216,159],[230,159],[229,181],[228,190],[222,180],[219,171]])]):(front?[arm(152,170,[[144,169],[158,169],[155,188],[155,202],[161,217],[158,222],[151,213],[150,229],[145,225],[144,203]]),arm(232,170,[[225,169],[239,169],[238,198],[236,215],[230,230],[226,226],[229,212],[221,221],[220,217],[226,202]])]:[arm(151,168,[[144,167],[159,167],[158,181],[155,195],[155,207],[158,222],[159,231],[155,231],[150,221],[146,206],[144,188]]),arm(232,168,[[225,167],[240,167],[239,192],[237,208],[232,221],[228,231],[224,229],[226,218],[229,203],[226,190]])]);
   const k=.136*s*720/f.p.height,anchor=f.p.anchor||[192,360],sign=target.rim.x<x?-1:1;
-  const lean=-sign*(.23+.022*Math.sin(clock*3.2))*target.engage,width=1-.12*target.engage;
+  const lean=-sign*(target.single334?.10:(.23+.022*Math.sin(clock*3.2)))*target.engage,width=1-(target.single334?.035:.12)*target.engage;
   const near=sign>0?1:0,grips=target.grips.slice().sort((a,b)=>a.x-b.x);
   const trace=pts=>{c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.closePath();};
   const body=(top,bottom)=>{c.save();c.beginPath();c.rect(0,top,384,bottom-top);c.clip();c.beginPath();c.rect(0,0,384,384);for(const A of arms)trace(A.points);c.clip('evenodd');c.drawImage(f.img,0,0);c.restore();};
   c.save();c.fillStyle='rgba(12,22,19,.17)';c.beginPath();c.ellipse(x,y,15*s,4*s,0,0,Math.PI*2);c.fill();
   c.translate(x,y);c.scale(k,k);c.translate(-anchor[0],-anchor[1]);body(hip+1,384);
   c.save();c.transform(width,0,lean,1,(1-width)*anchor[0]-lean*hip,0);
-  const armDraw=(A,i)=>{const {ex,ey,len,points}=A,G=grips[i];
-   const gy=anchor[1]+(G.y-y)/k,gx=anchor[0]+((G.x-x)/k-lean*(gy-hip))/width,blend=target.engage;
+  const armDraw=(A,i)=>{const {ex,ey,len,points}=A,G=target.single334?target.grip334:grips[i];
+   const gy=anchor[1]+(G.y-y)/k,gx=anchor[0]+((G.x-x)/k-lean*(gy-hip))/width,blend=target.single334&&i!==near?0:target.engage;
    const dx=(gx-ex)*blend,dy=(gy-ey)*blend+len*(1-blend),length=Math.max(len*.45,Math.min(len*1.10,Math.hypot(dx,dy)));
+   if(target.single334&&i===near){const d=Math.hypot(dx,dy)||1,gy=ey+dy/d*length*.88,gx=ex+dx/d*length*.88;target.actual334={x:x+k*(width*(gx-anchor[0])+lean*(gy-hip)),y:y+k*(gy-anchor[1])};}
    c.save();c.translate(ex,ey);c.rotate(Math.atan2(-dx,dy));c.scale(1,length/len);c.translate(-ex,-ey);c.beginPath();trace(points);c.clip();c.drawImage(f.img,0,0);c.restore();};
   if(!front)armDraw(arms[1-near],1-near);
   body(0,hip+1);
   if(front)armDraw(arms[1-near],1-near);
   armDraw(arms[near],near);
   c.restore();c.restore();return true;
+ }
+ // Beta340: cutout articulation of the visible forearm from the original sprite.
+ // Coordinates measured on the six verified 384px idle sprite families.
+ function socialArm340(c,a,x,y,s,sign,target,engage){
+  const f=frame(a,'idle','left',0);if(!f||f.view!=='left'||f.img.naturalWidth!==384)return null;
+  const path=f.clip.views.left[0];let profile=null;
+  if(/0-1-(0-3-0-0-1-0|5-5-0-0-1-0)\/idle/.test(path))profile={pivot:[237,166],hand:[261,201],poly:[[230,160],[242,159],[259,181],[268,190],[272,205],[266,210],[259,204],[252,188]]};
+  else if(path.includes('kurt233/idle'))profile={pivot:[237,167],hand:[261,202],poly:[[229,159],[241,158],[258,181],[268,190],[273,207],[266,211],[259,203],[251,188]]};
+  else if(path.includes('beta64_female/idle85'))profile={pivot:[225,163],hand:[229,197],poly:[[220,159],[231,159],[233,183],[237,198],[232,205],[226,201],[223,184]]};
+  else if(path.includes('natalie33/idle'))profile={pivot:[225,166],hand:[231,199],poly:[[220,161],[231,160],[233,185],[237,200],[232,207],[227,202],[223,184]]};
+  else if(path.includes('1-1-6-0-1-9-5-3-0/beta18/idle'))profile={pivot:[229,164],hand:[232,193],poly:[[223,158],[234,159],[236,185],[238,196],[233,204],[228,198],[225,183]]};
+  if(!profile)return null;
+  const {pivot:[ex,ey],hand:[hx,hy],poly}=profile,k=.136*s*720/f.p.height,[ax,ay]=f.p.anchor,amt=Math.max(0,Math.min(1,engage));
+  const tx=ax+(target.x-x)/(k*sign),ty=ay+(target.y-y)/k,angle0=Math.atan2(hy-ey,hx-ex),wanted=Math.atan2(ty-ey,tx-ex);
+  let delta=Math.atan2(Math.sin(wanted-angle0),Math.cos(wanted-angle0));delta=Math.max(-2.85,Math.min(2.85,delta))*amt;
+  const trace=()=>{c.moveTo(...poly[0]);for(const p of poly.slice(1))c.lineTo(...p);c.closePath();};
+  c.save();c.fillStyle='rgba(12,22,19,.17)';c.beginPath();c.ellipse(x,y,15*s,4*s,0,0,Math.PI*2);c.fill();c.translate(x,y);c.scale(k*sign,k);c.translate(-ax,-ay);
+  c.save();c.beginPath();c.rect(0,0,384,384);trace();c.clip('evenodd');c.drawImage(f.img,0,0);c.restore();
+  c.save();c.translate(ex,ey);c.rotate(delta);c.translate(-ex,-ey);c.beginPath();trace();c.clip();c.drawImage(f.img,0,0);c.restore();
+  c.restore();const u=hx-ex,v=hy-ey;return {x:x+sign*k*(ex+u*Math.cos(delta)-v*Math.sin(delta)-ax),y:y+k*(ey+u*Math.sin(delta)+v*Math.cos(delta)-ay)};
  }
  function actionGrip(a,view,clock,s=1.13,pose='cook',phase=null){const f=frame(a,pose,view,clock,phase);if(!f)return null;const q=f.clip.grips?.[f.view]?.[f.ix]||(f.clip===f.p.clips.cook?f.p.actionGrip25?.[f.view]?.[f.ix]:null);if(!q)return null;const [ax,ay]=f.p.anchor;const k=720/f.p.height*.136*s;return {x:(q[0]-ax)*k,y:(q[1]-ay)*k};}
  function dualGrip58(a,view,clock,s=1.13){const f=frame(a,'clank',view,clock);const points=f?.clip?.dualGrips?.[f.view]?.[f.ix];if(!points)return null;const [ax,ay]=f.p.anchor,k=720/f.p.height*.136*s;return points.map(([x,y])=>({x:(x-ax)*k,y:(y-ay)*k}));}
@@ -136,5 +157,5 @@ window.SRRenderedAvatar=(()=>{
   if(lift>.16&&lift<.91){const ang=-.05+lift*2.02,dx=0,dy=female?48:53;const hx=elbow[0]-192+dx*Math.cos(ang)-dy*Math.sin(ang),hy=elbow[1]-hip-18+dx*Math.sin(ang)+dy*Math.cos(ang);c.save();c.translate(hx,hy);c.rotate(ang);c.fillStyle='#e6bb77';c.strokeStyle='#aa7542';c.lineWidth=1.5;c.beginPath();c.moveTo(-7,-5);c.lineTo(6,-6);c.lineTo(0,5);c.closePath();c.fill();c.stroke();c.restore();}
   c.restore();return true;
  }
- return {groundPicnic244,preloadPose,faceCloseup,draw,rearMeal,sideMeal186,rearCook134,sinkWork155,actionGrip,dualGrip58,detail,warm,stats:()=>({requested:images.size,warmed:warmed.size,sequenceLoads:sequenceLoads80,pending:pending266.size,queued:queue266.size,estimatedDecodedBytes:total266,failed:failed266.size,loaded:[...images.values()].filter(i=>i.complete&&i.naturalWidth).length}),frameCount:(a,pose,view)=>packs.get(key(a))?.clips?.[pose]?.views?.[view]?.length||0,hasDetail:a=>!!packs.get(key(a))?.detail10?.views?.right,sleep,portrait,thumb,status,key,packCount:(window.SR_RENDERED_PACKS||[]).length,has:a=>packs.has(key(a)),hasPose:(a,pose)=>!!packs.get(key(a))?.clips?.[pose]};
+ return {socialArm340,groundPicnic244,preloadPose,faceCloseup,draw,rearMeal,sideMeal186,rearCook134,sinkWork155,actionGrip,dualGrip58,detail,warm,stats:()=>({requested:images.size,warmed:warmed.size,sequenceLoads:sequenceLoads80,pending:pending266.size,queued:queue266.size,estimatedDecodedBytes:total266,failed:failed266.size,loaded:[...images.values()].filter(i=>i.complete&&i.naturalWidth).length}),frameCount:(a,pose,view)=>packs.get(key(a))?.clips?.[pose]?.views?.[view]?.length||0,hasDetail:a=>!!packs.get(key(a))?.detail10?.views?.right,sleep,portrait,thumb,status,key,packCount:(window.SR_RENDERED_PACKS||[]).length,has:a=>packs.has(key(a)),hasPose:(a,pose)=>!!packs.get(key(a))?.clips?.[pose]};
 })();

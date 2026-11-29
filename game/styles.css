@@ -1530,3 +1530,33 @@
 .travelScreen:not(.hidden) .travelCard{animation:travelIn282 .25s ease-out both}
 @keyframes travelIn282{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.travelScreen{transition:none}.travelScreen:not(.hidden) .travelCard{animation:none}}
+
+/* Beta 337: paired player silhouettes share a fixed canvas and foot anchor. */
+.dialog275-actor[data-actor="you"] .dialog337-idle,.dialog275-actor[data-actor="you"] .dialog337-talk{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transition:opacity .12s ease;filter:none;}
+.dialog275-actor[data-actor="you"] .dialog337-talk{opacity:0;}
+[data-speaker="player"] > .dialog275-player[data-actor="you"] .dialog337-talk{opacity:1;}
+[data-speaker="player"] > .dialog275-player[data-actor="you"] .dialog337-idle{opacity:0;}
+@media(prefers-reduced-motion:reduce){.dialog275-actor[data-actor="you"] img{transition:none!important}}
+
+/* Beta 338 — the player gestures toward the conversation, with identical foot anchor in either pose. */
+.dialog275-player[data-actor="you"] .dialog337-idle,.dialog275-player[data-actor="you"] .dialog337-talk{transform:scaleX(-1);}
+.dialog275-stage[data-speaker] .dialog275-player[data-actor="you"]{transform:none;transition:opacity .2s ease,filter .2s ease;animation:none;}
+.dialog275-stage[data-speaker=npc] .dialog275-player[data-actor="you"]{filter:brightness(.85);opacity:.88;}
+.morningReply338 .morningCard326 button{pointer-events:none;opacity:.65;}
+@media(prefers-reduced-motion:reduce){.dialog275-stage[data-speaker] .dialog275-player[data-actor="you"]{transition:none;}}
+
+/* Beta 341 – bartender card menu */
+#clubPanel236.clubBarMenu341{background:linear-gradient(160deg,#fff8e6,#eee3cf);color:#354b43;border:2px solid #d5b87e;max-width:min(36%,290px);width:260px;max-height:66%;overflow:auto;top:17%;box-sizing:border-box;box-shadow:0 6px 20px #182b3070}#clubPanel236.clubBarMenu341 small{color:#7b653f}#clubPanel236 .clubGreeting341{font:14px/1.35 Georgia,serif;margin:8px 0;color:#3b4e47}#clubPanel236 .clubDrinks341{display:grid;grid-template-columns:1fr 1fr;gap:6px}#clubPanel236 .clubDrinks341 button{display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:84px;border:1px solid #c8b687;border-radius:8px;background:#fff9eb;color:#345249;padding:5px;font:700 11px Arial;line-height:1.2}#clubPanel236 .clubDrinks341 button:disabled{opacity:.5}#clubPanel236 .clubDrinks341 img{height:56px;width:100%;object-fit:contain}#clubPanel236 .clubDrinks341 small{margin-top:3px;font-size:9px;letter-spacing:0} @media(max-width:650px){#clubPanel236.clubBarMenu341{max-width:45%;width:210px;top:13%;max-height:72%;padding:7px}#clubPanel236 .clubDrinks341 img{height:40px}#clubPanel236 .clubDrinks341 button{min-height:65px}}
+
+/* Beta 342 – Velvet Room UI, scoped to club */
+#clubPanel236{border:1px solid #c5a374;border-radius:12px;box-shadow:0 6px 18px #211b2c70;background:linear-gradient(145deg,#392c40ef,#211f34ee);color:#fff3dc}#clubPanel236 .clubSocial236 button{border:1px solid #9a7a90;border-radius:7px;background:linear-gradient(#725268,#4d364d);color:#fff6e2}#clubPanel236 .clubSocial236 button:focus-visible{outline:2px solid #ffd08a;outline-offset:2px}#clubPanel236.clubBarMenu341 .clubDrinks341 button{background:linear-gradient(#fffaf0,#f0e2cc);color:#345249;border-color:#c8b687}#clubPanel236.clubBarMenu341 .clubDrinks341 button:hover:not(:disabled){border-color:#a47c40;box-shadow:0 0 0 1px #e9c37d} 
+
+/* Beta 371: quiet anticipation and seasonal field-location panels. */
+#winterLabel106.coming371{background:#374e57;color:#fff4d9;border:1px solid #d6bd82;border-radius:4px;padding:4px 2px;letter-spacing:.25px}
+#game.christmas110 #stationPanel362,#game.christmas110 .stationCard362{background:linear-gradient(145deg,#f9fcff,#e3edf0);border-color:#a9c5cd;color:#304d5b}
+#game.christmas110 #stationPanel362 small,#game.christmas110 .stationCard362 small{color:#54717c}
+#game.christmas110 #stationPanel362 details{background:#fff9;border-color:#aec6ce}
+#game.christmas110 #stationPanel362 h3{border-color:#aec6ce}
+
+/* Beta 372: case progress and accessible objective focus, classic palette. */
+.stationProgress372{height:8px;margin:6px 0 11px;border:1px solid #9faea6;border-radius:6px;background:#d6ded9;overflow:hidden}.stationProgress372 i{display:block;height:100%;background:linear-gradient(90deg,#6f9781,#87b6a0);border-radius:5px}.stationMoving372{font-weight:bold;color:#315d77}.questFocus372{outline:3px solid #d6a64d!important;outline-offset:2px!important;box-shadow:0 0 0 4px #fff3bd9e!important}#game.christmas110 .stationProgress372{background:#d7e6ea;border-color:#a9c5cd}#game.christmas110 .stationProgress372 i{background:linear-gradient(90deg,#527c91,#81b3c2)}.stationCard362 p{overflow-wrap:anywhere}.stationCard362 small{line-height:1.45}

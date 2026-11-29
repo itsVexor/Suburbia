@@ -1,0 +1,489 @@
+/* Beta 300 – approved white enamel frame, existing live controls. */
+#game #bottom.legacyDock{left:16px!important;right:16px!important;bottom:8px!important;height:66px!important;padding:0 31px 7px!important;gap:12px!important;align-items:flex-end!important;justify-content:space-between!important;box-sizing:border-box;isolation:isolate}
+#game #bottom .hudFrame300{position:absolute;inset:auto 0 0;height:88px;background:url('assets/ui/dock300.webp') center bottom/100% 100% no-repeat;z-index:-1;pointer-events:none}
+#game #bottom .dockContent,#game #bottom .dockActions{transform:none!important;box-shadow:none!important;border:0!important;background:transparent!important;padding:0!important;border-radius:0!important;align-self:flex-end;height:52px!important}
+#game #bottom .dockContent{flex:1 1 0;min-width:0;gap:5px}
+#game #bottom .dockContent::before,#game #bottom .dockActions::after{display:none!important}
+#game #bottom .dockQuick{flex:1;min-width:0;gap:4px;height:52px!important}
+#game #bottom .dockSocial{flex:none;gap:4px;height:52px!important}
+#game #bottom .dockActions{flex:0 0 254px;width:254px!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#game #bottom :is(.dockQuickAction,.dockVisitFriend,.dockFriendSlot),#game #bottom #btnPhone73,#game #bottom .dockActions button{box-sizing:border-box;min-width:0!important;width:54px!important;height:52px!important;flex-shrink:0;border:1px solid #91adc3!important;border-radius:7px!important;background:linear-gradient(#fff 0%,#f8fbff 48%,#deebf6 100%)!important;color:#224c68!important;box-shadow:inset 0 1px 0 #fff,0 1px 1px #365b7940!important;font:700 9px/1.12 Verdana,sans-serif!important;padding:3px 1px!important;gap:3px;transition:background .12s,box-shadow .12s!important;text-shadow:none!important}
+#game #bottom .dockActions button{width:100%!important;font-size:9px!important}
+#game #bottom .dockQuickAction img,#game #bottom .dockActions img,#game #bottom .dockFriendSlot img,#game #bottom #dockPlayerAvatar{width:28px;height:28px;object-fit:contain}
+#game #bottom .dockFriendSlot span{font-size:8px!important;max-width:51px}
+#game #bottom #btnPhone73 svg{height:28px;width:23px}
+#game #bottom .dockQuick #questHint{flex:1 1 0!important;min-width:0!important;max-width:none!important;width:auto!important;height:52px!important;box-sizing:border-box;padding:5px 8px 7px!important;background:#fff!important;border:1px solid #9db8ce!important;border-radius:7px!important;overflow:hidden;white-space:normal!important}
+#game #bottom #questName{font-size:11px!important;color:#1f4e70!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game #bottom #questAction{font-size:10px!important;line-height:12px!important;max-height:24px!important;-webkit-line-clamp:2;color:#23455f!important;margin-top:3px!important}
+#game #bottom #questHint.episodeReady300{border:2px solid #c9a14b!important;background:linear-gradient(#fff,#fff9e6)!important}
+#game #bottom #btnRooms.episodeReady300{background:linear-gradient(#fff9cf,#efd078)!important;border-color:#bc8b2f!important;color:#684a16!important;box-shadow:0 0 0 2px #fff3ac!important}
+#game #bottom #btnRooms.episodeReady300::after{content:'!';position:absolute;right:-4px;top:-7px;background:#a94924;color:white;border:2px solid white;border-radius:50%;width:17px;height:17px;display:grid;place-items:center;font:bold 11px Verdana;pointer-events:none}
+#game #bottom #btnRooms{position:relative}
+@media (hover:hover){#game #bottom button:not(:disabled):hover{background:linear-gradient(#fff,#cfebfa)!important;box-shadow:0 0 0 2px #9dc9e7!important}}
+#game #bottom button:not(:disabled):active{box-shadow:inset 0 2px 4px #33577755!important}
+#game #bottom button:focus-visible{outline:2px solid #bf8d28!important;outline-offset:2px}
+#game #bottom button:disabled{opacity:.5;pointer-events:none}
+#game.christmas110 #bottom .hudFrame300{filter:drop-shadow(0 -1px 0 #f6fdff)}
+/* Story / Rooms: keep the original action nodes and delegated handlers. */
+#modalRoot .rooms300{width:700px;max-width:91%;max-height:88%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:22px 26px;background:linear-gradient(#fff,#edf5fa)!important;border:2px solid #8eafc5!important;border-radius:14px;box-shadow:0 7px 22px #19324445}
+#modalRoot .rooms300>h1{font:700 27px/1.2 Georgia,serif;color:#285874;text-align:center;margin:0 0 15px}
+#modalRoot .roomsLead300{background:#fff;border:1px solid #b2c8da;border-left:5px solid #81a5bf;border-radius:10px;padding:16px 18px;margin-bottom:12px;text-align:left}
+#modalRoot .roomsLead300>small{font:700 11px/1.2 Verdana;color:#597c95;letter-spacing:1px}
+#modalRoot .roomsLead300 h2{font:700 23px/1.2 Georgia,serif;color:#234b68;margin:7px 0}
+#modalRoot .roomsLead300 p{font:14px/1.45 Verdana;color:#37536a;margin:6px 0 13px}
+#modalRoot .roomsPrimary300{display:block;width:100%;min-height:44px;font-size:14px;white-space:normal;padding:11px 15px;border-radius:7px;background:linear-gradient(#edf8c8,#92b756)!important;border:1px solid #678d39!important;color:#233f1c!important;box-shadow:inset 0 1px white,0 2px 0 #698c45!important}
+#modalRoot .roomsDetails300{padding:10px 13px;border-radius:8px;background:#f8fbfd;border:1px solid #c0d0dc;margin-bottom:12px;text-align:left;color:#355b74}
+#modalRoot .roomsDetails300 summary{cursor:pointer;font:700 13px Verdana;padding:4px;touch-action:manipulation}
+#modalRoot .roomsDetails300 p{font:13px/1.45 Verdana;color:#3e586b;margin:8px 0}
+#modalRoot .roomsActions300{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+#modalRoot .roomsActions300 button{white-space:normal;min-height:38px;max-width:100%;font-size:11px;line-height:1.3}
+#modalRoot .roomsActions300 .roomsClose300{background:linear-gradient(#fff,#dceaf6)!important;color:#315b76!important;border:1px solid #8eaec5!important}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ #game #bottom.legacyDock{padding-left:27px!important;padding-right:27px!important;gap:8px!important}
+ #game #bottom .dockActions{flex-basis:274px;width:274px!important}
+ #game #bottom :is(.dockQuickAction,.dockFriendSlot,.dockVisitFriend),#game #bottom #btnPhone73{width:62px!important;height:60px!important;font-size:10px!important}
+ #game #bottom .dockActions button{height:60px!important;font-size:10px!important}
+ #game #bottom .dockContent,#game #bottom .dockActions,#game #bottom .dockQuick,#game #bottom .dockSocial{height:60px!important}
+ #game #bottom .dockQuick #questHint{height:60px!important}
+ #game #bottom #questName{font-size:13px!important}
+ #game #bottom #questAction{font-size:13px!important;line-height:15px!important;max-height:30px!important}
+ #modalRoot .rooms300{width:920px;padding:20px 30px;max-height:91%}
+ #modalRoot .rooms300>h1{font-size:34px;margin-bottom:12px}
+ #modalRoot .roomsLead300>small{font-size:19px}
+ #modalRoot .roomsLead300 h2{font-size:32px}
+ #modalRoot .roomsLead300 p{font-size:23px;line-height:1.4}
+ #modalRoot .roomsPrimary300{min-height:82px;font-size:24px}
+ #modalRoot .roomsDetails300 summary,#modalRoot .roomsDetails300 p{font-size:21px}
+ #modalRoot .roomsActions300 button{min-height:76px;font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){#game #bottom button{transition:none!important}}
+/* Clearer text at actual mobile scale, no continuous animation or canvas work. */
+#game #bottom #questName{font-size:12px!important}
+#game #bottom #questAction{font-size:12px!important;line-height:14px!important;max-height:28px!important}
+#game #bottom #dockPlayerName{max-width:100%;font-size:8px!important}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ #game #bottom #questName{font-size:16px!important}
+ #game #bottom #questAction{font-size:15px!important;line-height:17px!important;max-height:34px!important}
+ #game #bottom #questHint{padding-top:4px!important}
+}
+@media(prefers-reduced-motion:no-preference){#modalRoot:not(.quietCinema122) .rooms300{animation:roomsEnter300 .18s ease-out both}@keyframes roomsEnter300{from{opacity:.15}to{opacity:1}}}
+
+/* Beta 302 – consistent tile widths, centered icon labels, keep the original action nodes. */
+#game #bottom.legacyDock{gap:9px!important;padding-left:34px!important;padding-right:34px!important;pointer-events:none}
+#game #bottom .dockContent{display:flex!important;gap:7px!important;pointer-events:auto}
+#game #bottom .dockQuick{display:flex!important;align-items:center!important;gap:5px!important}
+#game #bottom .dockSocial{display:flex!important;align-items:center!important;gap:5px!important}
+#game #bottom .dockActions{flex:0 0 280px!important;width:280px!important;grid-template-rows:1fr!important;gap:5px!important;pointer-events:auto}
+#game #bottom :is(.dockQuickAction,.dockVisitFriend,.dockFriendSlot),#game #bottom #btnPhone73{flex:0 0 62px!important;width:62px!important;max-width:62px!important}
+#game #bottom :is(.dockQuickAction,.dockVisitFriend,.dockFriendSlot),#game #bottom #btnPhone73,#game #bottom .dockActions button{justify-content:center!important;align-items:center!important;gap:3px!important;font-size:10px!important;line-height:1.05!important;white-space:nowrap!important;padding:3px 1px!important}
+#game #bottom .dockActions button{font-size:9px!important}
+#game #bottom .dockQuickAction img,#game #bottom .dockActions img,#game #bottom .dockFriendSlot img,#game #bottom #dockPlayerAvatar{width:26px;height:26px;flex-shrink:0;object-fit:contain}
+#game #bottom #questHint{min-width:0!important;align-self:stretch!important}
+#game #bottom #questName{font-size:12px!important}
+#game #bottom #questAction{font-size:11px!important;line-height:13px!important}
+#game #bottom #btnRooms.episodeReady300:not(:disabled):hover{background:linear-gradient(#fffbe2,#f4d57c)!important}
+/* Seasonal accents affect only the lower dock and the existing event board. */
+#game.christmas110 #bottom .hudFrame300::after{content:'';position:absolute;inset:23px 34px auto;height:5px;border-radius:4px;background:repeating-linear-gradient(90deg,#d34c45 0 5px,transparent 5px 25px,#e5b94c 25px 30px,transparent 30px 50px,#4c9a6d 50px 55px,transparent 55px 75px);pointer-events:none;opacity:.9}
+#game.christmas110 #bottom #questHint:not(.episodeReady300){border-color:#9bb9a9!important;background:linear-gradient(#fff,#f2f8f2)!important}
+#modalRoot .winterHub289{border-color:#9eb8ac!important;background:linear-gradient(#fff,#eaf5f3)!important;box-shadow:0 8px 26px #19324445!important}
+#modalRoot .winterHub289>header{border-bottom:1px solid #b5c8bb;background:linear-gradient(90deg,#fff,#edf6ee);border-radius:8px;padding:8px 32px 8px 9px}
+#modalRoot .winterHub289 h1{color:#315d4c}
+#modalRoot .winterDaily289{background:#fff;border:1px solid #b6cabc;border-left:4px solid #ba5050}
+#modalRoot .winterChapters289 article{background:#fff;border-color:#c5d6cd;min-height:44px}
+#modalRoot .winterChapters289 button{min-height:32px}
+#modalRoot .winterHub289 button:focus-visible{outline:2px solid #426b88;outline-offset:2px}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ #game #bottom.legacyDock{padding-left:28px!important;padding-right:28px!important}
+ #game #bottom .dockActions{flex-basis:282px!important;width:282px!important}
+ #game #bottom :is(.dockQuickAction,.dockVisitFriend,.dockFriendSlot),#game #bottom #btnPhone73{flex-basis:65px!important;width:65px!important;max-width:65px!important;font-size:11px!important}
+ #game #bottom .dockActions button{font-size:10px!important}
+ #game #bottom #questName{font-size:15px!important}
+ #game #bottom #questAction{font-size:14px!important;line-height:16px!important;max-height:32px!important}
+ #modalRoot .winterHub289{width:810px;max-height:92%;padding:16px 24px!important}
+ #modalRoot .winterHub289 header small,#modalRoot .winterDaily289>small,#modalRoot .winterNote289{font-size:18px}
+ #modalRoot .winterHub289 header p,#modalRoot .winterDaily289 p,#modalRoot .winterChapters289 b{font-size:22px}
+ #modalRoot .winterChapters289 small{font-size:18px}
+ #modalRoot .winterChapters289 button,#modalRoot .winterDaily289 button{font-size:19px;min-height:66px}
+}
+
+/* Beta 303: individual bulbs along the existing bottom frame; upper HUD untouched. */
+#game.christmas110 #bottom .hudFrame300::after{height:10px;inset:20px 34px auto;background:radial-gradient(circle at 9px 5px,#fff9e4 0 1px,#e8796b 1.5px 2.5px,#e8796b33 3px 4px,transparent 5px) 0 0/72px 10px repeat-x,radial-gradient(circle at 33px 5px,#fff9e4 0 1px,#f5c773 1.5px 2.5px,#f5c77333 3px 4px,transparent 5px) 0 0/72px 10px repeat-x,radial-gradient(circle at 57px 5px,#fff9e4 0 1px,#83bd8c 1.5px 2.5px,#83bd8c33 3px 4px,transparent 5px) 0 0/72px 10px repeat-x;opacity:1}
+#modalRoot .winterHub289>header{background:linear-gradient(115deg,#fafffc,#e8f4ee);border:1px solid #b5c8bb;box-shadow:inset 0 1px #fff}
+#modalRoot .winterHub289 .winterDaily289 progress{accent-color:#43865b}
+#modalRoot .winterHub289 .winterChapterTitle289{color:#315d4c;border-bottom:1px solid #c5d6cd;padding-bottom:5px}
+#modalRoot .winterHub289 .winterChapters289 article{box-shadow:inset 0 1px #fff,0 1px 2px #19324412}
+#modalRoot .winterHub289 .winterChapters289 button:disabled{opacity:.72}
+#modalRoot .winterHub289 .winterDaily289 button:not(:disabled){box-shadow:inset 0 1px #e9f8d8,0 2px 0 #396a3b}
+#modalRoot .winterQuality303{font-size:12px;color:#365e70;line-height:1.35;margin:5px 0}
+
+/* Beta 304: seasonal gift card, no extra render loop. */
+#modalRoot .winterParcel304{display:flex;align-items:center;gap:10px;padding:10px;margin-top:8px;background:linear-gradient(120deg,#fffdfa,#f4f8ef);border:1px solid #b9c9b0;border-radius:9px;box-shadow:inset 0 1px #fff}
+#modalRoot .winterParcel304 .parcelIcon304{width:55px;height:60px;object-fit:contain;flex:none}
+#modalRoot .parcelCopy304{flex:1;min-width:0}
+#modalRoot .parcelCopy304>small{font:bold 9px Verdana;color:#54735a;letter-spacing:.35px}
+#modalRoot .parcelCopy304 h2{font:bold 17px Georgia;color:#305c43;margin:3px 0}
+#modalRoot .parcelCopy304 p{font-size:11px;line-height:1.35;margin:3px 0;color:#3e5650}
+#modalRoot .parcelRewards304{display:flex;flex-wrap:wrap;gap:10px;font-weight:bold;font-size:12px;color:#365c46}
+#modalRoot .parcelRewards304 span{display:inline-flex;align-items:center;gap:3px}
+#modalRoot .parcelRewards304 img{width:19px;height:19px;object-fit:contain}
+#modalRoot .winterParcel304 button{min-width:88px;font-size:11px;flex:none;white-space:nowrap}
+#modalRoot .parcelReady304{border-color:#b9a15d;background:linear-gradient(115deg,#fffdfa,#fff2cf)}
+#modalRoot .parcelClaimed304{background:#edf6ed}
+#modalRoot .parcelCelebrate304 .parcelIcon304{animation:parcelPop304 .55s ease-out both}
+@keyframes parcelPop304{0%{transform:scale(.85)}45%{transform:translateY(-5px) scale(1.14) rotate(-5deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){#modalRoot .parcelCelebrate304 .parcelIcon304{animation:none}}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ #modalRoot .winterParcel304{gap:15px;padding:14px}
+ #modalRoot .winterParcel304 .parcelIcon304{width:78px;height:82px}
+ #modalRoot .parcelCopy304>small{font-size:16px}
+ #modalRoot .parcelCopy304 h2{font-size:27px}
+ #modalRoot .parcelCopy304 p,#modalRoot .parcelRewards304{font-size:20px}
+ #modalRoot .parcelRewards304 img{width:28px;height:28px}
+ #modalRoot .winterParcel304 button{min-width:150px;min-height:70px;font-size:20px}
+}
+
+/* Beta 305: evidence and cinematic choices, existing visual language */
+.ubChoices305{display:flex;flex-direction:column;gap:8px}.ubCard305 h2{color:#2c5368}.ubCard305 small{display:block;margin-top:8px;color:#78694d}.ubEvidence305{width:620px;max-width:90%;max-height:88%;overflow:auto;text-align:center;padding:22px;background:#fff9eb;color:#375469}.ubEvidence305 h1{font-family:Georgia,serif}.ubDocs305{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ubDocs305 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;border:2px solid #c8b58c;background:#f6ead3;border-radius:8px;padding:12px;color:#574937;cursor:pointer}.ubDocs305 img{height:142px;max-width:100%;object-fit:contain;border:5px solid #fffbeb;box-shadow:0 2px 6px #0004}.ubNote305{font:italic 22px Georgia;max-width:190px;padding:18px;background:#fffaf0;border:1px solid #c4ac80;box-shadow:0 2px 6px #0002}.ubEvidence305>button{margin-top:8px;min-height:42px}@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){#modalRoot .ubCard305{max-width:57%!important}#modalRoot .ubCard305 p{font-size:25px!important}#modalRoot .ubChoices305 button,#modalRoot .ubEvidence305>button{min-height:70px;font-size:21px}#modalRoot .ubEvidence305{width:780px;font-size:21px}#modalRoot .ubDocs305 button{font-size:19px;min-height:200px}#modalRoot .ubNote305{font-size:27px}}
+
+/* Beta 307 — paper evidence keeps the same classic UI and mobile touch sizes */
+.ubPhoto307{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:180px;padding:12px;border:1px solid #d5c3a0;border-radius:8px;background:linear-gradient(#fffdf5,#f4e8d1);color:#574937}.ubPhoto307 img{transform:rotate(-3deg);border:0;box-shadow:none}.ubPhoto307 .ubNote305{font-size:19px;line-height:1.45}.ubPhoto307 b{font-size:12px;letter-spacing:.5px}.ubDialogue307 .ubCard305{animation:ubCardIn307 .2s ease-out both}@keyframes ubCardIn307{from{opacity:.6;translate:0 6px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){.ubDialogue307 .ubCard305{animation:none}}@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){.ubPhoto307 b{font-size:18px}.ubPhoto307 .ubNote305{font-size:25px}}
+
+/* Beta 308: evidence cards and club scene */
+.ubPhoto307 img{height:220px;max-width:100%;object-fit:contain;transform:none;filter:drop-shadow(0 3px 4px #30261738)}.ubPhoto307:nth-child(2) img{transform:none}.ubProof308{display:flex;justify-content:center;gap:14px;margin:6px auto 10px}.ubProof308 img{height:110px;width:auto;max-width:45%;object-fit:contain;filter:drop-shadow(0 3px 4px #30261755)}.ubClub308{margin-top:9px;padding-top:8px;border-top:1px solid #d6b982}.ubClub308 button{background:linear-gradient(#f8e0a6,#cba469)!important;color:#3b3030!important;font-weight:700}.ubDialogue308 .ubCard305{animation:ubCardIn307 .2s ease-out both}@media(prefers-reduced-motion:reduce){.ubDialogue308 .ubCard305{animation:none}}@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){.ubPhoto307 img{height:205px}.ubProof308 img{height:85px}.ubDialogue308 .ubCard305 p{font-size:23px!important}}
+.ubDate308{font-size:13px;line-height:1.35;color:#624e38}@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){.ubDate308{font-size:18px}}
+
+/* 309: interactive Morrison family room, independent of Willow Lane. */
+.ubOverlay309{background:rgba(17,26,30,.82)!important;display:flex;align-items:center;justify-content:center;padding:0!important}.ubHouse309.panel{width:1150px;max-width:95%;height:auto;max-height:94%;box-sizing:border-box;padding:0;overflow:auto;background:#f9f7ef;border:4px solid #b6a58b;border-radius:14px;color:#294957;box-shadow:0 12px 40px #10171b8c}.ubHouse309 header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 22px;background:linear-gradient(#fdfbf4,#e9e2d4);border-bottom:1px solid #c9bba5}.ubHouse309 header small{font-size:12px;letter-spacing:1.6px;color:#8b6747;font-weight:700}.ubHouse309 header h1{font: bold 32px Georgia;margin:3px 0;color:#315b6a;text-transform:none;text-align:left}.ubHouse309 header p{margin:0;font:14px Arial;color:#756e64}.ubBody309{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(0,1fr);gap:14px;padding:14px}.ubRoom309{position:relative;min-height:440px;overflow:hidden;border:1px solid #7d8580;border-radius:9px;isolation:isolate;background:radial-gradient(ellipse at 48% 50%,#a3a99a,#4c5c58 82%)}.ubWallL309,.ubWallR309,.ubFloor309{position:absolute;inset:0;pointer-events:none}.ubWallL309{clip-path:polygon(5% 37%,50% 9%,50% 46%,5% 74%);background:repeating-linear-gradient(90deg,#9caa9f 0 34px,#8d9d93 35px 36px);filter:brightness(.93)}.ubWallR309{clip-path:polygon(50% 9%,95% 37%,95% 74%,50% 46%);background:repeating-linear-gradient(90deg,#c1c4ad 0 34px,#b0b4a1 35px 36px)}.ubFloor309{clip-path:polygon(5% 74%,50% 46%,95% 74%,50% 99%);background:repeating-linear-gradient(148deg,#826f55 0 15px,#746147 16px 18px,#8c775d 19px 31px,#5f513f 32px 33px);box-shadow:inset 0 0 30px #29261c}.ubFurniture309{position:absolute;object-fit:contain;filter:saturate(.64) brightness(.93);pointer-events:none}.ubWindow309{left:65%;top:23%;width:13%;height:34%;transform:skewY(13deg)}.ubShelf309{left:10%;top:35%;width:21%;height:45%}.ubSofa309{left:34%;top:32%;width:34%;height:48%}.ubTable309{left:38%;top:60%;width:29%;height:28%}.ubChair309{left:69%;top:53%;width:14%;height:32%}.ubCristian309{position:absolute;left:15%;bottom:3%;width:25%;height:43%;object-fit:contain;pointer-events:none;filter:drop-shadow(3px 4px 2px #332c2255)}.ubAlbum309{position:absolute;left:20%;top:43%;width:8%;height:5%;background:#745140;border:2px solid #c5a977;border-radius:3px;transform:rotate(-17deg);box-shadow:2px 3px 2px #382a25aa}.ubAlbum309 i{display:block;width:60%;height:1px;background:#d6bb87;margin:4px auto}.ubDust309{position:absolute;left:47%;top:67%;width:10%;height:5%;background:#c9b58e44;border:1px solid #d6cba27a;transform:skew(-25deg) rotate(12deg)}.ubRoomTag309{position:absolute;top:10px;left:12px;background:#233c40dd;color:#f7ecd5;font: bold 11px Arial;letter-spacing:1px;padding:7px 10px;border-radius:5px}.ubSpot309{position:absolute;z-index:3;display:flex;align-items:center;gap:5px;background:#fff9e6;color:#41514c;border:2px solid #b19c71;border-radius:7px;padding:6px 9px;font:bold 13px Arial;cursor:pointer;min-height:var(--storyTouch293,42px);box-shadow:0 2px 5px #242b2580}.ubSpot309 span{background:#ac7640;color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}.ubSpot309.seen309 span{background:#638b58}.ubSpot-album309{top:26%;left:5%}.ubSpot-window309{top:18%;right:4%}.ubSpot-dust309{bottom:6%;right:6%}.ubSide309{display:flex;flex-direction:column;gap:10px;padding:10px 12px;background:#fffdf6;border:1px solid #d7cebe;border-radius:9px;min-width:0}.ubSpeaker309{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d9cdb6;padding-bottom:8px}.ubSpeaker309 img{width:54px;height:62px;object-fit:cover;object-position:top;border-radius:7px;background:#d8e0db}.ubSpeaker309 div{display:grid;gap:3px}.ubSpeaker309 small{font-size:12px;color:#756e64}.ubSide309 h2{font:bold 23px Georgia;color:#30586a;margin:0;text-align:left}.ubSide309 p{font:16px/1.45 Arial;color:#4c534e;margin:0}.ubSide309 button{min-height:var(--storyTouch293,42px);font-size:13px;white-space:normal}.ubSide309>.btnGreen{margin-top:auto}.ubProgress309{display:flex;flex-direction:column;gap:5px;font:bold 13px Arial}.ubProgress309 progress{width:100%;accent-color:#779455}.ubClue309{min-height:85px;background:#f1eee4;border:1px solid #ded5c5;border-radius:6px;padding:10px}.ubClue309 b{display:block;margin-bottom:4px}.ubList309{display:grid;grid-template-columns:1fr;gap:5px}.ubHouse309 footer{padding:9px 18px;border-top:1px solid #d9cfbc;color:#6b6d62;font:12px Arial;background:#f0ede3}.ubHouse309 button:focus-visible{outline:3px solid #e6b95d;outline-offset:2px}.ubHouse309 button:disabled{opacity:.5;cursor:default}.ubHouse309 header button{min-height:var(--storyTouch293,42px)}
+@media(pointer:coarse){.ubSide309 button,.ubSpot309{font-size:20px}.ubSide309 p{font-size:20px}.ubHouse309 footer{font-size:17px}.ubHouse309 header button{font-size:18px}.ubRoom309{min-height:455px}.ubSide309{gap:7px}.ubClue309{min-height:65px}.ubBody309{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+/* All three objects are directly accessible without a redundant list of buttons. */
+.ubRoom309{height:440px;align-self:start;box-sizing:border-box}.ubSide309{min-height:0}.ubHouse309 .ubBody309{align-items:stretch}.ubSpot-dust309{bottom:8%}.ubClue309{min-height:100px}.ubHouse309 header h1{text-align:left!important}
+@media(pointer:coarse){.ubRoom309{min-height:430px;height:430px}.ubClue309{min-height:90px}.ubHouse309 header{padding:10px 18px}.ubBody309{padding:10px;gap:10px}.ubHouse309 footer{padding:7px 12px}.ubSide309{padding:9px;gap:7px}}
+
+/* 310: fixed isometric coordinates, independent of viewport. Original asset sprites. */
+.ubRoom309{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 52%,#829081,#3c514b 86%)}
+.ubScene310{position:relative;width:100%;aspect-ratio:760/440;max-height:100%;flex:none;isolation:isolate}
+.ubShell310,.ubProps310{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ubSprite310{position:absolute;object-fit:contain;pointer-events:none;filter:saturate(.69) brightness(.93)}
+.ub-window310{transform:scaleX(-1);filter:saturate(.72) brightness(.90)}
+.ub-cristian310{filter:saturate(.88) brightness(.98)}
+.ubScene310 .ubSpot-album309{top:26%;left:5%}.ubScene310 .ubSpot-window309{top:15%;right:5%}.ubScene310 .ubSpot-dust309{bottom:4%;right:20%}
+.ubScene310 .ubSpot309{max-width:45%;white-space:normal;text-align:left;line-height:1.15}
+.ubAlbum310{display:flex;gap:12px;width:90%;padding:20px;box-sizing:border-box;background:#705446;border:5px solid #554033;border-radius:10px;box-shadow:0 10px 24px #17252077;transform:rotate(-1deg)}
+.ubAlbumPage310{width:50%;min-width:0;background:#e8d9ba;border:1px solid #bdab8a;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:inset 0 0 18px #92795855;color:#68543a;font:italic 17px Georgia}
+.ubAlbumPage310 img{width:95%;height:230px;object-fit:contain;filter:drop-shadow(0 2px 3px #4c392d55)}
+.ubEmpty310{position:relative;width:91%;height:230px;display:grid;place-items:center;background:#f4e8cf;border:1px solid #cfbc96;color:#9e8866;box-shadow:inset 0 0 12px #a88d6e33}
+.ubEmpty310 i{position:absolute;width:20px;height:20px;background:#a99979;clip-path:polygon(0 0,100% 0,0 100%)}.ubEmpty310 i:nth-child(1){top:0;left:0}.ubEmpty310 i:nth-child(2){top:0;right:0;transform:rotate(90deg)}.ubEmpty310 i:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}.ubEmpty310 i:nth-child(4){bottom:0;left:0;transform:rotate(270deg)}
+.ubNoise310 .ubScene310{animation:ubTension310 .9s ease-out both}@keyframes ubTension310{0%{filter:brightness(.65)}100%{filter:brightness(.91)}}
+@media(prefers-reduced-motion:reduce){.ubNoise310 .ubScene310{animation:none}}
+@media(pointer:coarse){.ubAlbum310{padding:10px;gap:7px}.ubAlbumPage310{padding:9px;font-size:19px}.ubAlbumPage310 img,.ubEmpty310{height:220px}.ubScene310 .ubSpot309{font-size:18px;padding:4px 7px}.ubScene310 .ubSpot-album309{top:19%}.ubScene310 .ubSpot-window309{top:8%}.ubScene310 .ubSpot-dust309{bottom:2%;right:8%}}
+/* 311: walking with depth sorting within the independent scene. */
+.ubWalk311 .ubSpot309{z-index:800}.ubWalk311 .ubProps310{z-index:700}.ubPlayer311{position:absolute;width:23.6842%;height:36.3636%;transform:translate(-50%,-90.625%);pointer-events:none;object-fit:contain}.ubWalkHint311{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);z-index:900;max-width:90%;width:max-content;padding:5px 9px;border-radius:6px;background:#233c40e8;color:#fff4dc;font:bold 12px Arial;pointer-events:none}.ubWalk311{cursor:pointer}.ubWalk311 .ubSpot-dust309{bottom:11%}.ubReview311 .ubChoices305{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.ubDialogue311 .ubCard305{animation:ubCardIn307 .2s ease-out both}@media(pointer:coarse){.ubWalkHint311{font-size:18px}.ubReview311 .ubChoices305 button{min-height:var(--storyTouch293,44px)}}@media(prefers-reduced-motion:reduce){.ubDialogue311 .ubCard305{animation:none}}
+/* 312: cinematic phone call; no changes to the existing HUD or phone apps. */
+.ubCallScene312{background:radial-gradient(ellipse at center,#1d384bc9,#101a25ed)}.ubCall312{width:580px;max-width:92%;max-height:94%;overflow:auto;box-sizing:border-box;padding:18px 24px;text-align:center;background:linear-gradient(#fffdf5,#f1e7d4);border:2px solid #c8b487;border-radius:13px;color:#294858;box-shadow:0 12px 35px #0e1c3080}.ubCall312 header small{font:bold 12px Arial;letter-spacing:1.6px;color:#92724e}.ubCall312 h1{font:bold 30px Georgia;margin:5px 0;color:#26536a}.ubCall312 header p{margin:5px 0 12px;color:#5a6c72}.ubCallPhone312{width:310px;max-width:100%;margin:auto;box-sizing:border-box;padding:14px 18px 18px;background:linear-gradient(145deg,#244c62,#142b3c);border:6px solid #b5cbd2;border-radius:27px;color:#fff4db;box-shadow:0 8px 18px #172e4a55,inset 0 0 0 1px #e4d7b6}.ubCallTop312{display:grid;gap:4px;font:bold 16px Arial;letter-spacing:1px}.ubCallTop312 span+span{font:13px Arial;color:#d2e3e7;letter-spacing:.3px}.ubCallAvatar312{display:grid;place-items:center;width:80px;height:80px;margin:12px auto;border-radius:50%;border:2px solid #d5c6a5;background:radial-gradient(circle,#668293,#304e61);font:bold 46px Georgia;color:#f9edce}.ubRinging312 .ubCallAvatar312{animation:ubRing312 1.8s ease-out infinite}.ubCallStatus312{min-height:64px;display:grid;place-items:center;font:20px/1.35 Georgia}.ubCallPhone312 button{width:100%;margin-top:10px;min-height:var(--storyTouch293,44px);white-space:normal}.ubLater312{margin:12px auto 5px;min-height:var(--storyTouch293,42px)}.ubCall312 footer{font:12px Arial;color:#776c58}.ubDialogue312 .ubCard305{animation:ubCardIn307 .2s ease-out both}@keyframes ubRing312{0%{box-shadow:0 0 0 0 #b5e5e660}80%,100%{box-shadow:0 0 0 16px #b5e5e600}}@media(pointer:coarse){.ubCall312{width:700px;padding:12px 18px}.ubCallPhone312{width:430px;padding:10px 15px}.ubCall312 h1{font-size:35px}.ubCall312 header p{font-size:19px;margin:3px 0 8px}.ubCallTop312{font-size:23px}.ubCallTop312 span+span{font-size:18px}.ubCallAvatar312{width:68px;height:68px;margin:8px auto}.ubCallStatus312{font-size:25px;min-height:50px}.ubCall312 footer{font-size:17px}.ubCall312 button{font-size:20px}.ubLater312{margin:8px auto 4px}}@media(prefers-reduced-motion:reduce){.ubRinging312 .ubCallAvatar312,.ubDialogue312 .ubCard305{animation:none}}.quietCinema122 .ubRinging312 .ubCallAvatar312{animation:none}
+/* 313: local dialogue and evidence polish, leaving the global HUD intact. */
+.ubDialogue313 .ubCard305{animation:ubCardIn307 .2s ease-out both}.ubTicket313{display:flex;max-width:440px;margin:16px auto;text-align:left;background:linear-gradient(115deg,#f7edce,#e7d4a9);color:#594a35;border:1px solid #aa956a;border-radius:5px;box-shadow:0 6px 12px #40351e33;font-family:Georgia,serif}.ubTicketMain313{display:grid;gap:5px;padding:17px 20px;flex:1;min-width:0}.ubTicketMain313 small{font:bold 12px Arial;letter-spacing:1px;color:#6b654e}.ubTicketMain313 strong{font-size:23px;border-bottom:1px solid #bca97a;padding-bottom:8px}.ubTicketMain313 span{font:12px Arial;letter-spacing:.5px}.ubTicketMain313 b{font-size:25px}.ubTicketStub313{width:26%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border-left:2px dashed #aa956a;padding:10px;box-sizing:border-box;font: bold 15px Arial}.ubTicketStub313 span{font-size:11px;color:#72644d}.ubTicketStub313 i{width:70%;height:28px;background:repeating-linear-gradient(90deg,#64553c 0 2px,transparent 2px 4px,#64553c 4px 5px,transparent 5px 8px);opacity:.72}.ubFact313{background:#eee9dc;border:1px solid #d5c9ad;border-radius:7px;padding:9px 12px;line-height:1.4}.ubEvidence313 .ubChoices305{max-width:440px;margin:auto}.ubEvidence313 .ubChoices305 button{min-height:var(--storyTouch293,42px)}@media(pointer:coarse){.ubTicket313{margin:8px auto;max-width:550px}.ubTicketMain313{padding:10px 15px;gap:3px}.ubTicketMain313 span,.ubTicketMain313 small{font-size:18px}.ubTicketMain313 b{font-size:29px}.ubTicketStub313{font-size:21px}.ubTicketStub313 span{font-size:16px}.ubEvidence313{padding:12px 20px}.ubEvidence313 h1{margin:5px 0}.ubEvidence313 p{margin:7px 0}}@media(prefers-reduced-motion:reduce){.ubDialogue313 .ubCard305{animation:none}}.quietCinema122 .ubDialogue313 .ubCard305{animation:none}
+/* Beta 314: station scene; all styles scoped to the new episode. */
+.ubStation314{width:1130px;max-width:96%;max-height:94%;overflow:auto;box-sizing:border-box;padding:16px;background:linear-gradient(#fffdf5,#f1eadb);border:2px solid #bba67e;border-radius:12px;color:#294858;box-shadow:0 12px 30px #152b36aa}.ubStation314 header{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;margin-bottom:12px}.ubStation314 header small{font:bold 12px Arial;letter-spacing:1.6px;color:#947650}.ubStation314 h1{font:bold 32px Georgia;margin:4px 0;color:#26536a}.ubStation314 header p{margin:0;color:#5e6f73}.ubStationBody314{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:12px;align-items:stretch}.ubStationScene314{position:relative;aspect-ratio:760/440;overflow:hidden;border-radius:8px;isolation:isolate;border:1px solid #aaad98;background:#91a99f;cursor:pointer}.ubStationArt314{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ubStationCristian314,.ubStationWorker314{position:absolute;width:18%;height:31%;object-fit:contain;transform:translate(-50%,-92%);pointer-events:none;z-index:2}.ubStationCristian314{left:67.5%;top:66%}.ubStationWorker314{left:41%;top:65%}.ubStationPlayer314{position:absolute;width:23.684%;height:36.364%;transform:translate(-50%,-90.625%);pointer-events:none;z-index:3}.ubStationSign314{position:absolute;top:3%;left:2%;padding:5px 9px;border-radius:5px;background:#233e42ee;color:#fff4d9;font:bold 12px Arial;letter-spacing:1px}.ubStationSpot314{position:absolute;z-index:5;border:1px solid #b9a170;border-radius:7px;background:#fff8e6;color:#60482b;padding:7px 10px;font:bold 14px Arial;box-shadow:0 3px 6px #21303055;min-height:var(--storyTouch293,38px)}.ubStationSpot314.seen314{background:#edf3df;color:#42602b}.spot-board314{top:29%;left:3%}.spot-ticket314{top:25%;left:37%}.ubStationSide314{display:flex;flex-direction:column;justify-content:flex-start;padding:15px;box-sizing:border-box;border:1px solid #d4c8ad;border-radius:9px;background:#fffdf6;text-align:left;min-width:0}.ubStationSide314 h2,.ubWitnessName314{font:bold 24px Georgia;color:#26536a;margin:0 0 10px}.ubStationSide314 p{font:16px/1.45 Arial;margin:7px 0;color:#344b53}.ubStationSide314 progress{width:100%;accent-color:#779747}.ubStationActions314{display:grid;gap:8px;margin-top:auto;padding-top:12px}.ubStation314 button{white-space:normal;min-height:var(--storyTouch293,42px)}.ubStationActions314 button:disabled{opacity:.55;cursor:default}.ubStation314 footer{font:12px Arial;color:#766d5b;padding-top:10px}.ubStationOverlay314{background:#162b37d9}@media(pointer:coarse){.ubStation314{padding:10px}.ubStation314 h1{font-size:35px}.ubStation314 header small,.ubStation314 footer{font-size:17px}.ubStation314 header p,.ubStationSide314 p{font-size:20px}.ubStationSide314{padding:10px}.ubStationSide314 h2,.ubWitnessName314{font-size:27px}.ubStationSpot314{font-size:20px;padding:4px 8px}.ubStation314 button{font-size:19px}.ubStationBody314{grid-template-columns:minmax(0,2fr) minmax(0,1.15fr)}}
+
+/* 315: local paper evidence and subtle scene polish. No global HUD changes. */
+.ubEvidence315{width:600px;max-width:92%;max-height:94%;overflow:auto;box-sizing:border-box}.ubEnvelope315{position:relative;width:min(410px,95%);height:178px;margin:12px auto 16px;display:grid;place-items:center;isolation:isolate}.ubEnvelopePaper315{position:relative;box-sizing:border-box;width:100%;height:100%;background:repeating-linear-gradient(3deg,#d9c9a50b 0 1px,transparent 1px 5px),linear-gradient(145deg,#fff3d4,#e2cfaa);border:1px solid #ae9972;border-radius:4px;box-shadow:0 6px 12px #42382140;display:grid;align-content:center;justify-items:center;gap:6px;color:#67543e;overflow:hidden}.ubEnvelopePaper315:before,.ubEnvelopePaper315:after{content:'';position:absolute;inset:auto 0 0;height:80%;background:#c9b58e44;clip-path:polygon(0 100%,0 0,50% 68%,100% 0,100% 100%);pointer-events:none}.ubEnvelopePaper315:after{inset:0 0 auto;height:50%;clip-path:polygon(0 0,100% 0,50% 100%);background:#ac936b36}.ubEnvelopePaper315 b{font:italic 30px Georgia;z-index:1}.ubEnvelopePaper315 span{font:12px Georgia;z-index:1}.ubNote315{position:absolute;inset:5px 18px 4px;display:grid;align-content:center;gap:12px;padding:12px;box-sizing:border-box;background:repeating-linear-gradient(0deg,#baae9418 0 1px,transparent 1px 20px),linear-gradient(#fff9e8,#f2e3c3);border:1px solid #bca987;box-shadow:0 3px 8px #57452b44;transform:rotate(-2deg);animation:ubCardIn307 .25s ease-out both}.ubNote315 small{font:bold 12px Arial;letter-spacing:1.6px;color:#947650}.ubNote315 strong{font:italic 26px/1.3 Georgia;color:#3f3630}.ubEvidence315 .ubChoices305 button{min-height:var(--storyTouch293,44px)}.ubDialogue315 .ubCard305{animation:ubCardIn307 .2s ease-out both}.ubStationScene314{box-shadow:inset 0 0 0 1px #ffffff40,0 2px 6px #34453e20}.ubStationSide314{background:linear-gradient(#fffdf7,#f6f0e2)}.ubStationSpot314{transition:background .12s,box-shadow .12s}.ubStationSpot314:hover{box-shadow:0 3px 8px #21303066}.ubStationSpot314:focus-visible{outline:2px solid #4d7759;outline-offset:2px}@media(pointer:coarse){.ubEvidence315{width:760px;padding:12px 20px}.ubEnvelope315{height:156px;width:min(480px,95%);margin:8px auto}.ubEvidence315 h1{margin:4px 0}.ubEvidence315 p{margin:6px 0}.ubEnvelopePaper315 span,.ubNote315 small{font-size:18px}.ubNote315 strong{font-size:30px}}@media(prefers-reduced-motion:reduce){.ubNote315,.ubDialogue315 .ubCard305{animation:none}}.quietCinema122 .ubNote315,.quietCinema122 .ubDialogue315 .ubCard305{animation:none}
+/* Keep the address behind the opened note, including during its entrance animation. */
+.ubEnvelope315.open315 .ubEnvelopePaper315 b,.ubEnvelope315.open315 .ubEnvelopePaper315 span{visibility:hidden}.ubNote315{z-index:2}
+
+/* Beta 316: local collision-aware scenes and evidence. */
+.ubStationCristian314{left:67.5%;top:68.182%;transform:translate(-50%,-96.35%);z-index:320;filter:drop-shadow(0 2px 1px #3338)}.ubStationWorker314{left:41.0526%;top:67.727%;transform:translate(-50%,-95.31%);z-index:318;filter:drop-shadow(0 2px 1px #3338)}.ubStationSign314,.ubStationSpot314{z-index:900}.ubStationHint316{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);z-index:910;width:max-content;max-width:92%;background:#213b40e8;color:#fff4dc;border-radius:5px;padding:4px 8px;font:bold 12px Arial;pointer-events:none}.ubCompare316{width:720px;max-width:94%;max-height:94%;overflow:auto}.ubClueGrid316{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.ubClueGrid316 article{display:grid;gap:6px;align-content:start;padding:9px;border:1px solid #c9b991;border-radius:8px;background:linear-gradient(#fffdf6,#f0e5d1);text-align:left}.ubClueGrid316 img,.ubClueGrid316 i{width:100%;height:90px;object-fit:contain;display:grid;place-items:center;box-sizing:border-box;font:italic bold 16px Georgia;color:#624a32;background:#e8d8ae;border-radius:4px;padding:7px}.ubClueGrid316 span{font-size:13px}.ubSpeakerName316{font-weight:bold;color:#29556b}.ubDialogue316 .ubCard305{animation:ubCardIn307 .2s ease-out both}@media(prefers-reduced-motion:reduce){.ubDialogue316 .ubCard305{animation:none}}
+
+.ubStationScene314:not(.ubLow316) .ubLampGlow316{animation:ubLamp316 5s ease-in-out infinite;transform-origin:center}@keyframes ubLamp316{0%,100%{opacity:.55}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.ubStationScene314 .ubLampGlow316{animation:none!important}}
+
+/* Beta 317 — consistent rendered character height, foot anchoring, and quiet idle motion. */
+.ubActor317{position:absolute;width:14.473684%;height:25.454545%;transform:translate(-50%,-98.214286%);pointer-events:none;isolation:isolate}.ubActor317 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 98.214286%;animation:ubBreathe317 3.8s ease-in-out infinite}.ubActor317 i{position:absolute;bottom:0;left:34%;width:32%;height:7%;border-radius:50%;background:#172a2260;z-index:-1}.ubActor317.ubStill317 img{animation:none}@keyframes ubBreathe317{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.007)}}@media(prefers-reduced-motion:reduce){.ubActor317 img{animation:none!important}}
+/* Beta 320: locally scoped evidence sheet; no shared HUD changes. */
+.ubProgramme320 .ubProgrammeGrid320{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0;text-align:center}
+.ubProgramme320 .ubPaper320{min-width:0;background:#f4ead1;border:1px solid #cbbb96;border-radius:6px;box-shadow:0 3px 7px #68532c26;padding:14px;color:#554b39;display:flex;flex-direction:column;align-items:center}
+.ubProgramme320 .ubPaper320 h2{font: bold 20px Georgia,serif;margin:8px 0}.ubProgramme320 .ubPaper320 hr{width:85%;border:0;border-top:1px solid #bcae8c}.ubProgramme320 .ubDate320{font:italic 16px Georgia,serif;margin:4px 0}.ubProgramme320 .ubHand320{font:italic 19px/1.45 Georgia,serif;color:#435b65;margin:auto 0}.ubProgramme320 .ubNote320{font-size:12px;color:#6d6354}.ubProgramme320 .ubPaper320 button{margin-top:auto;max-width:100%;white-space:normal}.ubProgramme320 button:disabled{opacity:.55;cursor:default}
+@media(max-width:520px){.ubProgramme320 .ubProgrammeGrid320{grid-template-columns:1fr}.ubProgramme320 .ubPaper320{padding:10px}.ubProgramme320 .ubHand320{font-size:16px}.ubProgramme320{max-height:88%;overflow:auto}}
+
+/* Beta 321 — distinct evidence records and keyboard focus, scoped to episode 36. */
+.ubRecord321 .ubFields321{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;text-align:left;width:100%;margin:12px 0 18px;font:14px/1.35 Georgia,serif}.ubFields321 dt{color:#736349}.ubFields321 dd{margin:0;border-bottom:1px solid #cbbb9680;font-weight:bold}.ubRecord321 .ubMargin321{background:repeating-linear-gradient(0deg,#f3ead4 0px,#f3ead4 25px,#ded2b8 26px,#f3ead4 27px)}.ubRecord321 .ubNote320{background:#f8efdb;padding:5px;border-radius:4px}.ubRecord321 button:focus-visible{outline:2px solid #3c674e;outline-offset:3px}.ubRecord321 .ubChoices305 button{white-space:normal}.ubRecord321 .ubClueGrid316 article{min-width:0;overflow-wrap:anywhere}@media(max-width:520px){.ubRecord321 .ubClueGrid316{grid-template-columns:1fr}.ubRecord321 .ubClueGrid316 i{height:auto;min-height:28px}.ubRecord321{max-height:88%;overflow:auto}}
+
+/* Beta 321: stagger existing idle animation without moving the feet. */
+.ubActor317 img{animation-delay:var(--idleDelay321,0s)}
+/* Narrow screens: prevent the evidence card's intrinsic width from enlarging its grid track. */
+@media(max-width:520px){.ubProgramme320,.ubRecord321,#modalRoot .ubProgramme320,#modalRoot .ubRecord321{width:calc(100vw - 32px);max-width:100%;min-width:0;padding:14px;font-size:15px;box-sizing:border-box}.ubProgramme320 .ubChoices305,.ubRecord321 .ubChoices305{min-width:0}.ubProgramme320 .ubChoices305 button,.ubRecord321 .ubChoices305 button{max-width:100%;white-space:normal;overflow-wrap:anywhere}.ubProgramme320 h1,.ubRecord321 h1{font-size:23px;overflow-wrap:anywhere}}
+
+/* Beta 323 – scoped evidence timeline; existing HUD unchanged. */
+.ubLog323 .ubTimeline323{list-style:none;padding:0;margin:12px 0 16px;text-align:left;width:100%}.ubTimeline323 li{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:start;padding:9px 4px;border-bottom:1px solid #cbbb9680;font:14px/1.35 Georgia,serif}.ubTimeline323 time{font-weight:bold;font-variant-numeric:tabular-nums;color:#665536}.ubTimeline323 span{overflow-wrap:anywhere}.ubLog323 .ubPaper320{min-width:0}.ubLog323 .ubChoices305 button{white-space:normal}.ubLog323 button:focus-visible{outline:2px solid #3c674e;outline-offset:3px}@media(max-width:520px){.ubLog323 .ubTimeline323 li{grid-template-columns:48px 1fr;gap:6px;padding:7px 2px}}
+
+/* Beta 324 – evidence styles scoped to new episode */
+/* Beta 324 – scoped evidence timeline; existing HUD unchanged. */
+.ubLog324 .ubTimeline324{list-style:none;padding:0;margin:12px 0 16px;text-align:left;width:100%}.ubTimeline324 li{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:start;padding:9px 4px;border-bottom:1px solid #cbbb9680;font:14px/1.35 Georgia,serif}.ubTimeline324 time{font-weight:bold;font-variant-numeric:tabular-nums;color:#665536}.ubTimeline324 span{overflow-wrap:anywhere}.ubLog324 .ubPaper320{min-width:0}.ubLog324 .ubChoices305 button{white-space:normal}.ubLog324 button:focus-visible{outline:2px solid #3c674e;outline-offset:3px}@media(max-width:520px){.ubLog324 .ubTimeline324 li{grid-template-columns:48px 1fr;gap:6px;padding:7px 2px}}
+
+/* Beta 326 — reuse the cinematic dialogue art, without blocking the HUD. */
+#game #worldDialogue204.morning326{inset:0!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;padding:0!important;border:0!important;border-radius:0!important;background:rgba(12,21,30,.76)!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;z-index:29;isolation:isolate;backdrop-filter:blur(3px)}
+#game #worldDialogue204.morning326[hidden]{display:none!important}
+#game #worldDialogue204.morning326>.morningCard326{display:block;position:relative;z-index:3;max-height:70%;overflow:auto;width:48%;max-width:590px;min-width:0;padding:20px;margin:0;background:#fff9e9;border:2px solid #c9b48c;border-radius:18px;box-shadow:0 12px 35px #06141b9e;pointer-events:auto;font:16px Georgia,serif;color:#354b50}
+#game #worldDialogue204.morning326>.dialog275-actor{display:flex;margin:0;gap:0;pointer-events:none}
+#game #worldDialogue204.morning326 .morningCard326 button{min-height:36px;font-size:13px;white-space:normal}
+#game #worldDialogue204.morning326 .morningCard326 small{font-size:12px}
+#game #worldDialogue204.morning326 .morningCard326 p{font-size:17px;line-height:1.45}
+#game #clueMarker326,#game #questHelp326,#game #stopWalk326{position:absolute;z-index:35;border:1px solid #94bccd;border-radius:8px;color:#23455f;background:linear-gradient(#fffdf1,#e5f1f5);font:bold 12px Verdana,sans-serif;box-shadow:0 2px 6px #152b3855;padding:7px 10px;cursor:pointer;max-width:80%;white-space:normal;line-height:1.3}
+#game #clueMarker326{transform:translate(-50%,-100%);border-color:#d6b66f;background:linear-gradient(#fffdf1,#f4e3b4);max-width:35%;text-align:center;z-index:24}
+#game #clueMarker326::after{content:'';position:absolute;left:calc(50% - 7px);bottom:-8px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid #f4e3b4}
+#game #questHelp326{top:12%;left:50%;transform:translateX(-50%);max-width:66%;text-align:center}
+#game #stopWalk326{bottom:15%;left:50%;transform:translateX(-50%);background:linear-gradient(#fff9e9,#ead4a6);border-color:#bca16f}
+#game #clueMarker326[hidden],#game #questHelp326[hidden],#game #stopWalk326[hidden]{display:none!important}
+@media (max-width:650px){#game #worldDialogue204.morning326>.morningCard326{width:63%;max-height:75%;padding:12px}#game #worldDialogue204.morning326 .morningCard326 p{font-size:14px}#game #worldDialogue204.morning326 .morningCard326 button{font-size:12px}#game #worldDialogue204.morning326>.dialog275-actor{width:24%}}
+
+/* Beta 343: one-shot side confetti, non-interactive */
+#game #celebration343{position:absolute;inset:0;width:100%;height:100%;z-index:110;pointer-events:none;display:block}
+#game .rewardConfetti{display:none!important}
+#game #questHelp326:not(:disabled){border:1px solid #c5a366;background:linear-gradient(#fffdf3,#f3e7c9);box-shadow:0 2px 6px #24372c55;color:#425b50;font-weight:bold;padding:9px 14px}
+#game #questHelp326:focus-visible,#game #clueMarker326:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#modalRoot .mapLegend343{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 15px;color:#395868;font:bold 10px Verdana;margin:5px 0 1px}
+#modalRoot .map87Marker .mapNext343{color:#fff8dd;background:#77562c;border:1px solid #d6b66f;border-radius:4px;padding:2px 4px;line-height:1.2;font-size:9px}
+#modalRoot .map87Quest .map87Portrait{box-shadow:0 0 0 2px #ffe6a3,0 0 13px #dca643a6}
+@media(prefers-reduced-motion:reduce){#game #celebration343{display:none!important}#modalRoot .map87Arrow{animation:none!important}}
+
+/* Beta 344 – objective visibility without replacing the existing HUD */
+#game #clueMarker326{border-color:#b18b40;box-shadow:0 2px 6px #152b3855,inset 0 0 0 1px #fff9e2;line-height:1.35;overflow-wrap:anywhere}
+#game #questHelp326{overflow-wrap:anywhere;line-height:1.35}
+@media(max-width:680px){#game #clueMarker326,#game #questHelp326{font-size:10px;padding:5px 8px}#game #questHelp326{max-width:70%}}
+
+/* Beta 345 – case phone and accessible field notes */
+#modalRoot .safePhone345 .willowTiles207{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:100%;margin:12px auto}#modalRoot .safePhone345 .willowTiles207 button{min-height:44px;aspect-ratio:1;font-size:20px}#modalRoot .safePhone345.large345 .willowTiles207 button{min-height:58px;font-size:26px}#modalRoot .safePhone345 .hint207{outline:3px solid #e8ba59}#modalRoot .phone73device:has(.large345){width:440px!important}#modalRoot .fieldPhoneButton345{background:#e8e0cb;color:#334a49;border:1px solid #a48f68;border-radius:8px;font-size:11px;padding:6px;cursor:pointer}#modalRoot .field345.phoneExpanded345 .archiveBody164{grid-template-columns:minmax(0,1fr) min(58%,520px)!important}#modalRoot .field345.phoneExpanded345 .worldRail218 .archiveNotes164{font-size:16px!important;line-height:1.55!important}#modalRoot .field345.phoneExpanded345 .worldRail218 .lockGrid196{max-width:260px}#modalRoot .field345.phoneExpanded345 .worldRail218 button{min-height:38px;white-space:normal} @media(max-width:680px){#modalRoot .field345.phoneExpanded345 .archiveBody164{grid-template-columns:minmax(0,1fr) min(72%,390px)!important}#modalRoot .fieldPhoneButton345{font-size:9px;padding:3px}}
+
+/* Beta 348: the live case controls sit in a readable phone frame; zoom does not resize the room. */
+#modalRoot .fieldPhone348 .archiveBody164{position:relative}
+#modalRoot .fieldPhone348 .fieldDevice348{margin:8px 8px 8px 0;padding:7px!important;border:2px solid #6f7d78;border-radius:20px;background:linear-gradient(145deg,#293638,#121d23);box-shadow:0 6px 18px #131c2355;box-sizing:border-box}
+#modalRoot .fieldDeviceTop348{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#e9dfc5;font-size:10px;font-weight:bold;letter-spacing:.45px;padding:4px 3px}
+#modalRoot .fieldPhone348 .archiveNotes164{background:#f4eddd;color:#344a49;border:1px solid #c0ae86!important;border-radius:12px!important;scrollbar-color:#b3a17e #e5dbc6;overflow-wrap:anywhere}
+#modalRoot .fieldPhone348 .archiveNotes164 button{min-height:36px;max-width:100%;touch-action:manipulation}
+#modalRoot .fieldPhone348.phoneExpanded345 .archiveBody164{grid-template-columns:minmax(0,1fr) clamp(210px,25%,310px)!important}
+#modalRoot .fieldPhone348.phoneExpanded345 .fieldDevice348{position:absolute;z-index:20;right:8px;top:6px;bottom:6px;width:min(470px,calc(100% - 24px));margin:0;box-shadow:0 8px 32px #071419aa}
+#modalRoot .fieldPhone348.phoneExpanded345 .archiveNotes164 button{min-height:44px;font-size:14px}
+#modalRoot .fieldPhone348 .fieldPhoneButton345:focus-visible,#modalRoot .fieldPhone348 .archiveNotes164 button:focus-visible{outline:2px solid #d5ac55;outline-offset:2px}
+@media(max-width:720px){#modalRoot .fieldPhone348.phoneExpanded345 .archiveBody164{grid-template-columns:minmax(0,1fr) minmax(142px,34%)!important}#modalRoot .fieldPhone348 .fieldDevice348{margin:4px 4px 4px 0;border-radius:12px;padding:4px!important}#modalRoot .fieldPhone348.phoneExpanded345 .fieldDevice348{right:4px;top:4px;bottom:4px;width:min(390px,calc(100% - 12px))}#modalRoot .fieldDeviceTop348{font-size:9px;letter-spacing:0;flex-wrap:wrap}}
+
+/* Beta 349: case notebook and map status, preserve the original HUD. */
+#modalRoot .caseNotes349{background:#f6efdf;color:#344a49;overflow:auto;overscroll-behavior:contain;padding:12px!important}
+#modalRoot .caseNotesHead349{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#6b604c}
+#modalRoot .caseNotesHead349 button{border:1px solid #b9a47d;background:#fff9ed;color:#43594c;border-radius:7px;padding:7px;font-size:10px;font-weight:bold}
+#modalRoot .caseObjective349{border:1px solid #c5b28a;border-radius:10px;padding:10px;background:linear-gradient(145deg,#fffaf0,#ede2c9);box-shadow:0 2px 6px #4c49351a}
+#modalRoot .caseObjective349 h3{margin:6px 0;color:#3d5549;font-size:15px}#modalRoot .caseObjective349 p{margin:7px 0;line-height:1.45}#modalRoot .caseHint349{font-size:12px;color:#675d4b;border-left:3px solid #c4a568;padding-left:7px}
+#modalRoot .caseNotes349 .phone73accept{min-height:40px;white-space:normal;width:100%;margin-top:8px}#modalRoot .caseNotes349 .caseJournal349{background:#e8e4d7;color:#415c53;border:1px solid #aeb8a7}
+#modalRoot .caseNotes349>h3{font-size:13px;margin:15px 0 7px}#modalRoot .caseObservation349{border-top:1px solid #d6cbb3;padding:8px 0;font-size:12px}#modalRoot .caseObservation349 summary{cursor:pointer;font-weight:bold;min-height:28px}#modalRoot .caseObservation349 p{line-height:1.5;margin:6px 0}
+#modalRoot .caseNotesLarge349{font-size:16px!important}#modalRoot .caseNotesLarge349 .caseObservation349,#modalRoot .caseNotesLarge349 .caseHint349{font-size:15px}#modalRoot .phone73device:has(.caseNotesLarge349){width:440px!important}
+#modalRoot .mapDone349 .map87Portrait{background:#e8efdf;border-color:#94a88c}#modalRoot .mapDoneIcon349{color:#486c4e;font-size:24px;font-weight:bold}#modalRoot .mapDone349 small,#modalRoot .mapDoneLegend349{color:#47664d}#modalRoot .mapDone349{opacity:.83}
+#modalRoot .fieldPhone348 .archiveNotes164{overscroll-behavior:contain}#modalRoot .fieldPhone348 .fieldDeviceTop348 button{min-height:30px}
+@media(max-width:680px){#modalRoot .caseNotes349{padding:9px!important}#modalRoot .caseNotes349 .phone73accept{min-height:44px}#modalRoot .caseNotesHead349 button{min-height:36px}}
+
+/* Beta 350: the game is a scaled 1280x720 scene. Use logical scene units, never viewport width inside it. */
+@media (pointer:coarse){
+ #modalRoot .phone73overlay{gap:0;padding:10px}
+ #modalRoot .phone73device{width:650px;height:690px;max-height:97%;max-width:96%;padding:10px 12px 8px}
+ #modalRoot .phone73device:has(.large345),#modalRoot .phone73device:has(.caseNotesLarge349){width:820px!important}
+ #modalRoot .phone73speaker{margin-bottom:5px}
+ #modalRoot .phone73home,#modalRoot .phone73close{display:none}
+ #modalRoot .phone73nav{flex:0 0 auto;min-height:var(--storyTouch293,80px);font-size:max(22px,calc(var(--storyTouch293,80px)*.34));padding:2px 9px}
+ #modalRoot .phone73nav button{min-width:var(--storyTouch293,80px);min-height:var(--storyTouch293,80px);font-size:max(32px,calc(var(--storyTouch293,80px)*.55))}
+ #modalRoot .phone73status{font-size:max(16px,calc(var(--storyTouch293,80px)*.25));padding:4px 12px}
+ #modalRoot :is(.phone73wall,.phone73list,.phone73thread){min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:max(23px,calc(var(--storyTouch293,80px)*.34));overflow-wrap:anywhere}
+ #modalRoot .phone73device :is(.phone73accept,.phone73row,.phone74replies button,.phone73thread button,.phone73list button,.phone101albumLink,.phone73apps button){min-height:var(--storyTouch293,80px);font-size:max(23px,calc(var(--storyTouch293,80px)*.34));white-space:normal;touch-action:manipulation;max-width:100%}
+ #modalRoot .phone73device :is(.phone73list h2,.phone73thread h2){font-size:max(30px,calc(var(--storyTouch293,80px)*.43))}
+ #modalRoot .caseNotes349 :is(.caseObjective349 h3,.caseObjective349 p,.caseHint349,.caseObservation349,.caseNotesHead349 small,.caseNotes349>h3){font-size:inherit}
+ #modalRoot .caseNotesLarge349 :is(.caseObjective349 h3,.caseObjective349 p,.caseHint349,.caseObservation349){font-size:max(28px,calc(var(--storyTouch293,80px)*.42))}
+ #modalRoot .caseNotes349 .caseNotesHead349{flex-wrap:wrap}
+ #modalRoot .caseNotes349 .caseObservation349 summary{min-height:var(--storyTouch293,80px);display:list-item;padding:8px 0}
+ #modalRoot .safePhone345 .willowTiles207{width:min(100%,calc(var(--storyTouch293,80px)*3 + 20px));gap:7px}
+ #modalRoot .safePhone345.large345 .willowTiles207{width:min(100%,calc(var(--storyTouch293,80px)*3.6 + 20px))}
+ #modalRoot .safePhone345 .willowTiles207 button{min-width:0;min-height:var(--storyTouch293,80px);font-size:max(26px,calc(var(--storyTouch293,80px)*.45))}
+ #modalRoot .fieldPhone348.phoneExpanded345 .fieldDevice348{width:min(690px,calc(100% - 24px));display:flex;flex-direction:column}
+ #modalRoot .fieldPhone348.phoneExpanded345 .archiveNotes164{min-height:0;overflow:auto;touch-action:pan-y;font-size:max(24px,calc(var(--storyTouch293,80px)*.34))!important}
+ #modalRoot .fieldPhone348.phoneExpanded345 :is(.archiveNotes164 button,.fieldPhoneButton345){min-height:var(--storyTouch293,80px);font-size:max(22px,calc(var(--storyTouch293,80px)*.34));white-space:normal}
+ #modalRoot .fieldPhone348.phoneExpanded345 .fieldDeviceTop348{font-size:max(18px,calc(var(--storyTouch293,80px)*.27));flex-wrap:wrap}
+}
+@media (pointer:coarse) and (orientation:portrait){
+ #modalRoot .phone73device{width:1050px}
+ #modalRoot .phone73device:has(.large345),#modalRoot .phone73device:has(.caseNotesLarge349){width:1160px!important}
+ #modalRoot .phone73apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #modalRoot .fieldPhone348.phoneExpanded345 .fieldDevice348{width:calc(100% - 12px)}
+}
+@media (pointer:coarse){
+ #modalRoot .caseNotesLarge349{font-size:max(26px,calc(var(--storyTouch293,80px)*.40))!important}
+ #modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .archiveNotes164{font-size:max(24px,calc(var(--storyTouch293,80px)*.34))!important}
+ #modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .archiveNotes164 h2{font-size:max(30px,calc(var(--storyTouch293,80px)*.43))!important}
+ #modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .fieldDialogue222 p{font-size:inherit}
+ #modalRoot .fieldPhone348 .fieldDeviceTop348{flex-wrap:wrap}
+ #modalRoot .fieldPhone348 .fieldDeviceTop348 button{min-height:var(--storyTouch293,80px);font-size:max(18px,calc(var(--storyTouch293,80px)*.30));white-space:normal}
+ #modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .lockGrid196{max-width:min(100%,calc(var(--storyTouch293,80px)*3 + 24px))}
+}
+
+/* Beta 351: compact field HUD, legible phone, and accessible room action list. */
+#modalRoot .worldScene218 .archiveHeader164{grid-template-rows:auto auto!important;gap:4px 12px;padding:8px 14px!important}
+#modalRoot .worldScene218 .archiveHeader164 h1{font-size:21px!important;letter-spacing:.025em}
+#modalRoot .fieldPhone348 .fieldDevice348{border-radius:18px;background:linear-gradient(145deg,#34484c,#17292f);border-color:#81918a;gap:7px}
+#modalRoot .fieldPhone348 .fieldDeviceTop348{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#f5e5bb;font-weight:700;letter-spacing:.04em}
+#modalRoot .fieldPhone348 .archiveNotes164{background:linear-gradient(145deg,#fff8e9,#efe5ce);color:#354b47}
+#modalRoot .fieldActions351{display:grid;gap:6px;margin:12px 0;padding:10px;border:1px solid #d5c7a6;border-radius:8px;background:#e8dfc9}
+#modalRoot .fieldActions351 h3{margin:0;color:#705b37;font:bold 11px/1.3 Verdana,sans-serif;letter-spacing:.05em}
+#modalRoot .fieldActions351 p{font-size:12px;margin:0 0 3px;color:#53645a}
+#modalRoot .fieldAction351{width:100%;text-align:left;padding:8px 10px;border-radius:6px;border:1px solid #63816c;background:linear-gradient(#62806d,#3d5a4d);color:#fff8e6;font:bold 12px/1.3 Verdana,sans-serif;cursor:pointer}
+#modalRoot .fieldAction351:disabled{opacity:.48;cursor:default}
+#modalRoot .fieldAction351:focus-visible{outline:2px solid #c2943e;outline-offset:2px}
+#modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .panelFooter{flex-direction:row;flex-wrap:wrap;gap:5px}
+#modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .panelFooter button{flex:1 1 30%;min-width:0}
+#modalRoot .fieldPhone348 .worldRail218 .archiveNotes164{touch-action:pan-y}
+@media (pointer:coarse){
+ #modalRoot .fieldPhone348 .archiveBody164{grid-template-columns:minmax(0,1fr) 370px!important}
+ #modalRoot .fieldPhone348.phoneExpanded345 .archiveBody164{grid-template-columns:minmax(0,1fr) 370px!important}
+ #modalRoot .fieldPhone348 .fieldDeviceTop348 button,#modalRoot .fieldPhone348 .worldRail218 .panelFooter button{min-height:var(--storyTouch293,80px)!important;font-size:20px!important}
+ #modalRoot .fieldPhone348 .worldRail218 .archiveNotes164 button{min-height:var(--storyTouch293,80px);font-size:max(21px,calc(var(--storyTouch293,80px)*.28));white-space:normal}
+ #modalRoot .fieldPhone348 .fieldActions351 h3,#modalRoot .fieldPhone348 .fieldActions351 p{font-size:18px}
+ #modalRoot .fieldPhone348.phoneExpanded345 .fieldActions351 h3,#modalRoot .fieldPhone348.phoneExpanded345 .fieldActions351 p{font-size:24px}
+ #modalRoot .fieldPhone348 .worldRail218 .archiveNotes164 .gateKeys172 button{min-width:var(--storyTouch293,80px)}
+ #modalRoot .fieldPhone348 .worldRail218 .archiveNotes164 .liftDials206 button{min-width:0}
+ #modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .liftDials206{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(pointer:coarse) and (orientation:portrait){#modalRoot .fieldPhone348 .archiveBody164,#modalRoot .fieldPhone348.phoneExpanded345 .archiveBody164{grid-template-columns:minmax(0,1fr) 460px!important}}
+
+/* Beta 352 – classic cream, blue and rose; targeted UI polish, unchanged controls. */
+#modalRoot .shopV2 .shopShelf,#modalRoot .inventoryShelf{background:linear-gradient(155deg,#e9e1d3,#cbbca7)!important;box-shadow:inset 0 2px 6px #58452b2e!important;scrollbar-color:#9c8872 #eee5d9}
+#modalRoot .shopV2 .product,#modalRoot .inventoryCard{border-color:#bca98e!important;box-shadow:0 2px 0 #ad967b55,0 3px 7px #634b2818!important}
+#modalRoot .shopV2 .productArt{background:radial-gradient(ellipse at 50% 70%,#fffdf7 12%,#f2e7d8 75%,#e0cdb6 100%)!important;border:1px solid #e1d3be}
+#modalRoot .shopV2 .productTitle{font-weight:700;color:#493b32!important}
+#modalRoot .shopV2 .shopCategories button.active,#modalRoot .inventoryTabs button.selected{box-shadow:inset 0 -3px #a87642,0 2px 3px #82664a30!important}
+#modalRoot .shopV2 .shopCount{background:#fffaf0;border:1px solid #d5c3a9;border-radius:6px;padding:4px 7px}
+#modalRoot .shopV2 .searchShell:focus-within{outline:2px solid #537b94;outline-offset:1px}
+#modalRoot .classicCreator11 .creatorGrid{background:linear-gradient(135deg,#faf5ef,#f0e2e8)!important}
+#modalRoot .classicCreator11 .choices{background:linear-gradient(#fffaf6,#f3e7ed)!important;scrollbar-color:#b28c9e #f7eef1}
+#modalRoot .classicCreator11 .choices .beta4Choice.selected{outline:2px solid #9a5c7f!important;outline-offset:-2px;box-shadow:inset 0 0 0 3px #f7e1ed!important}
+#modalRoot .classicReward{background:linear-gradient(#c9edf1 0,#a8d7e4 69px,#fff8e8 70px,#f3e4c9 100%)!important;border-color:#ac804d!important;box-shadow:0 8px 24px #172a3d66,inset 0 0 0 2px #fff3cc!important}
+#modalRoot .classicReward .rewardsInfo{border-color:#cdb48b;background:linear-gradient(#fffdf5,#f7edd7);box-shadow:inset 0 1px 5px #dbc6a0}
+#modalRoot .classicReward .rewardRow>div{border-radius:10px;background:linear-gradient(#fffdfa,#eee2c9);border:1px solid #cfb689;padding:8px}
+#modalRoot .classicReward .rewardRow small{font-weight:bold;font-variant-numeric:tabular-nums;color:#4f633f}
+#modalRoot :is(.shopV2,.classicInventory,.classicCreator11,.classicReward) :is(button,input,select):focus-visible{outline:3px solid #3d7395!important;outline-offset:2px}
+@media (hover:hover) {#modalRoot .shopV2 .product:hover,#modalRoot .inventoryCard:hover{border-color:#a47b4e!important}#modalRoot .classicCreator11 .beta4Choice:hover{border-color:#b17d99!important}}
+@media(pointer:coarse){#modalRoot :is(.shopShelf,.inventoryShelf,.classicCreator11 .choices){touch-action:pan-y;overscroll-behavior:contain}#modalRoot .shopV2 .shopCategories{touch-action:pan-x}#modalRoot .shopV2 .productArt .modelAngle22{touch-action:manipulation}}
+@media(prefers-reduced-motion:reduce){#modalRoot .classicReward .rewardConfetti i{animation:none!important;opacity:.5}}
+/* Touch shop: show the merchandise instead of the large promotional illustration. */
+@media (pointer:coarse){
+ #game.uiCompact353 #modalRoot .shopV2{width:1200px;height:660px;padding:12px 16px;display:flex;flex-direction:column;min-height:0}
+ #game.uiCompact353 #modalRoot .shopV2 .shopTitle{font-size:26px!important;top:17px;left:24px}
+ #game.uiCompact353 #modalRoot .shopV2 .shopAside{display:none}
+ #game.uiCompact353 #modalRoot .shopV2 .shopCategories{width:100%;height:auto;min-height:92px;margin-top:71px;overflow-x:auto;overflow-y:hidden;flex-shrink:0;gap:6px;padding:4px 4px 7px}
+ #game.uiCompact353 #modalRoot .shopV2 .shopCategories button{flex:0 0 124px;min-height:var(--storyTouch293,82px)}
+ #game.uiCompact353 #modalRoot .shopV2 .shopCategories button small{font-size:15px}
+ #game.uiCompact353 #modalRoot .shopV2 .shopContent{display:block;flex:1;min-height:0;height:auto;margin-top:6px}
+ #game.uiCompact353 #modalRoot .shopV2 .shopShelf{height:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:12px;padding:12px}
+ #game.uiCompact353 #modalRoot .shopV2 .product{height:auto;min-height:250px;gap:5px}
+ #game.uiCompact353 #modalRoot .shopV2 .productArt{height:110px;min-height:110px}
+ #game.uiCompact353 #modalRoot .shopV2 .productArt img{height:108px}
+ #game.uiCompact353 #modalRoot .shopV2 .productTitle{font-size:20px!important;min-height:28px;line-height:1.2!important}
+ #game.uiCompact353 #modalRoot .shopV2 .productMeta{font-size:18px}
+ #game.uiCompact353 #modalRoot .shopV2 .product [data-action=buy268]{min-height:var(--storyTouch293,82px);font-size:22px!important}
+ #game.uiCompact353 #modalRoot .shopV2 .productArt .modelAngle22{min-width:60px;min-height:50px}
+ #game.uiCompact353 #modalRoot .shopV2 .searchShell{height:56px;right:105px;top:9px}
+ #game.uiCompact353 #modalRoot .shopV2 .searchShell input{font-size:23px;width:280px}
+ #game.uiCompact353 #modalRoot .shopV2 .shopFoot{flex:0 0 auto;min-height:55px;gap:8px;margin:4px 0;padding:4px;flex-wrap:wrap}
+ #game.uiCompact353 #modalRoot .shopV2 .shopFilters54 label,#game.uiCompact353 #modalRoot .shopV2 .shopCount{font-size:16px}
+ #game.uiCompact353 #modalRoot .shopV2 .shopFilters54 input{width:23px;height:23px}
+ #game.uiCompact353 #modalRoot .shopV2 .shopFilters54 select,#game.uiCompact353 #modalRoot .shopV2 .shopReset54{font-size:16px;min-height:38px}
+ #game.uiCompact353 #modalRoot .shopV2 .shopWallet{font-size:22px}
+}
+
+/* Beta 353: approved pergola art with transparent exterior; numbers and controls remain live. */
+#levelBanner .levelCard{width:980px;height:552px;background:transparent url('assets/ui/levelup353.webp') center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+#levelBanner .levelHeader{top:128px;left:300px;width:380px;color:#1781a0;font-size:37px;line-height:1.04;text-shadow:1px 2px #fff,3px 4px #204a60}
+#levelBanner .levelNumber{top:224px;left:365px;width:250px;font-size:108px;line-height:1;color:#0f91a5;text-shadow:2px 5px #204d60;-webkit-text-stroke:2px #fff}
+#levelBanner .levelPrize{top:355px;left:370px;width:240px;color:#fff;font-size:32px;text-shadow:2px 2px #375467}
+#levelBanner .levelCaption{bottom:65px;left:320px;width:340px;color:#fff4db;text-shadow:1px 2px #493726}
+#levelBanner .levelConfirm{bottom:9px;width:156px;height:44px}
+#game #celebration343{z-index:180!important;pointer-events:none!important}
+#modalRoot .classicReward{overflow:visible!important}
+@media (pointer:coarse){#game:not(.uiCompact353) #modalRoot .shopV2 .shopAside{display:block!important}#game:not(.uiCompact353) #modalRoot .shopV2 .product [data-action=buy268]{min-height:var(--storyTouch293,82px);font-size:18px!important}#game:not(.uiCompact353) #modalRoot .shopV2 .product{height:auto;min-height:210px}#game:not(.uiCompact353) #modalRoot .shopV2 .shopShelf{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto}#levelBanner .levelConfirm{min-height:var(--storyTouch293,82px);bottom:4px}}
+
+/* Beta 354 winter celebration: no layout changes to normal HUD. */
+#game.christmas110 #cameraControls{background:linear-gradient(145deg,#b6dce9,#447a9f)!important;border-color:#eaf7ff!important;box-shadow:0 2px 6px #19344c66,inset 0 1px #fff!important}
+#game.christmas110 #winterLabel106{background:linear-gradient(#fdf3da,#dfc79c)!important;color:#853d3d!important;border:1px solid #fff4d7!important;text-shadow:none!important;font-weight:800}
+#game.christmas110 #bottom #questHint:not(.episodeReady300){background:linear-gradient(#fffefa,#e4f2fb)!important;border-color:#9bbbd0!important}
+#modalRoot .winterHub289{background:linear-gradient(145deg,#fffdfa,#e4f1fa)!important;border-color:#a1c2d7!important}
+#modalRoot .winterHub289>header{background:linear-gradient(110deg,#f9fdff,#d9eaf5);border-color:#b3d3e2}
+#modalRoot .winterHub289 h1,#modalRoot .winterHub289 .winterChapterTitle289{color:#315d7c}
+.snowCard354{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin:10px 0;border:1px solid #9dbcd0;border-radius:10px;background:linear-gradient(#faffff,#dcecf6);color:#345b79}.snowCard354 small{font-weight:bold;font-size:12px}.snowCard354 h2{font: bold 22px Georgia;margin:4px 0}.snowCard354 p{font-size:13px;margin:4px 0}.snowCard354 button{min-width:100px;padding:12px}
+#modalRoot .snowBattle354{position:relative;width:850px;max-width:96%;max-height:94%;overflow:auto;overscroll-behavior:contain;padding:20px!important;background:linear-gradient(145deg,#fff9e9,#e6f3fb)!important;border:3px solid #b7d7e9!important;border-radius:18px!important;color:#285473;box-shadow:0 10px 30px #152b3c70!important;text-align:center}
+.snowBattle354 header{background:linear-gradient(#e9f8ff,#b9dbe9);border-radius:11px;padding:13px 36px 8px;position:relative;border:1px solid #a1c2d7}.snowBattle354 header small{font-weight:800;letter-spacing:1px}.snowBattle354 h1{font:bold 31px Georgia;margin:5px 0;color:#265576}.snowBattle354 header p{font-size:16px;margin:4px 0}.snowClose354{position:absolute;right:5px;top:5px}.snowSteps354{display:flex;justify-content:center;gap:16px;margin:12px 0}.snowSteps354 span{background:#fffaf0;border:1px solid #d5c9b0;border-radius:8px;padding:8px 18px;font-size:15px}.snowSteps354 b{color:#225e80}.snowGuests354{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.snowGuests354 article{background:#fdfbf4;border:1px solid #a7c7d9;border-radius:10px;padding:8px;display:grid;gap:6px;justify-items:center}.snowPortrait354{position:relative;width:100%;height:174px;background:linear-gradient(#b8d7eb,#eaf5fc);border-radius:8px;overflow:hidden}.snowPortrait354 img{width:100%;height:100%;object-fit:contain;object-position:center top}.snowTarget354{box-shadow:inset 0 0 0 4px #f4c864,0 0 9px #f4c864}.snowAim354{position:absolute;right:7px;top:7px;border:2px solid #fff;border-radius:50%;background:#428cb7;color:white;font-size:26px;width:42px;height:42px;display:grid;place-items:center}.snowGuests354 button,.snowBattle354 footer button{min-height:44px;width:100%;font-size:15px}.snowGuests354 button:disabled{opacity:.55}.snowRewards354{display:flex;align-items:center;justify-content:center;gap:25px;padding:10px;margin-top:12px;background:#fff9e6;border:1px solid #d6c6a5;border-radius:10px}.snowRewards354 strong{display:flex;align-items:center;gap:6px}.snowRewards354 img{width:27px;height:27px;object-fit:contain}.snowBattle354 footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}.snowBattle354 footer button{width:auto;min-width:140px;padding:8px 15px}
+@media(pointer:coarse){#modalRoot .snowBattle354{width:1040px;max-height:94%}.snowBattle354 h1{font-size:34px}.snowBattle354 header p,.snowSteps354 span{font-size:23px}.snowGuests354 button,.snowBattle354 footer button,.snowCard354 button{min-height:var(--storyTouch293,82px);font-size:22px}.snowPortrait354{height:142px}.snowGuests354 article>b{font-size:23px}.snowRewards354{font-size:23px}.snowCard354 p{font-size:20px}.snowCard354 h2{font-size:27px}}
+
+/* Beta 355 – winter yard activity */
+#snowYard355{position:absolute;z-index:25;top:66px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:linear-gradient(#f7fcff,#d2e7f4);color:#254e6e;border:2px solid #fff;border-radius:12px;padding:8px 12px;box-shadow:0 3px 8px #18384b55;font: bold 13px Verdana}#snowYard355[hidden]{display:none!important}#snowYard355 button{min-height:36px;padding:7px 14px}#snowYard355 span{white-space:nowrap}
+/* Beta 356 */
+.snowCard354:has([data-action="snowman356"]){background:linear-gradient(145deg,#fffaf0,#ddecf8);border-color:#abc8dc}.snowCard354:has([data-action="snowman356"]) h2{color:#315d77}
+
+/* Beta 357 */
+#crimePanel357{position:absolute;z-index:28;bottom:15%;left:3%;width:min(310px,35%);padding:12px 14px;background:linear-gradient(145deg,#fff9e9,#efe1c0);border:2px solid #c3a778;border-radius:12px;color:#324b55;box-shadow:0 6px 19px #172b3b44;font:14px/1.35 Arial,sans-serif}#crimePanel357[hidden]{display:none}#crimePanel357 small{font-weight:bold;letter-spacing:.05em;color:#8b6c3e;font-size:10px}#crimePanel357 h3{margin:5px 0;color:#315d77}#crimePanel357 p{margin:5px 0 9px}#crimePanel357 button{display:block;width:100%;margin-top:5px;min-height:36px;font-size:11px}@media(max-height:500px){#crimePanel357{bottom:16%;width:32%;padding:7px;max-height:65%;overflow:auto;font-size:12px}#crimePanel357 button{min-height:34px}}
+
+/* Beta 358 – Lakeview dialogue and compact mobile layout */
+#crimePanel357{width:min(330px,35%);background:linear-gradient(155deg,#fff9e9,#efe1c0);border-color:#b99a66;}#crimePanel357 h3{font-size:15px;letter-spacing:.035em}#crimePanel357 .crimeTalk358{border-top:1px solid #d5c3a0;margin:6px 0 8px;padding-top:5px}#crimePanel357 .crimeReply358{font-size:12px;line-height:1.35;margin:5px 0;color:#3e5058}#crimePanel357 .crimeReply358 b{color:#315d77;font-size:10px;display:block;letter-spacing:.035em}#crimePanel357 button:disabled{opacity:.55;cursor:default}@media(max-height:500px){#crimePanel357{width:35%;max-height:70%;bottom:13%;font-size:11px}#crimePanel357 .crimeReply358{font-size:11px}#crimePanel357 button{min-height:36px}}
+
+/* Beta 359 – Lakeview speaker portraits */
+#crimePanel357 .crimeSpeaker359{display:flex;align-items:center;gap:8px}#crimePanel357 .crimeSpeaker359 img{width:63px;height:82px;object-fit:cover;object-position:center top;flex:none;border-radius:8px;background:#d3d9d4;border:1px solid #adad98}#crimePanel357 .crimeSpeaker359 h3{margin:0 0 3px}#crimePanel357 .crimeSpeaker359 p{margin:0} @media(max-height:500px){#crimePanel357 .crimeSpeaker359 img{width:42px;height:56px}#crimePanel357 .crimeTalk358{margin:4px 0}}
+
+#crimePanel357 .crimeReply359{display:flex;align-items:center;gap:6px}#crimePanel357 .crimeReply359 img{width:26px;height:30px;object-fit:cover;object-position:top;border-radius:4px;flex:none}#crimePanel357 .crimeReply359 div{flex:1}
+
+/* Beta 360 – shared cinematic portrait stage and field conversation journal */
+#crimeDialogue360{position:absolute;inset:0;z-index:53;isolation:isolate;overflow:hidden;background:rgba(12,21,30,.76);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;animation:dialog275Fade .3s ease both}#crimeDialogue360[hidden]{display:none}#crimeDialogue360 .crimeDialogueCard360{position:relative;z-index:3;width:45%;max-height:82%;overflow:auto;padding:22px;border:2px solid #c3a778;border-radius:16px;background:linear-gradient(145deg,#fff9e9,#efe1c0);color:#324b55;box-shadow:0 12px 35px #06141b9e}#crimeDialogue360 small{color:#8b6c3e;font-weight:bold;font-size:12px}#crimeDialogue360 h2{color:#315d77;font: bold 25px Georgia,serif;margin:12px 0}#crimeDialogue360 p{font:17px/1.5 Arial,sans-serif;min-height:3em}#crimeDialogue360 button{width:100%;min-height:44px}#crimeDialogue360 .dialog275-name{bottom:12px}#crimePanel357 .crimeHistory360{margin:8px 0;padding:7px;border:1px solid #d5c3a0;border-radius:6px}#crimePanel357 .crimeHistory360 summary{cursor:pointer;font-size:11px;font-weight:bold;color:#315d77}#crimePanel357 .crimeHistory360>div{max-height:145px;overflow:auto;overscroll-behavior:contain}@media(max-height:500px){#crimeDialogue360{backdrop-filter:none}#crimeDialogue360 .crimeDialogueCard360{width:48%;padding:10px}#crimeDialogue360 h2{font-size:18px;margin:6px 0}#crimeDialogue360 p{font-size:14px;min-height:2em}#crimeDialogue360 .dialog275-name{font-size:12px;padding:4px 8px;bottom:5px}#crimePanel357 .crimeHistory360>div{max-height:72px}}
+/* The game surface is scaled to fit a landscape phone; compensate for that scale. */
+@media(max-height:500px){#crimeDialogue360 .crimeDialogueCard360{padding:18px}#crimeDialogue360 h2{font-size:30px;margin:9px 0}#crimeDialogue360 p{font-size:25px;line-height:1.35}#crimeDialogue360 small{font-size:17px}#crimeDialogue360 button{min-height:82px;font-size:23px}#crimeDialogue360 .dialog275-name{font-size:20px;padding:6px 12px}#crimePanel357 .crimeHistory360 summary{font-size:16px}#crimePanel357 .crimeReply358{font-size:17px}#crimePanel357 .crimeReply358 b{font-size:15px}#crimePanel357 .crimeHistory360>div{max-height:120px}}
+
+/* Beta 361: keep the complete approved policewoman portrait inside the stage. */
+.dialog275-actor[data-actor=policewoman]{height:94%;bottom:0}.dialog275-actor[data-actor=policewoman] img{object-fit:contain;object-position:center bottom}.ubDialogue361 .dialog275-panel{max-height:90%;overflow:auto}.ubDialogue361 .dialog275-panel button{min-height:44px}
+
+/* Beta 362: station controls and shared two-actor dialogue */
+#stationPanel362{position:absolute;z-index:28;bottom:15%;left:2.5%;width:248px;max-width:29%;padding:12px;background:linear-gradient(145deg,#fff9e9,#efe1c0);border:2px solid #c3a778;border-radius:12px;color:#324b55;box-shadow:0 6px 19px #172b3b44;font:14px/1.35 Arial,sans-serif;max-height:65%;overflow:auto}#stationPanel362[hidden],#stationDialogue362[hidden]{display:none}#stationPanel362 small{font-weight:bold;font-size:10px;color:#8b6c3e}#stationPanel362 h3{margin:5px 0;color:#315d77}#stationPanel362 p{margin:5px 0 8px}#stationPanel362 button{width:100%;min-height:36px;margin:3px 0;font-size:11px}#stationPanel362 button:disabled{opacity:.55}#stationPanel362 details{margin:7px 0;font-size:11px}#stationPanel362 details>div{max-height:120px;overflow:auto}#stationPanel362 summary{cursor:pointer;font-weight:bold}.stationTalks362{display:grid;grid-template-columns:1fr 1fr;gap:3px}#stationDialogue362{position:absolute;inset:0;z-index:53;isolation:isolate;overflow:hidden;background:rgba(12,21,30,.76);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;animation:dialog275Fade .3s ease both}.stationCard362{position:relative;z-index:3;width:45%;max-height:82%;overflow:auto;padding:22px;border:2px solid #c3a778;border-radius:16px;background:linear-gradient(145deg,#fff9e9,#efe1c0);color:#324b55;box-shadow:0 12px 35px #06141b9e}.stationCard362 small{color:#8b6c3e;font-weight:bold;font-size:12px}.stationCard362 h2{color:#315d77;font:bold 25px Georgia,serif;margin:12px 0}.stationCard362 p{font:17px/1.5 Arial,sans-serif;min-height:3em}.stationCard362 button{width:100%;min-height:44px}@media(max-height:500px){#stationPanel362{width:355px;max-width:32%;font-size:20px;padding:12px}#stationPanel362 small,#stationPanel362 details{font-size:17px}#stationPanel362 button{min-height:76px;font-size:18px}#stationDialogue362{backdrop-filter:none}.stationCard362{width:48%;padding:18px}.stationCard362 h2{font-size:30px;margin:9px 0}.stationCard362 p{font-size:25px;line-height:1.35}.stationCard362 small{font-size:17px}.stationCard362 button{min-height:82px;font-size:23px}}
+
+/* Beta 363: compact station journal, visible focus and restrained section accents */
+#stationPanel362 h3{border-bottom:1px solid #cdbd9a;padding-bottom:7px;letter-spacing:.025em}#stationPanel362 details{background:#ffffff60;border:1px solid #d5c7a6;border-radius:6px;padding:6px}#stationPanel362 details[open] summary{margin-bottom:5px}#stationPanel362 details p{border-bottom:1px solid #d5c7a655;padding-bottom:5px}#stationPanel362 button:focus-visible,#stationDialogue362 button:focus-visible{outline:2px solid #d4942b;outline-offset:2px}.stationCard362 h2{border-bottom:1px solid #cdbd9a;padding-bottom:9px}.stationCard362 small{letter-spacing:.07em}
+
+/* Beta 363: use the existing neighborhood parcel schedule, with clearer sender and status. */
+.parcelSender363{display:inline-block;margin:4px 0 0;padding:2px 6px;border:1px solid #c9ab7c;border-radius:4px;color:#794e32;background:#fff2dc;font-size:10px;font-weight:bold;letter-spacing:.06em}.winterParcel304.parcelReady304{border-color:#a6b16c;box-shadow:inset 0 0 0 1px #fff8df,0 3px 8px #28432a18}.winterParcel304 .parcelIcon304{filter:drop-shadow(0 3px 2px #4c34252b)}
+
+/* Beta 364 – readable station notes without altering global HUD layout */
+#stationPanel362 details summary{cursor:pointer;line-height:1.35;color:#34546a}#stationPanel362 details p{line-height:1.45}#stationPanel362 button{transition:filter .15s ease}#stationPanel362 button:hover:not(:disabled){filter:brightness(1.055)}@media(prefers-reduced-motion:reduce){#stationPanel362 button{transition:none}}
+
+/* Beta 365: legible follow-up records and conversation history */
+#stationPanel362 details div{max-height: min(28vh,190px);overflow:auto;overscroll-behavior:contain;padding:4px 6px}#stationPanel362 details p{border-bottom:1px solid #c5b99c55;padding:5px 0;margin:0} .ubEvidence365 .ubPaper320{min-width:0;overflow-wrap:anywhere}.ubEvidence365 .ubPaper320 p{line-height:1.55}.ubEvidence365 .ubChoices305{flex-wrap:wrap}.ubEvidence365 button{min-height:44px}
+
+/* Beta 366: compact, classic decoration controls */
+#placement152{gap:8px;max-width:880px;border-color:#fff1cf;background:linear-gradient(#fffdf1,#f0deb4);box-shadow:0 3px 0 #aa895b,0 6px 15px #24364e42}#placement152 #placementStatus152{min-width:110px;max-width:180px}#placement152 #placementLeft366,#placement152 #placementRotate152{font: bold 22px Verdana;min-width:42px;padding:5px 9px;color:#245670;background:linear-gradient(#f7fcff,#c6e4ed);border-color:#86b6c8}#placement152 button:not(:disabled):hover{filter:brightness(1.05)}#placement152 button:active{transform:translateY(1px)}.touchDecor292 #placement152 #placementLeft366,.touchDecor292 #placement152 #placementRotate152{min-width:67px;min-height:80px;font-size:30px}.touchDecor292 #placement152{max-width:1100px;gap:8px}.touchDecor292 #placement152 #placementStatus152{max-width:230px;min-width:100px}
+
+.touchDecor292 #placement152 button{min-height:max(80px,var(--storyTouch293,80px));min-width:max(80px,var(--storyTouch293,80px))}
+
+/* Beta 367: activity readability, keep the full existing HUD. */
+#activity119{border-color:#e5d4a9;box-shadow:0 2px 6px #20384944}#activityStage150{line-height:1.35;color:#34546a}#activityStop119{min-height:32px}#activityBar119{accent-color:#7da64e} @media(pointer:coarse){#activityStop119{min-height:44px}}
+
+/* Beta 368: keep keyboard focus visible, without moving the established interface. */
+#modalRoot .shopV2 button:focus-visible,#modalRoot .classicInventory button:focus-visible,#activityStop119:focus-visible{outline:2px solid #347c9b;outline-offset:2px}
+#activityStage150{font-variant-numeric:tabular-nums}
+
+/* Beta369: garden context menu stays readable during cooldown. */
+#objectMenu .watered144{opacity:.82}
+#objectMenu .watered144 small{font-variant-numeric:tabular-nums;font-weight:700}
+#objectMenu button:focus-visible{outline:2px solid #33778c;outline-offset:2px}
+
+/* Beta370: keep cleanup control and shop availability readable at the established HUD size. */
+#stopWalk326.cleanup370{font-variant-numeric:tabular-nums;background:linear-gradient(#fff9e8,#edd7a8);color:#654a2d;border-color:#c3a575}
+#modalRoot .shopV2 .product[data-availability370="ready"] .productArt{background:radial-gradient(ellipse at 50% 70%,#fdfaf0 0%,#edf0e7 73%)}
+#modalRoot .shopV2 .product[data-availability370="unaffordable"] .productArt,#modalRoot .shopV2 .product[data-availability370="locked"] .productArt{background:#eee7db}
+#modalRoot .shopV2 .shopFilters54 select:focus-visible{outline:2px solid #33778c;outline-offset:2px}
+#modalRoot .shopV2 .productTitle{overflow-wrap:anywhere}
+/* Preserve the shop illustration on full-quality touch devices while enlarging controls. */
+#modalRoot .shopV2 .product[data-availability370="ready"] .productArt{background:radial-gradient(ellipse at 50% 70%,#fdfaf0 0%,#edf0e7 73%)!important}
+#modalRoot .shopV2 .product[data-availability370="unaffordable"] .productArt,#modalRoot .shopV2 .product[data-availability370="locked"] .productArt{background:#eee7db!important}
+@media(pointer:coarse){
+ #game #stopWalk326.cleanup370{min-height:var(--storyTouch293,82px);font-size:21px;padding:8px 20px;bottom:15%;}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopFilters54 label{font-size:16px;min-height:40px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopFilters54 input{width:24px;height:24px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopFilters54 select,#game:not(.uiCompact353) #modalRoot .shopV2 .shopReset54{font-size:17px;min-height:40px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopFoot{flex-wrap:wrap;gap:4px;padding:4px 8px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopContent{height:365px}
+}

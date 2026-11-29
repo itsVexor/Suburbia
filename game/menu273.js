@@ -33,20 +33,39 @@ function hasWorldSave290(){
  return false;
 }
 function shouldPlayIntro290(){return get(INTRO_KEY290)!=='1'&&!hasWorldSave290();}
+function winterQuality303(p,mobile,cores,memory,reduced){
+ if(reduced||p.effects==='low')return false;
+ if(p.effects==='full')return true;
+ if(memory>0&&memory<4)return false;
+ return mobile?cores>=6:(Number(p.height)>480&&(!cores||cores>=4));
+}
 const mobile274=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1;
-let prefs={height:mobile274?480:720,fps:30,effects:mobile274?'low':'auto',style:'illustrated'};try{Object.assign(prefs,JSON.parse(get('suburbia_graphics68')||'{}'))}catch(e){}
+let prefs={height:mobile274?480:720,fps:30,effects:mobile274&&!winterQuality303({effects:'auto',height:480},true,Number(navigator.hardwareConcurrency)||0,Number(navigator.deviceMemory)||0,false)?'low':'auto',style:'illustrated'};try{Object.assign(prefs,JSON.parse(get('suburbia_graphics68')||'{}'))}catch(e){}
 if(![480,720,1080,1440].includes(Number(prefs.height)))prefs.height=720;if(![20,30,60].includes(Number(prefs.fps)))prefs.fps=30;if(!['auto','low','full'].includes(prefs.effects))prefs.effects='auto';if(!['illustrated','classic'].includes(prefs.style))prefs.style='illustrated';
 if(!get('suburbia_graphics68'))set('suburbia_graphics68',JSON.stringify(prefs));
 let soundOn=get('suburbia_sound273')!=='off',busy=false,failed=false;
+// Beta 302: same local calendar as winterDate106; presentation only.
+function syncChristmas302(now=new Date()){
+ const active=now.getMonth()===11&&now.getDate()>=1&&now.getDate()<=26;const coming=now.getMonth()===10&&now.getDate()>=25&&now.getDate()<=30;const teaser=$('christmasComing371');if(teaser){teaser.hidden=!coming;const days=31-now.getDate();teaser.textContent=coming?(days===1?'CHRISTMAS IS COMING · EVENT TOMORROW':'CHRISTMAS IS COMING · EVENT IN '+days+' DAYS') : '';}
+ screen.classList.toggle('christmas302',active);
+ screen.classList.toggle('quiet302',document.hidden||!winterQuality303(prefs,mobile274,Number(navigator.hardwareConcurrency)||0,Number(navigator.deviceMemory)||0,reduce()));
+ const deco=$('christmasMenu302');if(deco)deco.hidden=!active;
+}
+syncChristmas302();
+const winterMotion303=matchMedia('(prefers-reduced-motion: reduce)');winterMotion303.addEventListener?.('change',()=>syncChristmas302());
+window.addEventListener('focus',()=>syncChristmas302());
+setInterval(()=>{if(!document.hidden&&!screen.hidden)syncChristmas302();},30000);
+document.addEventListener('visibilitychange',()=>syncChristmas302());
+
 const click=new Audio();click.preload='none';click.src='assets/audio/click.mp3';click.volume=.21;
 function sfx(){if(!soundOn)return;try{click.currentTime=0;click.play().catch(()=>{})}catch(e){}}
 const keys={menuRes273:'height',menuFps273:'fps',menuFx273:'effects',menuStyle273:'style'};
-for(const [id,k] of Object.entries(keys)){const el=$(id);el.value=String(prefs[k]);el.addEventListener('change',()=>{sfx();prefs[k]=['height','fps'].includes(k)?Number(el.value):el.value;set('suburbia_graphics68',JSON.stringify(prefs));});}
+for(const [id,k] of Object.entries(keys)){const el=$(id);el.value=String(prefs[k]);el.addEventListener('change',()=>{sfx();prefs[k]=['height','fps'].includes(k)?Number(el.value):el.value;set('suburbia_graphics68',JSON.stringify(prefs));syncChristmas302();});}
 $('menuSound273').checked=soundOn;$('menuSound273').onchange=e=>{soundOn=e.target.checked;set('suburbia_sound273',soundOn?'on':'off');if(soundOn)sfx();else click.pause()};
 function closeSettings(){panel.hidden=true;settings.focus()}
 settings.onclick=()=>{if(busy)return;sfx();panel.hidden=false;$('menuRes273').focus()};$('menuDone273').onclick=()=>{sfx();closeSettings()};panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();sfx();closeSettings()}if(e.key==='Tab'){const a=[...panel.querySelectorAll('button,select,input')];if(e.shiftKey&&document.activeElement===a[0]){e.preventDefault();a.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===a.at(-1)){e.preventDefault();a[0].focus()}}});
 window.SRStartPrefs274=prefs;
-function load(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');let done=false;const finish=err=>{if(done)return;done=true;clearTimeout(timer);s.onload=s.onerror=null;if(err){s.remove();reject(err)}else resolve()};const timer=setTimeout(()=>finish(Error('Timed out: '+src)),30000);s.src=src+(src.includes('?')?'&':'?')+'v=293';s.async=false;s.onload=()=>finish();s.onerror=()=>finish(Error(src));document.body.appendChild(s)})}
+function load(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');let done=false;const finish=err=>{if(done)return;done=true;clearTimeout(timer);s.onload=s.onerror=null;if(err){s.remove();reject(err)}else resolve()};const timer=setTimeout(()=>finish(Error('Timed out: '+src)),30000);s.src=src+(src.includes('?')?'&':'?')+'v=374';s.async=false;s.onload=()=>finish();s.onerror=()=>finish(Error(src));document.body.appendChild(s)})}
 const loading285=$('loading285'),progress285=$('loadingProgress285'),label285=$('loadingLabel285'),percent285=$('loadingPercent285');
 function setLoading285(n,total){progress285.max=Math.max(1,total);progress285.value=n;percent285.textContent=Math.floor(100*n/Math.max(1,total))+'%';label285.textContent=n===total?'Starting game…':`Loading game scripts · ${n}/${total}`;}
 
@@ -72,7 +91,7 @@ function openingMovie277(){return new Promise(resolve=>{
  timer=setInterval(()=>{if(done)return;if(document.hidden){lastProgress=Date.now();return;}if(Date.now()-lastProgress>20000)finish()},1000);
 })}
 async function startGame277(){
- try{const files=JSON.parse($('gameScripts273').textContent);if(new URLSearchParams(location.search).get('renderer')==='pixi')files.unshift('vendor/pixi.min.js');loading285.hidden=false;loading285.setAttribute('aria-busy','true');setLoading285(0,files.length);const preload293=[];for(const src of files){const hint=document.createElement('link');hint.rel='preload';hint.as='script';hint.href=src+(src.includes('?')?'&':'?')+'v=293';document.head.appendChild(hint);preload293.push(hint);}for(let i=0;i<files.length;i++){await load(files[i]);setLoading285(i+1,files.length);}preload293.forEach(h=>h.remove());if(typeof render!=='function'||typeof state==='undefined')throw Error('Game engine');loading285.setAttribute('aria-busy','false');document.body.classList.remove('menu273-active');screen.classList.add('is-revealing');loading285.hidden=true;await wait(30);screen.classList.remove('is-loading');await wait(450);screen.hidden=true;document.getElementById('game').focus?.();}catch(e){console.error('Suburbia could not start',e);loading285.hidden=true;loading285.setAttribute('aria-busy','false');status.textContent='Unable to load the game. Please reload and try again.';screen.classList.remove('is-loading');play.textContent='RETRY';play.disabled=false;busy=false;failed=true;}
+ try{const files=JSON.parse($('gameScripts273').textContent);if(new URLSearchParams(location.search).get('renderer')==='pixi')files.unshift('vendor/pixi.min.js');loading285.hidden=false;loading285.setAttribute('aria-busy','true');setLoading285(0,files.length);const preload293=[];for(const src of files){const hint=document.createElement('link');hint.rel='preload';hint.as='script';hint.href=src+(src.includes('?')?'&':'?')+'v=374';document.head.appendChild(hint);preload293.push(hint);}for(let i=0;i<files.length;i++){await load(files[i]);setLoading285(i+1,files.length);}preload293.forEach(h=>h.remove());if(typeof render!=='function'||typeof state==='undefined')throw Error('Game engine');loading285.setAttribute('aria-busy','false');document.body.classList.remove('menu273-active');screen.classList.add('is-revealing');loading285.hidden=true;await wait(30);screen.classList.remove('is-loading');await wait(450);screen.hidden=true;document.getElementById('game').focus?.();}catch(e){console.error('Suburbia could not start',e);loading285.hidden=true;loading285.setAttribute('aria-busy','false');status.textContent='Unable to load the game. Please reload and try again.';screen.classList.remove('is-loading');play.textContent='RETRY';play.disabled=false;busy=false;failed=true;}
 }
 play.onclick=async()=>{if(busy)return;if(failed){location.reload();return}busy=true;sfx();play.disabled=true;settings.disabled=true;status.textContent='Entering Libertine Heights…';if(shouldPlayIntro290()){await openingMovie277()}else{screen.classList.add('is-loading');await wait(300)}await startGame277()};
 })();

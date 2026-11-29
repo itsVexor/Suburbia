@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="252" viewBox="0 0 360 252">
+<defs>
+ <linearGradient id="fur" x1=".2" x2=".8" y1="0" y2="1"><stop stop-color="#f5c884"/><stop offset=".48" stop-color="#d58c49"/><stop offset="1" stop-color="#9b6339"/></linearGradient>
+ <linearGradient id="belly" x1="0" x2="0.85" y1="0" y2="1"><stop stop-color="#fff2d9"/><stop offset="1" stop-color="#e4c6a2"/></linearGradient>
+ <linearGradient id="ear" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#cf7c7d"/><stop offset="1" stop-color="#f4c5ad"/></linearGradient>
+ <linearGradient id="back" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f4c487"/><stop offset="1" stop-color="#b37038"/></linearGradient>
+</defs>
+<ellipse cx="174" cy="222" rx="125" ry="15" fill="#283b2440"/>
+<!-- curled animated tail behind body -->
+<g transform="translate(0 0) rotate(7 270 155)">
+ <path d="M269 158 C325 159 335 114 314 95 C302 84 278 89 282 104 C284 115 300 115 303 104" fill="none" stroke="#67452d" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M269 158 C325 159 335 114 314 95 C302 84 278 89 282 104 C284 115 300 115 303 104" fill="none" stroke="#dda263" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M302 139 L320 134 M307 115 L325 118 M286 92 L300 96" fill="none" stroke="#ad6b3e" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- back legs and paws -->
+<path d="M239 178 Q275 178 273 210 Q274 220 252 223 L231 224 Q221 218 232 210 L244 203" fill="#ab7141" stroke="#785038" stroke-width="5"/>
+<path d="M206 183 L215 215 Q213 224 190 224 L169 224 Q160 217 176 210 L186 186" fill="url(#fur)" stroke="#785038" stroke-width="5"/>
+<!-- haunch and back, natural arched outline -->
+<path d="M128 143 C161 107 229 109 272 149 Q283 183 253 204 Q227 210 192 191 L162 194 C138 189 116 179 128 143Z" fill="url(#back)" stroke="#7a5233" stroke-width="5"/>
+<path d="M177 126 Q207 108 243 133" fill="none" stroke="#f8d7a1" stroke-width="9" opacity=".7"/>
+<path d="M202 139 Q227 150 229 177" fill="none" stroke="#aa6b3c" stroke-width="8" opacity=".65"/>
+<path d="M233 139 L253 164 M222 153 L242 172 M183 135 L199 154" fill="none" stroke="#a36d41" stroke-width="6" stroke-linecap="round"/>
+<!-- chest and long forelegs -->
+<path d="M119 149 Q138 143 158 157 Q171 179 159 207 L151 221 L118 221 L114 184Z" fill="url(#belly)" stroke="#946a48" stroke-width="5"/>
+<path d="M113 176 Q110 205 111 219 Q96 227 76 219 Q74 212 92 208 L90 177" fill="url(#fur)" stroke="#7c563b" stroke-width="5"/>
+<path d="M144 179 L153 219 Q143 226 126 224 L119 216 L122 174" fill="url(#fur)" stroke="#7c563b" stroke-width="5"/>
+<path d="M79 219 L92 218 M124 222 L134 220 M181 221 L191 220" stroke="#74563e" stroke-width="2.5"/>
+<!-- ears behind face -->
+<path d="M65 107 L65 49 L107 81 Q123 69 151 65 L158 115Z" fill="url(#fur)" stroke="#724d33" stroke-width="5" stroke-linejoin="round"/>
+<path d="M75 95 L76 68 L102 87" fill="url(#ear)" stroke="#d59d85" stroke-width="2"/>
+<path d="M128 79 L159 48 L158 114" fill="url(#fur)" stroke="#724d33" stroke-width="5" stroke-linejoin="round"/>
+<path d="M136 84 L151 64 L149 98" fill="url(#ear)"/>
+<!-- cheek, muzzle and chin -->
+<path d="M56 120 Q61 93 88 87 Q113 73 146 88 Q166 100 167 135 Q164 155 144 171 Q122 185 95 174 Q59 173 50 148 Q37 140 56 120Z" fill="url(#fur)" stroke="#785039" stroke-width="5"/>
+<path d="M55 144 Q79 136 106 147 Q132 132 160 143 Q164 170 126 173 L80 167Z" fill="url(#belly)" opacity=".96"/>
+<path d="M86 105 Q108 100 124 107" fill="none" stroke="#a96d40" stroke-width="6" stroke-linecap="round"/>
+<path d="M74 121 Q84 114 100 123 Q87 142 72 131Z" fill="#f5eccb" stroke="#5c4830" stroke-width="3"/>
+<path d="M122 121 Q135 113 148 119 Q144 135 129 135Z" fill="#f5eccb" stroke="#5c4830" stroke-width="3"/>
+<ellipse cx="87" cy="125" rx="5" ry="10" fill="#547952"/><ellipse cx="135" cy="125" rx="5" ry="10" fill="#547952"/>
+<ellipse cx="85" cy="121" rx="2.1" ry="3.3" fill="#fff9de"/><ellipse cx="133" cy="121" rx="2.1" ry="3.3" fill="#fff9de"/>
+<path d="M102 145 L117 145 Q112 153 107 154Z" fill="#b66362" stroke="#955657" stroke-width="1.4"/>
+<path d="M108 154 Q107 161 99 163 M108 154 Q111 161 119 163" stroke="#875c4b" stroke-width="2.4" fill="none"/>
+<path d="M88 146 L48 142 M89 152 L43 153 M90 158 L52 166 M128 146 L174 138 M128 151 L179 150 M127 158 L172 164" fill="none" stroke="#fff3db" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M91 93 L107 90 M118 90 L132 92" stroke="#ffdcb0" stroke-width="4" opacity=".65"/>
+
+</svg>

@@ -279,37 +279,15 @@
 
 /* Beta 350: the game is a scaled 1280x720 scene. Use logical scene units, never viewport width inside it. */
 @media (pointer:coarse){
- #modalRoot .phone73overlay{gap:0;padding:10px}
- #modalRoot .phone73device{width:650px;height:690px;max-height:97%;max-width:96%;padding:10px 12px 8px}
- #modalRoot .phone73device:has(.large345),#modalRoot .phone73device:has(.caseNotesLarge349){width:820px!important}
- #modalRoot .phone73speaker{margin-bottom:5px}
- #modalRoot .phone73home,#modalRoot .phone73close{display:none}
- #modalRoot .phone73nav{flex:0 0 auto;min-height:var(--storyTouch293,80px);font-size:max(22px,calc(var(--storyTouch293,80px)*.34));padding:2px 9px}
- #modalRoot .phone73nav button{min-width:var(--storyTouch293,80px);min-height:var(--storyTouch293,80px);font-size:max(32px,calc(var(--storyTouch293,80px)*.55))}
- #modalRoot .phone73status{font-size:max(16px,calc(var(--storyTouch293,80px)*.25));padding:4px 12px}
- #modalRoot :is(.phone73wall,.phone73list,.phone73thread){min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:max(23px,calc(var(--storyTouch293,80px)*.34));overflow-wrap:anywhere}
- #modalRoot .phone73device :is(.phone73accept,.phone73row,.phone74replies button,.phone73thread button,.phone73list button,.phone101albumLink,.phone73apps button){min-height:var(--storyTouch293,80px);font-size:max(23px,calc(var(--storyTouch293,80px)*.34));white-space:normal;touch-action:manipulation;max-width:100%}
- #modalRoot .phone73device :is(.phone73list h2,.phone73thread h2){font-size:max(30px,calc(var(--storyTouch293,80px)*.43))}
- #modalRoot .caseNotes349 :is(.caseObjective349 h3,.caseObjective349 p,.caseHint349,.caseObservation349,.caseNotesHead349 small,.caseNotes349>h3){font-size:inherit}
- #modalRoot .caseNotesLarge349 :is(.caseObjective349 h3,.caseObjective349 p,.caseHint349,.caseObservation349){font-size:max(28px,calc(var(--storyTouch293,80px)*.42))}
- #modalRoot .caseNotes349 .caseNotesHead349{flex-wrap:wrap}
- #modalRoot .caseNotes349 .caseObservation349 summary{min-height:var(--storyTouch293,80px);display:list-item;padding:8px 0}
- #modalRoot .safePhone345 .willowTiles207{width:min(100%,calc(var(--storyTouch293,80px)*3 + 20px));gap:7px}
- #modalRoot .safePhone345.large345 .willowTiles207{width:min(100%,calc(var(--storyTouch293,80px)*3.6 + 20px))}
- #modalRoot .safePhone345 .willowTiles207 button{min-width:0;min-height:var(--storyTouch293,80px);font-size:max(26px,calc(var(--storyTouch293,80px)*.45))}
  #modalRoot .fieldPhone348.phoneExpanded345 .fieldDevice348{width:min(690px,calc(100% - 24px));display:flex;flex-direction:column}
  #modalRoot .fieldPhone348.phoneExpanded345 .archiveNotes164{min-height:0;overflow:auto;touch-action:pan-y;font-size:max(24px,calc(var(--storyTouch293,80px)*.34))!important}
  #modalRoot .fieldPhone348.phoneExpanded345 :is(.archiveNotes164 button,.fieldPhoneButton345){min-height:var(--storyTouch293,80px);font-size:max(22px,calc(var(--storyTouch293,80px)*.34));white-space:normal}
  #modalRoot .fieldPhone348.phoneExpanded345 .fieldDeviceTop348{font-size:max(18px,calc(var(--storyTouch293,80px)*.27));flex-wrap:wrap}
 }
 @media (pointer:coarse) and (orientation:portrait){
- #modalRoot .phone73device{width:1050px}
- #modalRoot .phone73device:has(.large345),#modalRoot .phone73device:has(.caseNotesLarge349){width:1160px!important}
- #modalRoot .phone73apps{grid-template-columns:repeat(2,minmax(0,1fr))}
  #modalRoot .fieldPhone348.phoneExpanded345 .fieldDevice348{width:calc(100% - 12px)}
 }
 @media (pointer:coarse){
- #modalRoot .caseNotesLarge349{font-size:max(26px,calc(var(--storyTouch293,80px)*.40))!important}
  #modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .archiveNotes164{font-size:max(24px,calc(var(--storyTouch293,80px)*.34))!important}
  #modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .archiveNotes164 h2{font-size:max(30px,calc(var(--storyTouch293,80px)*.43))!important}
  #modalRoot .fieldPhone348.phoneExpanded345 .worldRail218 .fieldDialogue222 p{font-size:inherit}
@@ -486,4 +464,167 @@
  #game:not(.uiCompact353) #modalRoot .shopV2 .shopFilters54 select,#game:not(.uiCompact353) #modalRoot .shopV2 .shopReset54{font-size:17px;min-height:40px}
  #game:not(.uiCompact353) #modalRoot .shopV2 .shopFoot{flex-wrap:wrap;gap:4px;padding:4px 8px}
  #game:not(.uiCompact353) #modalRoot .shopV2 .shopContent{height:365px}
+}
+
+/* Beta 375: keep cinematic close buttons circular; override generic touch story-button sizing. */
+#modalRoot .dialog275-stage .dialog275-panel button.btnRed{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;box-sizing:border-box;border-radius:50%!important;padding:0!important;display:grid;place-items:center;line-height:1!important;font-size:23px!important;aspect-ratio:1;flex:none}
+@media(pointer:coarse){#modalRoot .dialog275-stage .dialog275-panel button.btnRed{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;max-width:56px!important;max-height:56px!important;font-size:29px!important}}
+
+
+/* Beta 377: same handset as desktop, in scene units. Graphics settings never alter its size. */
+#modalRoot .phone73apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modalRoot .phone73apps .phoneAppLabel376{white-space:nowrap;word-break:normal;overflow-wrap:normal;line-height:1.2}
+#modalRoot .phone73device{max-width:96%}
+#modalRoot :is(.phone73wall,.phone73list,.phone73thread){min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
+/* Only explicit puzzle/text zoom may enlarge the phone, on all platforms equally. */
+#modalRoot .phone73device:has(.large345),#modalRoot .phone73device:has(.caseNotesLarge349){width:440px!important}
+#game #bottom button.questDock377:not(:disabled),#game #btnReturnHome.questDock377:not(:disabled){background:linear-gradient(#fff9cf,#efd078)!important;border-color:#bc8b2f!important;color:#684a16!important;box-shadow:0 0 0 2px #fff3ac,0 0 9px #e8bb54!important;position:relative}
+#game #btnReturnHome.questDock377:not(:disabled){position:absolute}
+#game #bottom button.questDock377:not(:disabled)::after,#game #btnReturnHome.questDock377:not(:disabled)::after{content:'!';position:absolute;right:-4px;top:-7px;background:#a94924;color:white;border:2px solid white;border-radius:50%;width:17px;height:17px;display:grid;place-items:center;font:bold 11px Verdana;pointer-events:none;z-index:1}
+@media(prefers-reduced-motion:no-preference){#game #bottom button.questDock377:not(:disabled),#game #btnReturnHome.questDock377:not(:disabled){animation:dockHint377 1.8s ease-in-out infinite}@keyframes dockHint377{50%{box-shadow:0 0 0 2px #fff8cc,0 0 12px #f4d57c}}}
+
+/* Beta 378 – no layout redesign. Keep the two objective lines clear of the progress bar. */
+#game #bottom #questHint:has(#questProgress:not([hidden])) #questAction{margin-top:2px!important;line-height:12px!important;max-height:24px!important}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ #game #bottom #questHint:has(#questProgress:not([hidden])) #questAction{line-height:15px!important;max-height:30px!important}
+}
+#game.quietGuide378 #bottom button.questDock377,#game.quietGuide378 #btnReturnHome.questDock377{animation:none!important}
+
+/* Beta 397: winter palette polish, existing geometry and hitboxes unchanged. */
+#game.christmas110 #bottom #questHint:not(.episodeReady300){background:linear-gradient(180deg,#fffdfa 0%,#f8f4e8 60%,#e8dbc4 100%)!important;border-color:#c3a778!important;box-shadow:inset 0 1px #fff!important}
+#game.christmas110 #winterLabel106{background:linear-gradient(#fffdf1,#e8d5ad)!important;border-color:#c8aa77!important;color:#68472a!important}
+#game.christmas110 #modalRoot .winterHub289>header{background:linear-gradient(115deg,#fffdfa,#e5eef7);border-color:#b0c6d9;box-shadow:inset 0 1px #fff}
+#game.christmas110 #modalRoot .winterDaily289{border-color:#b6cadd;border-left-color:#be9457;background:linear-gradient(#fffdf6,#edf5fb)}
+#game.christmas110 #modalRoot .winterHub289 .winterDaily289 progress{accent-color:#487eaa}
+
+/* Beta 403: hand-painted Christmas accents, event-only, no geometry change. */
+#game.christmas110 #modalRoot .winterHub289{background:linear-gradient(160deg,#fffdfa,#f4e9d5 72%,#e9edf0)!important;border-color:#c3a16b!important;box-shadow:0 0 0 1px #fff3d4,0 8px 26px #19324445!important}
+#game.christmas110 #modalRoot .winterHub289>header{background:radial-gradient(circle at 88% 20%,#fff 0 2px,transparent 3px) 0 0/47px 31px,linear-gradient(115deg,#fffdfa,#e0edf6);border-color:#bca16f;box-shadow:inset 0 0 0 1px #fff8e4}
+#game.christmas110 #modalRoot .winterHub289 h1{color:#315d7c;text-shadow:0 1px #fff}
+#game.christmas110 #modalRoot .winterDaily289{background:linear-gradient(#fffdf6,#f3ead7);border-color:#c3a778;border-left-color:#b88742}
+#game.christmas110 #modalRoot .winterHub289 .winterChapters289 article{background:linear-gradient(#fffefa,#e4eff7);border-color:#a6bfd1;box-shadow:inset 0 0 0 1px #fff9eb}
+#game.christmas110 #modalRoot .winterHub289 .winterChapterTitle289{color:#315d7c;border-bottom-color:#bda77d}
+#game.christmas110 #bottom #questHint:not(.episodeReady300){background:linear-gradient(#fffdf5,#f0e2c7)!important;border-color:#c5a36d!important}
+#game.christmas110 #bottom .hudFrame300::after{filter:drop-shadow(0 0 2px #f4cb69);opacity:1}
+
+#game.christmas110 #modalRoot .winterHub289>header{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2044%22%3E%3Cg%20stroke%3D%22%23365d43%22%20stroke-width%3D%221.1%22%3E%3Cpath%20fill%3D%22%23567d51%22%20d%3D%22M45%2027Q20%2025%206%208Q18%207%2019%201Q27%2012%2033%208Q35%2018%2045%2027Z%22%2F%3E%3Cpath%20fill%3D%22%2372925b%22%20d%3D%22M45%2027Q54%204%2076%202Q72%2010%2084%2011Q70%2019%2076%2025Q56%2024%2045%2027Z%22%2F%3E%3Cpath%20fill%3D%22%23416b4b%22%20d%3D%22M45%2027Q21%2039%205%2030Q16%2024%2013%2020Q27%2022%2045%2027Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23b2bd79%22%20d%3D%22M13%2010L45%2027L76%209M12%2030L45%2027%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%239f333a%22%20stroke-width%3D%22.8%22%20fill%3D%22%23c84043%22%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2226%22%20r%3D%225.2%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2223%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2231%22%20r%3D%224.7%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f7c4a4%22%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2224%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2221%22%20r%3D%221.1%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right 13px bottom 4px/61px 30px no-repeat,radial-gradient(circle at 88% 20%,#fff 0 2px,transparent 3px) 0 0/47px 31px,linear-gradient(115deg,#fffdfa,#e0edf6)}
+#game.christmas110 #modalRoot .daily250modal{border-color:#c3a16b!important;box-shadow:0 0 0 1px #fff3d4,0 8px 26px #19324445!important}
+#game.christmas110 #modalRoot .daily250head{background:linear-gradient(180deg,#f9f4e3,#dfc79c)!important;color:#68472a!important;border-bottom:1px solid #bca16f}
+#game.christmas110 #modalRoot .daily250body{background:linear-gradient(160deg,#fffefa,#e6f0f7)!important}
+#game.christmas110 #modalRoot .daily250tile.current{border-color:#b68a42!important;box-shadow:inset 0 0 0 1px #fff1c5,0 0 5px #d5b66e!important}
+
+/* Beta 407 – clearer shop controls, same classic geometry. */
+#modalRoot .shopV2 .shopCategories button.active{border-color:#a47b42!important;background:linear-gradient(#fff9e0,#e9d2a3)!important;color:#65461c!important}
+#modalRoot .shopV2 .shopCategories button:focus-visible,#modalRoot .shopV2 .searchClear115:focus-visible{outline:2px solid #347c9b;outline-offset:-2px}
+#modalRoot .shopV2 .shopShelf{overscroll-behavior:contain;scrollbar-gutter:stable}
+#modalRoot .shopV2 .searchShell input::-webkit-search-cancel-button{display:none}
+#modalRoot .shopV2 .searchShell input{min-width:0}
+#modalRoot .shopV2 .shopFilters54 label{cursor:pointer}
+@media(pointer:coarse){
+ #modalRoot .shopV2 .searchShell{height:45px;top:8px;gap:6px}
+ #modalRoot .shopV2 .searchShell input{font-size:20px;min-height:36px}
+ #modalRoot .shopV2 .searchClear115{width:37px;height:37px;flex-basis:37px;font-size:23px}
+ #modalRoot .shopV2 .shopCategories button small{font-size:12px;line-height:1.15}
+ #modalRoot .shopV2 .shopFilters54 label{min-height:44px}
+ #modalRoot .shopV2 .shopShelf{scrollbar-width:auto}
+}
+/* More readable catalogue on small landscape screens; keep all categories and hostess. */
+#modalRoot .shopV2 .productTitle{font-size:13px!important;line-height:1.2!important}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ #game:not(.uiCompact353) #modalRoot .shopV2{width:1200px;height:660px;padding:18px 19px 11px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopTitle{font-size:25px!important}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopCategories{width:960px;height:80px;margin-top:43px;gap:3px;padding:0 3px 6px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopCategories button{flex:1 1 0;min-width:0;padding:2px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopCategories button small{font-size:15px;line-height:1.15}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopContent{grid-template-columns:minmax(0,1fr) 183px;height:365px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .productTitle{font-size:18px!important;min-height:44px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .productMeta{font-size:14px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .productArt .modelAngle22{min-width:65px;min-height:36px;font-size:16px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .productArt .modelAngle22 span{font-size:13px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopCount{font-size:14px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopFilters54 label{font-size:15px}
+ #game:not(.uiCompact353) #modalRoot .shopV2 .shopFoot{margin:4px 0;gap:8px;min-height:70px}
+}
+
+
+/* Beta 412: universal winter map and field panels, no hitbox or layout changes. */
+.mapWinter412{display:none}.mapField412{font-weight:bold!important;font-style:normal!important}
+#game.christmas110 .mapWinter412{display:inline-block;font: bold 10px Verdana;color:#6b4828;background:#fff2d6;border:1px solid #c9ab72;border-radius:4px;padding:2px 6px;margin-top:3px}
+#game.christmas110 #modalRoot .map87Header,#game.christmas110 #modalRoot .map87Footer{background:linear-gradient(#fffdf3,#e0edf7)!important;border-color:#c5a779!important}
+#game.christmas110 #modalRoot .map87Backdrop{filter:saturate(.62) brightness(1.05) hue-rotate(7deg)}
+#game.christmas110 #modalRoot .map87Shade{background:radial-gradient(circle at 8% 12%,#ffffffb0,transparent 25%),radial-gradient(circle at 94% 90%,#d1e6f3a0,transparent 32%),linear-gradient(180deg,#d9eaf32a,#c3d9ee55);box-shadow:inset 0 0 20px #ecf8ffb0;pointer-events:none}
+#game.christmas110 :is(#crimePanel357,#clubPanel236,#willowPanel208,#stationPanel362){border-color:#c4aa7a!important;background:linear-gradient(145deg,#fffdf5,#e5eef5)!important;color:#304d5b!important}
+#game.christmas110 #clubPanel236 :is(small,span,.clubSocial236 b){color:#5d4b35}
+#game.christmas110 #clubPanel236 .clubSocial236 button span{color:inherit}
+#stationPanel362,#crimePanel357{overscroll-behavior:contain;scrollbar-color:#95b3c4 #eef3f6;scrollbar-width:thin}
+
+/* Beta 414: seasonal accents for green special locations; no new controls or hitboxes. */
+#game.christmas110 #clubPanel236::before{content:"✦  HOME FOR CHRISTMAS  ✦";display:block;margin:0 0 7px;padding:4px 5px;text-align:center;background:linear-gradient(#fff4d6,#e8d1a2);border:1px solid #bc9561;border-radius:4px;color:#75452c;font:bold 10px Georgia,serif;letter-spacing:.5px;pointer-events:none}
+#game.christmas110 #clubPanel236 .clubSocial236 button:not(.clubClose236){background:linear-gradient(#725668,#4c3448);border-color:#bca07d;color:#fff4db}
+
+/* Beta 415: responsive final-act evidence layout. */
+.finaleGrid415{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.finaleGrid415 .ubPaper320{min-width:0;display:flex;flex-direction:column}.finaleGrid415 .ubPaper320 button{margin-top:auto}.finaleAnswers415{display:grid;gap:8px}.finaleAnswers415 button{white-space:normal;line-height:1.3;text-align:center;min-height:36px}.finaleRecords415{max-height:90%;overflow:auto}.finaleGrid415 .ubPaper320 p{overflow-wrap:anywhere}@media(max-width:900px),(max-height:500px){.finaleGrid415{grid-template-columns:repeat(2,minmax(0,1fr))}.finaleGrid415 .ubPaper320:last-child{grid-column:1/-1}.finaleRecords415{max-height:94%;overflow:auto}.finaleAnswers415 button{min-height:34px}}
+
+/* Beta 416: temporary end card, film to follow. */
+.endOverlay416{background:rgba(13,25,32,.88);display:flex;align-items:center;justify-content:center}.endPanel416{box-sizing:border-box;width:min(620px,90%);max-height:94%;overflow:auto;text-align:center;padding:clamp(16px,4vw,36px);background:linear-gradient(155deg,#263a40,#17262c);color:#f6ecd2;border:2px solid #c5a36d;border-radius:16px;box-shadow:0 12px 40px #0008}.endPanel416 h1{font-family:Georgia,serif;font-size:clamp(22px,4vw,38px);color:#ffe6ad;margin:12px 0}.endPanel416 h2{color:#f8dfa7;letter-spacing:.18em;margin:10px 0}.endPanel416 p{color:#e9dfc8;margin:8px 0}.endRule416{height:1px;background:linear-gradient(90deg,transparent,#c5a36d,transparent);margin:14px auto}.endPanel416 .endNote416{font-size:13px;line-height:1.4}.endPanel416 .btnGreen{margin-top:12px;white-space:normal}.endPanel416 small{letter-spacing:.13em;color:#e3c88f}
+
+/* Beta 418: cinematic finale, native video controls, season selected at completion. */
+.endFilmOverlay418{background:#0b1019;display:flex;align-items:center;justify-content:center;z-index:1000}.endFilmPanel418{width:min(94%,1100px);max-height:96%;display:flex;flex-direction:column;align-items:center;gap:6px;color:#f6e2b7;min-height:0}.endFilmPanel418 video{display:block;width:100%;max-height:77vh;object-fit:contain;background:#000;border:1px solid #c5a36d;border-radius:6px}.endFilmFooter418{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(10px,1.5vw,16px);letter-spacing:.07em}.endFilmFooter418 button{min-height:32px;white-space:nowrap}.endFilmPanel418 p{font-size:12px;margin:0;color:#fff}.endPanel416 .btnGreen{margin-inline:4px}
+
+.endFilmHelp420{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;max-width:100%;text-align:center}.endFilmHelp420[hidden]{display:none}.endFilmHelp420 button{min-height:32px}.endFilmHelp420 p{max-width:100%}
+
+/* Beta 421: unscaled viewport cinematic, black fade in/out. Preserve all film titles. */
+.endCinema421{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:2147483646;background:#000;overflow:hidden;isolation:isolate;outline:none;display:grid;place-items:center;animation:endBlackIn421 .38s ease-out both;touch-action:none;overscroll-behavior:contain}
+.endCinema421 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000;border:0;border-radius:0;pointer-events:none;opacity:0;transition:opacity .42s ease;user-select:none;-webkit-user-select:none}
+.endCinema421.playing421 video{opacity:1;transition-delay:.38s}.endCinema421.ending421 video{opacity:0;transition-delay:0s}.endCinema421.return421{animation:endBlackOut421 .42s ease-in both}
+.endCinemaHelp421{position:absolute;z-index:2;max-width:min(90%,420px);text-align:center;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:20px;color:#f8e9ca;background:#141719e8;border:1px solid #9a8057;border-radius:12px;font:15px/1.45 system-ui,sans-serif;touch-action:manipulation}.endCinemaHelp421[hidden]{display:none!important}.endCinemaHelp421 p{flex:1 0 100%;margin:0}.endCinemaHelp421 button{font:600 13px system-ui,sans-serif;color:#f8e9ca;background:#2c414b;border:1px solid #a68d60;border-radius:6px;min-height:44px;padding:10px 15px;cursor:pointer}.endCinemaHelp421 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes endBlackIn421{from{opacity:0}to{opacity:1}}@keyframes endBlackOut421{from{opacity:1}to{opacity:0}}@media(prefers-reduced-motion:reduce){.endCinema421{animation-duration:.01s}.endCinema421 video{transition-duration:.01s;transition-delay:0s!important}.endCinema421.return421{animation-duration:.01s}}
+/* Beta 423: mocktail menu, scoped to bartender. */
+#game #clubPanel236.clubBarMenu341{left:50%;right:auto;top:50%;transform:translate(-50%,-50%);width:920px;max-width:88%;max-height:76%;padding:20px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;border:2px solid #bc9465!important;border-radius:16px;background:linear-gradient(145deg,#fffaf0,#f0e2d0)!important;color:#443246!important;box-shadow:0 12px 40px #10122580;}
+#game.christmas110 #clubPanel236.clubBarMenu341{background:linear-gradient(145deg,#fffdf4,#e8f0f5)!important;border-color:#d4b37a!important;}
+#game #clubPanel236.clubBarMenu341::before{display:none;}
+#game #clubPanel236 .clubCardHeader423{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #d5bf9e;}
+#game #clubPanel236 .clubCardHeader423>div:first-child{flex:1;min-width:0;}
+#game #clubPanel236 .clubCardHeader423 small{font:bold 15px Arial;letter-spacing:1.6px;color:#84623e;}
+#game #clubPanel236 .clubCardHeader423 h2{font:bold 35px Georgia,serif;color:#443246;margin:5px 0;}
+#game #clubPanel236 .clubCardHeader423 p{font:18px Georgia,serif;margin:0;color:#67534f;}
+#game #clubPanel236 .clubWallet423{border:1px solid #c7b38f;background:#fff9e9;border-radius:10px;padding:10px 15px;text-align:right;}
+#game #clubPanel236 .clubWallet423 strong{font:bold 23px Arial;color:#356344;margin:4px 0 0;}
+#game #clubPanel236 .clubX423,#game #clubPanel236 .clubCardFooter423 button{border:1px solid #ae896b;border-radius:8px;background:linear-gradient(#71556b,#4e364c);color:#fffaf0;font:bold 20px Arial;cursor:pointer;min-height:44px;}
+#game #clubPanel236 .clubX423{width:48px;height:48px;font-size:30px;flex-shrink:0;align-self:flex-start;}
+#game #clubPanel236.clubBarMenu341 .clubDrinks341{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0;}
+#game #clubPanel236.clubBarMenu341 .clubDrinks341 button{margin:0;padding:10px 8px 12px;min-height:0;gap:6px;border:1px solid #c9ad84;border-radius:12px;background:linear-gradient(#fffdf7,#f3e8d5);color:#47394a;box-shadow:0 3px 6px #735c3719;cursor:pointer;justify-content:flex-start;}
+#game #clubPanel236.clubBarMenu341 .clubDrinks341 button:hover:not(:disabled),#game #clubPanel236.clubBarMenu341 .clubDrinks341 button:focus-visible{outline:2px solid #c49546;outline-offset:2px;background:#fffef8;}
+#game #clubPanel236.clubBarMenu341 .clubDrinks341 button:disabled{opacity:.55;cursor:not-allowed;}
+#game #clubPanel236 .clubDrinkArt423{width:100%;border-radius:8px;background:radial-gradient(ellipse at 50% 62%,#fffdf4 0%,#f0e2ce 82%);border-bottom:3px solid var(--drink423);}
+#game #clubPanel236 .clubDrinkArt423 img{height:150px;width:100%;object-fit:contain;display:block;}
+#game #clubPanel236 .clubDrinkName423{font:bold 19px/1.2 Georgia,serif;color:#47394a;min-height:23px;}
+#game #clubPanel236 .clubDrinkNote423{font:14px/1.3 Arial;color:#655951;min-height:37px;}
+#game #clubPanel236 .clubDrinkPrice423{font:bold 20px Arial;color:#fffaf0;background:#4e6850;border:1px solid #3c523d;border-radius:15px;padding:6px 16px;}
+#game #clubPanel236 .clubCardFooter423{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+#game #clubPanel236 .clubCardFooter423 span{font:bold 15px Arial;color:#6b5b4b;}
+#game #clubPanel236 .clubCardFooter423 button{padding:9px 22px;}
+@media (pointer:coarse),(max-width:900px){
+ #game #clubPanel236.clubBarMenu341{width:1120px;max-width:91%;max-height:84%;padding:18px;}
+ #game #clubPanel236 .clubCardHeader423 small{font-size:20px;letter-spacing:.7px;}
+ #game #clubPanel236 .clubCardHeader423 h2{font-size:38px;}
+ #game #clubPanel236 .clubCardHeader423 p{font-size:23px;}
+ #game #clubPanel236 .clubWallet423 strong{font-size:28px;}
+ #game #clubPanel236 .clubX423{width:84px;height:76px;font-size:42px;}
+ #game #clubPanel236 .clubDrinkName423{font-size:24px;min-height:29px;}
+ #game #clubPanel236 .clubDrinkNote423{font-size:18px;min-height:46px;}
+ #game #clubPanel236 .clubDrinkPrice423{font-size:25px;padding:8px 20px;}
+ #game #clubPanel236 .clubCardFooter423 span{font-size:19px;}
+ #game #clubPanel236 .clubCardFooter423 button{font-size:24px;min-height:76px;padding:9px 28px;}
+}
+#game #clubPanel236.clubBarMenu341{z-index:90;top:49%;}
+#game #clubPanel236.clubBarMenu341 .clubDrinkPrice423{color:#fffaf0!important;}
+@media (pointer:coarse),(max-width:900px){
+ #game #clubPanel236.clubBarMenu341{max-height:79%;padding:14px;}
+ #game #clubPanel236 .clubCardHeader423{padding-bottom:8px;}
+ #game #clubPanel236 .clubCardHeader423 p{font-size:21px;}
+ #game #clubPanel236.clubBarMenu341 .clubDrinks341{margin:10px 0;}
+ #game #clubPanel236 .clubDrinkArt423 img{height:135px;}
+ #game #clubPanel236 .clubDrinkNote423{min-height:40px;}
+ #game #clubPanel236 .clubX423,#game #clubPanel236 .clubCardFooter423 button{min-height:82px;}
 }

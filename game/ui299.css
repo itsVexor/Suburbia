@@ -44,27 +44,6 @@
 #game .float189{font-variant-numeric:tabular-nums;font-size:17px;line-height:25px;padding:0 10px;border-color:#fff1c8;box-shadow:0 2px 4px #31241d45}
 #game .float189-cash{background:#406c35}#game .float189-xp{background:#69488b}#game .float189-mood{background:#875921}
 @media (pointer:coarse) and (max-height:600px) and (orientation:landscape){
- #modalRoot .phone73device{width:610px;height:618px;max-height:86%;padding:12px 14px 8px}
- #modalRoot .phone73status{font-size:21px;padding:6px 16px}
- #modalRoot .phone73nav{min-height:74px;font-size:22px}
- #modalRoot .phone73nav button{min-width:82px;min-height:76px;font-size:36px}
- #modalRoot .phone73wall{padding:13px 15px}
- #modalRoot .phone73clock{font-size:48px}
- #modalRoot .phone73wall>small{font-size:19px}
- #modalRoot .phone73apps{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 2px}
- #modalRoot .phone73apps button{font-size:18px;min-height:100px;padding:9px 3px;gap:6px}
- #modalRoot .phone73apps i{width:55px;height:55px}
- #modalRoot .phone73apps em{font-size:17px;right:0;top:0}
- #modalRoot .phone101albumLink{min-height:78px;font-size:23px;margin:7px auto}
- #modalRoot .phone73wall>p{font-size:18px}
- #modalRoot .phone73list,#modalRoot .phone73thread{font-size:23px;padding:15px 20px;line-height:1.4}
- #modalRoot .phone73list h2,#modalRoot .phone73thread h2{font-size:30px}
- #modalRoot .phone73row{min-height:80px;padding:10px;font-size:23px}
- #modalRoot .phone73row small,#modalRoot .phone73row time{font-size:19px}
- #modalRoot .phone73bubble{font-size:25px}
- #modalRoot .phone73accept,#modalRoot .phone74replies button,#modalRoot .phone73thread button,#modalRoot .phone73list button{min-height:80px;font-size:23px;touch-action:manipulation;white-space:normal}
- #modalRoot .phone73home{display:none}
- #modalRoot .phone73close{min-height:64px;font-size:20px;padding:6px 30px}
  #modalRoot .bookPage{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
  #modalRoot .bookPage .questTask{min-height:95px}
  #modalRoot .bookPage .questTask b{font-size:22px}
@@ -75,8 +54,6 @@
 }
 @media(prefers-reduced-motion:reduce){#modalRoot .phone73apps button{transition:none!important}}
 @media (pointer:coarse) and (max-height:600px) and (orientation:landscape){
- #modalRoot .phone73saved,#modalRoot .phone73thread>small,#modalRoot .reply91>small,#modalRoot .phone74replies>small,#modalRoot .phone74receipt{font-size:19px;line-height:1.35}
- #modalRoot .phone73close{min-height:76px}
  #modalRoot .notebookLayout{width:900px;height:610px}
  #modalRoot .bookPage h1{font-size:30px}
  #modalRoot .bookPage .bookIntro p{font-size:22px;line-height:1.4}

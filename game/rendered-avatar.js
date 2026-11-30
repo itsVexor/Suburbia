@@ -54,18 +54,18 @@ window.SRRenderedAvatar=(()=>{
   c.restore();return true;
  }
  // Beta186: a full seated sprite with its existing forearm articulated around the elbow.
- function sideMeal186(c,a,x,y,s,turn,lift){
+ function sideMeal186(c,a,x,y,s,turn,lift,mode="eat",gesture=null){
   const f=frame(a,'sit','left',0,.999);if(!f||f.view!=='left'||f.img.naturalWidth!==384||!frame(a,'idle','back',0))return false;
   const female=Number(a.gender)===1,anchor=f.clip.anchors?.left?.[f.ix];if(!anchor)return false;
   const elbow=female?[228,202]:[235,198],hand=female?[281,217]:[288,211];
   const shape=female?[[222,193],[237,197],[251,203],[272,208],[280,203],[299,207],[300,231],[270,224],[247,217],[224,213]]:[[229,189],[243,194],[264,200],[281,198],[307,192],[309,222],[283,226],[268,219],[247,213],[231,207]];
-  const k=.136*s*720/f.p.height,angle=-1.85*lift,sign=turn>0?1:-1;
+  const k=.136*s*720/f.p.height,angle=-(mode==='drink'?1.72:1.85)*lift,sign=turn>0?1:-1;
   const path=()=>{c.moveTo(...shape[0]);for(const pt of shape.slice(1))c.lineTo(...pt);c.closePath();};
   c.save();c.translate(x,y);c.scale(k*sign,k);c.translate(-anchor[0],-anchor[1]);
   c.save();c.beginPath();c.rect(0,0,384,384);path();c.clip('evenodd');c.drawImage(f.img,0,0);c.restore();
   c.save();c.translate(...elbow);c.rotate(angle);c.translate(-elbow[0],-elbow[1]);c.save();c.beginPath();path();c.clip();c.drawImage(f.img,0,0);c.restore();
   // Fork handle starts inside the actual rendered palm, and moves with it.
-  c.save();c.translate(...hand);c.rotate(-.16+lift*.28);c.strokeStyle='#a8bac1';c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(-2,1);c.lineTo(17,1);c.stroke();c.strokeStyle='#879ea7';c.lineWidth=1.15;for(const dy of [-3,0,3]){c.beginPath();c.moveTo(15,dy+1);c.lineTo(22,dy+1);c.stroke();}c.restore();c.restore();c.restore();return true;
+  if(gesture&&!gesture.prop){c.restore();c.restore();return true;}c.save();c.translate(...hand);c.rotate(-.16+lift*.28);if(mode==='drink'){c.rotate(-angle);c.fillStyle='#b8d5db';c.strokeStyle='#728e95';c.lineWidth=1.5;c.beginPath();c.moveTo(-7,-17);c.lineTo(7,-17);c.lineTo(5,2);c.lineTo(-5,2);c.closePath();c.fill();c.stroke();c.fillStyle='#d5a56d';c.fillRect(-4,gesture&&gesture.phase==='sip'?-6:-9,8,gesture&&gesture.phase==='sip'?6:9);c.restore();c.restore();c.restore();return true;}c.strokeStyle='#a8bac1';c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(-2,1);c.lineTo(17,1);c.stroke();c.strokeStyle='#879ea7';c.lineWidth=1.15;for(const dy of [-3,0,3]){c.beginPath();c.moveTo(15,dy+1);c.lineTo(22,dy+1);c.stroke();}if(gesture?.food&&lift>.12){c.fillStyle='#b68754';c.beginPath();c.ellipse(20,1,5,3,0,0,Math.PI*2);c.fill();}c.restore();c.restore();c.restore();return true;
  }
  // Genuine rear sprite; fixed feet and subtle reaching motion from the existing texture.
  function rearCook134(c,a,x,y,s,clock,turn,engage=1){
@@ -124,6 +124,8 @@ window.SRRenderedAvatar=(()=>{
   c.save();c.translate(ex,ey);c.rotate(delta);c.translate(-ex,-ey);c.beginPath();trace();c.clip();c.drawImage(f.img,0,0);c.restore();
   c.restore();const u=hx-ex,v=hy-ey;return {x:x+sign*k*(ex+u*Math.cos(delta)-v*Math.sin(delta)-ax),y:y+k*(ey+u*Math.sin(delta)+v*Math.cos(delta)-ay)};
  }
+ // Reuse existing full-body cooking grip and actual walking legs; keep the tray on the rendered palm.
+ function carryMeal427(c,a,x,y,s,view,phase){const p=packs.get(key(a));if(!p)return null;const v=[view,view==='right'?'right':'left','front'].find(v=>p.clips.walk?.views?.[v]&&(p.clips.cook?.grips?.[v]||p.actionGrip25?.[v]));if(!v)return null;const w=frame(a,'walk',v,0,phase),upper=frame(a,'cook',v,0,.8);if(!w||!upper||w.view!==v||upper.view!==v||w.clip!==p.clips.walk||upper.clip!==p.clips.cook||w.img.naturalWidth!==384||upper.img.naturalWidth!==384)return null;const grip=upper.clip.grips?.[v]?.[upper.ix]||p.actionGrip25?.[v]?.[upper.ix];if(!grip)return null;const [ax,ay]=p.anchor,k=.136*s*720/p.height,hip=Number(a.gender)===1?190:203;c.save();c.fillStyle='rgba(12,22,19,.17)';c.beginPath();c.ellipse(x,y,15*s,4*s,0,0,Math.PI*2);c.fill();c.translate(x,y);c.scale(k,k);c.translate(-ax,-ay);c.save();c.beginPath();c.rect(0,hip,384,384-hip);c.clip();c.drawImage(w.img,0,0);c.restore();c.save();c.beginPath();c.rect(0,0,384,hip+1);c.clip();c.drawImage(upper.img,0,0);c.restore();c.restore();return {x:x+(grip[0]-ax)*k,y:y+(grip[1]-ay)*k};}
  function actionGrip(a,view,clock,s=1.13,pose='cook',phase=null){const f=frame(a,pose,view,clock,phase);if(!f)return null;const q=f.clip.grips?.[f.view]?.[f.ix]||(f.clip===f.p.clips.cook?f.p.actionGrip25?.[f.view]?.[f.ix]:null);if(!q)return null;const [ax,ay]=f.p.anchor;const k=720/f.p.height*.136*s;return {x:(q[0]-ax)*k,y:(q[1]-ay)*k};}
  function dualGrip58(a,view,clock,s=1.13){const f=frame(a,'clank',view,clock);const points=f?.clip?.dualGrips?.[f.view]?.[f.ix];if(!points)return null;const [ax,ay]=f.p.anchor,k=720/f.p.height*.136*s;return points.map(([x,y])=>({x:(x-ax)*k,y:(y-ay)*k}));}
  function detail(c,a,view){const p=packs.get(key(a)),im=image(p?.detail10?.views?.[view],a);if(!im)return false;const q=p.anchor||[192,360],h=p.height||328;const s=720/h;const ratio=im.naturalWidth/384;const dx=110-q[0]*s,dy=720-q[1]*s;c.drawImage(im,dx,dy,im.naturalWidth*s/ratio,im.naturalHeight*s/ratio);SRFace65.draw(c,a,p.detail10.views[view],view,dx,dy,s/ratio);return true;}
@@ -157,5 +159,5 @@ window.SRRenderedAvatar=(()=>{
   if(lift>.16&&lift<.91){const ang=-.05+lift*2.02,dx=0,dy=female?48:53;const hx=elbow[0]-192+dx*Math.cos(ang)-dy*Math.sin(ang),hy=elbow[1]-hip-18+dx*Math.sin(ang)+dy*Math.cos(ang);c.save();c.translate(hx,hy);c.rotate(ang);c.fillStyle='#e6bb77';c.strokeStyle='#aa7542';c.lineWidth=1.5;c.beginPath();c.moveTo(-7,-5);c.lineTo(6,-6);c.lineTo(0,5);c.closePath();c.fill();c.stroke();c.restore();}
   c.restore();return true;
  }
- return {socialArm340,groundPicnic244,preloadPose,faceCloseup,draw,rearMeal,sideMeal186,rearCook134,sinkWork155,actionGrip,dualGrip58,detail,warm,stats:()=>({requested:images.size,warmed:warmed.size,sequenceLoads:sequenceLoads80,pending:pending266.size,queued:queue266.size,estimatedDecodedBytes:total266,failed:failed266.size,loaded:[...images.values()].filter(i=>i.complete&&i.naturalWidth).length}),frameCount:(a,pose,view)=>packs.get(key(a))?.clips?.[pose]?.views?.[view]?.length||0,hasDetail:a=>!!packs.get(key(a))?.detail10?.views?.right,sleep,portrait,thumb,status,key,packCount:(window.SR_RENDERED_PACKS||[]).length,has:a=>packs.has(key(a)),hasPose:(a,pose)=>!!packs.get(key(a))?.clips?.[pose]};
+ return {carryMeal427,socialArm340,groundPicnic244,preloadPose,faceCloseup,draw,rearMeal,sideMeal186,rearCook134,sinkWork155,actionGrip,dualGrip58,detail,warm,stats:()=>({requested:images.size,warmed:warmed.size,sequenceLoads:sequenceLoads80,pending:pending266.size,queued:queue266.size,estimatedDecodedBytes:total266,failed:failed266.size,loaded:[...images.values()].filter(i=>i.complete&&i.naturalWidth).length}),frameCount:(a,pose,view)=>packs.get(key(a))?.clips?.[pose]?.views?.[view]?.length||0,hasDetail:a=>!!packs.get(key(a))?.detail10?.views?.right,sleep,portrait,thumb,status,key,packCount:(window.SR_RENDERED_PACKS||[]).length,has:a=>packs.has(key(a)),hasPose:(a,pose)=>!!packs.get(key(a))?.clips?.[pose]};
 })();

@@ -628,3 +628,26 @@
  #game #clubPanel236 .clubDrinkNote423{min-height:40px;}
  #game #clubPanel236 .clubX423,#game #clubPanel236 .clubCardFooter423 button{min-height:82px;}
 }
+/* Beta 453: use more of the scaled game surface on phones; keep actions side by side. */
+#modalRoot .ubEnvelope453 .ubChoices305,#modalRoot .ubRoute453 .ubChoices305{flex-direction:row;align-items:stretch;justify-content:center;flex-wrap:nowrap}
+#modalRoot .ubEnvelope453 .ubChoices305 button,#modalRoot .ubRoute453 .ubChoices305 button{width:auto;flex:1;min-width:0}
+#modalRoot .ubRoute453 .ubRouteChoice453.solved453:disabled{background:#e1edd9!important;color:#355b37!important;border-color:#82a177!important;opacity:1!important;filter:none!important}
+@media (max-width:900px),(max-height:520px){
+ #modalRoot .ubEnvelope453,#modalRoot .ubRoute453{width:94%!important;max-width:1120px!important;max-height:94%!important;padding:13px!important}
+ #modalRoot .ubEnvelope453 h1,#modalRoot .ubRoute453 h1{font-size:29px!important}
+ #modalRoot .ubEnvelope453 p,#modalRoot .ubRoute453 p{font-size:19px!important;line-height:1.25;margin:6px 0}
+ #modalRoot .ubRoute453 .ubRouteDocs453 article{font-size:18px!important;line-height:1.15;padding:8px!important}
+ #modalRoot .ubRoute453 .ubRouteDocs453 article small{font-size:14px!important}
+ #modalRoot .ubRoute453 .ubRouteChoice453{font-size:18px!important;min-height:40px;padding:5px!important}
+ #modalRoot .ubRoute453 .ubRouteOrigin453,#modalRoot .ubRoute453 .ubReceipt453{font-size:19px!important}
+ #modalRoot .ubRoute453 .ubRouteOrigin453 small,#modalRoot .ubRoute453 .ubRouteTargets453 small,#modalRoot .ubRoute453 .ubRouteArrow453 small{font-size:14px!important}
+ #modalRoot .ubRoute453 .ubRouteMap453{margin:6px 0;padding:8px;grid-template-columns:1fr .4fr 1.6fr}
+ #modalRoot .ubRoute453 [data-route-status453]{font-size:17px!important}
+ #modalRoot .ubEnvelope453 .ubPull453 strong{font-size:19px!important}
+ #modalRoot .ubEnvelope453 .ubPull453 small,#modalRoot .ubEnvelope453 .ubEnvelopeFront453 small,#modalRoot .ubEnvelope453 .ubPaperSlot453 small,#modalRoot .ubEnvelope453 .ubPaperSlot453 b{font-size:15px!important}
+ #modalRoot .ubEnvelope453 .ubEnvelopeFront453{font-size:17px!important;height:57px}
+ #modalRoot .ubEnvelope453 .ubEnvelopeBody453{padding-bottom:57px}
+ #modalRoot .ubEnvelope453 .ubPaperSlot453 .ubNote305{font-size:19px!important}
+ #modalRoot .ubEnvelope453 .ubChoices305 button,#modalRoot .ubRoute453 .ubChoices305 button{font-size:18px!important;min-height:42px;padding:7px!important}
+}
+

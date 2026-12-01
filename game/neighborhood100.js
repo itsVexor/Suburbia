@@ -44,7 +44,7 @@ function memoryVisitMarkup100(){const photo=state.beachPhoto98?.photo,valid=type
 function paintVisit100(){const cn=$('visit100photo');if(!cn)return;const bg=new Image();bg.src='assets/beach/shore.png';const outfit={...defaultAvatar,...state.beachPhoto98.outfit},style=state.beachPhoto98.photoStyle||pref68.style;SRPhoto99.warm(outfit,style);let attempts=0;function draw(){if(!cn.isConnected)return;if(SRPhoto99.paintFallback(cn.getContext('2d'),outfit,bg,style))return;if(++attempts<30)setTimeout(draw,120);}draw();}
 function completeVisit100(choice){if(overlay!=='memoryVisit100'||!visitEligible100()||!['copies','album'].includes(choice))return false;
  const n=neighborhood100;state.neighborhood100={choice};gainMood127(3);const phone=getPhone73();if(!phone.messages.some(m=>m.id==='summerMemory100'))phone.messages.push({id:'summerMemory100',from:'Natalie',time:'18:45',text:choice==='copies'?'Evelyn and Daniel loved their copies! Thank you for making the afternoon special.':'I am glad we have the photo in our album. Some little moments are worth keeping.',read:false});
- n.mode='leaving';n.age=0;n.wave=0;n.index=n.route.length-2;overlay='';persistGameSilently();render();popup('A summer memory saved! +3 mood',4200);sound('reward');return true;
+ n.mode='leaving';n.age=0;n.wave=0;n.index=n.route.length-2;overlay='';persistGameSilently();render();popup('A summer memory saved! +3 mood',4200);return true;
 }
 // Tiny hand-painted leaves and drifting petals: no obstacle, quest or economy changes.
 function appendNeighborhoodDetails100(layers){if(lowEffects68()||window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;

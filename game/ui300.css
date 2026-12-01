@@ -651,3 +651,60 @@
  #modalRoot .ubEnvelope453 .ubChoices305 button,#modalRoot .ubRoute453 .ubChoices305 button{font-size:18px!important;min-height:42px;padding:7px!important}
 }
 
+
+/* Beta 463 – classic crate and energy panels, inspired by the original game's warm materials. */
+#hud #energyPlus463{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;line-height:1;color:inherit;pointer-events:auto}
+#hud #energyPlus463 span{display:inline-block}
+#hud #energyPlus463:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#modalRoot .classicInventory.inventory463{position:relative;display:flex;flex-direction:column;width:790px!important;max-width:92%!important;height:510px!important;max-height:91%!important;padding:13px 22px 14px!important;border:12px solid #8a6746!important;border-left-width:40px!important;border-right-width:40px!important;border-radius:9px!important;background:repeating-linear-gradient(0deg,#543822 0px,#66462d 61px,#432b1d 63px,#63422c 65px)!important;box-shadow:inset 0 0 0 2px #cba981,0 5px 0 #493322,0 14px 28px #0007!important;overflow:visible!important;color:#f7ecd5!important}
+#modalRoot .inventory463:before,#modalRoot .inventory463:after{content:'';position:absolute;top:48%;width:13px;height:53px;border-radius:6px;background:#3a2a20;box-shadow:inset 0 1px 5px #0009,0 1px 0 #d9b78e;pointer-events:none}
+#modalRoot .inventory463:before{left:-27px}#modalRoot .inventory463:after{right:-27px}
+#modalRoot .inventory463 h1{font:italic 700 31px Georgia,serif!important;color:#fff4de!important;text-shadow:0 2px 2px #321e12!important;margin:0!important;line-height:1.15!important}
+#modalRoot .inventorySubtitle463{color:#e6d3b8!important;text-align:center;margin:4px 0 9px!important;font:12px Verdana!important}
+#modalRoot .inventory463 .inventoryTabs{flex:none;gap:4px}
+#modalRoot .inventory463 .inventoryTabs button{width:30%;border:1px solid #a48b6c!important;border-radius:9px 9px 0 0!important;background:linear-gradient(#e2d4bd,#baaa8f)!important;color:#4f402e!important;box-shadow:none!important;font-size:13px!important;min-height:34px;padding:6px!important}
+#modalRoot .inventory463 .inventoryTabs button.selected{background:#fff5e0!important;border-color:#e1c49b!important;color:#483723!important;box-shadow:inset 0 3px #fff!important}
+#modalRoot .inventory463 .inventoryShelf{flex:1;min-height:0;height:auto!important;margin:0!important;padding:12px!important;border:5px solid #d3b48e!important;border-radius:5px!important;background:repeating-linear-gradient(0deg,#6e4730 0px,#80563b 63px,#5f3d29 65px,#80563b 67px)!important;box-shadow:inset 0 2px 8px #2c1b15aa!important;grid-auto-rows:125px!important;gap:9px!important;overflow:auto;scrollbar-color:#d4b28b #67432e}
+#modalRoot .inventory463 .inventoryCard{background:linear-gradient(#fffdf7,#e9e1d3)!important;border:2px solid #bba78c!important;border-radius:7px!important;color:#4b3b2b!important;box-shadow:0 2px 3px #291b1780!important;min-width:0;font-size:12px!important;overflow-wrap:anywhere}
+#modalRoot .inventory463 .inventoryCard span{background:linear-gradient(#8aa451,#58752e)!important;color:white!important;border:1px solid #53722e;font-weight:700}
+#modalRoot .inventory463 .inventoryEmpty{background:#fff4df!important;color:#694d35!important;border-radius:6px;padding:14px;align-self:start;margin:5px;font-size:13px!important}
+#modalRoot .inventory463 .storageTools268{flex:none;margin:0!important;padding:7px!important;border-radius:0!important;background:#e6d4ba!important;gap:6px;flex-wrap:wrap}
+#modalRoot .inventory463 .storageTools268 input{min-width:85px;flex:1 1 125px}
+#modalRoot .inventory463 .inventoryFooter{flex:none;gap:8px;color:#fff3dd!important;padding-top:9px!important;font-size:13px!important}
+#modalRoot .inventory463 .inventoryFooter span{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#modalRoot .inventory463 .inventoryFooter small{font-size:12px;color:#e3ceb0}
+#modalRoot .inventory463 .inventoryFooter button{min-height:32px;white-space:nowrap}
+#modalRoot .panel.energy463{position:relative;width:470px!important;max-width:90%!important;height:auto!important;max-height:90%!important;overflow:visible!important;padding:22px 22px 18px!important;border:5px double #b2a183!important;border-radius:12px!important;background:linear-gradient(145deg,#fffdf4,#efe6d1)!important;box-shadow:0 5px 0 #a18b68,0 16px 35px #0006!important;text-align:center;color:#5a432c!important}
+#modalRoot .energy463 h1{font:italic 700 30px Georgia,serif!important;color:#624a32!important;text-shadow:0 1px #fff!important;margin:0 0 10px!important}
+#modalRoot .energy463 p{font-size:14px!important;line-height:1.35;color:#5a432c!important;margin:8px 0 12px!important}
+#modalRoot .energyCards463{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;background:#815236;border:3px solid #68452b;border-radius:7px;padding:6px}
+#modalRoot .energyCards463>div{background:linear-gradient(#fffdf7,#ede3ce);border:1px solid #bcaa8c;border-radius:4px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+#modalRoot .energyCards463 img{width:48px;height:48px;object-fit:contain}
+#modalRoot .energyCards463 small{font:700 10px Verdana;color:#765a3e}
+#modalRoot .energyCards463 strong{font:700 21px Verdana;color:#24647a;white-space:nowrap}
+#modalRoot .energy463 progress{display:block;width:100%;height:12px;margin:12px 0 4px;accent-color:#42a8c3}
+#modalRoot .energy463 .energyHint463{font-size:12px!important;color:#78634e!important}
+#modalRoot .energy463 .btnGreen{min-width:140px;min-height:34px}
+#modalRoot .energyLeaf463{position:absolute;bottom:-12px;width:62px;height:62px;object-fit:contain;pointer-events:none}
+#modalRoot .energyLeaf463.left{left:-19px;transform:rotate(-25deg)}#modalRoot .energyLeaf463.right{right:-19px;transform:scaleX(-1) rotate(-25deg)}
+@media (max-width:900px),(max-height:520px){
+ #modalRoot .classicInventory.inventory463{width:1040px!important;height:565px!important;border-left-width:30px!important;border-right-width:30px!important;padding:10px 16px!important}
+ #modalRoot .inventory463:before{left:-22px}#modalRoot .inventory463:after{right:-22px}
+ #modalRoot .inventory463 h1{font-size:36px!important}
+ #modalRoot .inventorySubtitle463{font-size:17px!important}
+ #modalRoot .inventory463 .inventoryTabs button{font-size:20px!important;min-height:54px}
+ #modalRoot .inventory463 .inventoryShelf{grid-auto-rows:139px!important}
+ #modalRoot .inventory463 .inventoryCard b,#modalRoot .inventory463 .inventoryCard span{font-size:16px!important}
+ #modalRoot .inventory463 .inventoryCard small{font-size:14px!important}
+ #modalRoot .inventory463 .inventoryFooter,#modalRoot .inventory463 .inventoryFooter small{font-size:17px!important}
+ #modalRoot .inventory463 .storageTools268 :is(input,select,button,label,span){font-size:16px!important}
+ #modalRoot .panel.energy463{width:680px!important;padding:20px 25px!important}
+ #modalRoot .energy463 h1{font-size:38px!important}
+ #modalRoot .energy463 p{font-size:22px!important}
+ #modalRoot .energyCards463 small{font-size:17px!important}
+ #modalRoot .energyCards463 strong{font-size:28px!important}
+ #modalRoot .energy463 .energyHint463{font-size:17px!important}
+ #modalRoot .energy463 .btnGreen{font-size:20px!important;min-height:60px}
+}
+#modalRoot .classicInventory.inventory463 p.inventorySubtitle463{color:#f4dfc2!important;text-shadow:0 1px #362315!important}
+#modalRoot .inventory463 .inventoryCard b,#modalRoot .inventory463 .inventoryCard small,#modalRoot .inventory463 .inventoryTabs button{font-family:Verdana,sans-serif!important}

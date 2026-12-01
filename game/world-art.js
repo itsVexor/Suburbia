@@ -8,12 +8,12 @@ window.SRWorldArt=(()=>{
  function leaf(c,x,y,r,a,col){c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(-r,0);c.quadraticCurveTo(0,-r*.85,r,0);c.quadraticCurveTo(0,r*.85,-r,0);c.fillStyle=col;c.fill();c.restore()}
  function crown(c,x,y,rx,ry,seed,snow=0){
   // Layered clusters with a lit upper surface, shaded undersides and irregular contour.
-  const g=c.createRadialGradient(x-rx*.35,y-ry*.42,2,x,y,rx*1.16);g.addColorStop(0,'#a7c951');g.addColorStop(.42,'#669b32');g.addColorStop(.78,'#3f732a');g.addColorStop(1,'#285222');
+  const g=c.createRadialGradient(x-rx*.35,y-ry*.42,2,x,y,rx*1.16);g.addColorStop(0,snow?'#a7c951':'#b2c85d');g.addColorStop(.42,snow?'#669b32':'#739c3c');g.addColorStop(.78,snow?'#3f732a':'#48732f');g.addColorStop(1,snow?'#285222':'#305329');
   let outline=[];for(let i=0;i<60;i++){let a=i*6.283/60,r=.91+.075*Math.sin(i*1.9+seed)+rand(seed+i)*.09;outline.push([x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*r]);}path(c,outline,g);
-  const pal=['#355a29','#487b31','#63963a','#83b047','#a2c65a','#c0d77b'];
+  const pal=snow?['#355a29','#487b31','#63963a','#83b047','#a2c65a','#c0d77b']:['#36572b','#527b35','#70983f','#8bb34e','#abc866','#d0df8a'];
   let groups=[];for(let i=0;i<58;i++){let a=rand(seed+i*31)*6.283,r=Math.sqrt(rand(seed+i*31+3))*.82;groups.push([x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*r,i]);}groups.sort((a,b)=>b[1]-a[1]);
   for(let [xx,yy,i] of groups){let rr=3+rand(i*7+seed)*4;const light=Math.max(0,Math.min(4,Math.round(2-(yy-y)/ry*1.6-(xx-x)/rx*.8+rand(i+seed)*.65)));const grad=c.createRadialGradient(xx-rr*.35,yy-rr*.4,1,xx,yy,rr*1.15);grad.addColorStop(0,pal[light+1]);grad.addColorStop(1,pal[Math.max(0,light-1)]);oval(c,xx,yy,rr,rr*.78,grad);
-   for(let j=0;j<10;j++){const a=rand(seed+i*19+j*7)*6.283,d=Math.sqrt(rand(seed+i*13+j*11))*rr*.83,px=xx+Math.cos(a)*d,py=yy+Math.sin(a)*d;leaf(c,px,py,1.35+rand(i*9+j)*1.75,a,pal[Math.max(0,Math.min(5,light+(py<yy?1:0)+(j%3===0?1:0)))]);if(j%4===0)line(c,px-.8,py,px+.6,py-.4,'#e1e9a845',.4);}
+   for(let j=0;j<10;j++){const a=rand(seed+i*19+j*7)*6.283,d=Math.sqrt(rand(seed+i*13+j*11))*rr*.83,px=xx+Math.cos(a)*d,py=yy+Math.sin(a)*d;leaf(c,px,py,1.35+rand(i*9+j)*1.75,a,pal[Math.max(0,Math.min(5,light+(py<yy?1:0)+(j%3===0?1:0)))]);if(j%4===0)line(c,px-.8,py,px+.6,py-.4,snow?'#e1e9a845':'#e5e9ae60',.4);}
   }
   // Snow sits on each individual foliage cluster, not over the entire silhouette.
   // A scalloped lower edge follows the branch profile; cached with the tree art.

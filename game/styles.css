@@ -1606,3 +1606,17 @@
 
 /* Beta 472: text-only fallback for an unavailable optional beach photograph. */
 #game .beachMemoryUnavailable472{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;min-height:70px;color:#745b3b;background:#f3e8cf;font:bold 12px/1.35 Arial,sans-serif;overflow-wrap:anywhere;}
+
+/* Beta 476: localization layout; scoped to existing wardrobe and story UI. */
+html[lang=pl] #modalRoot .classicCreator11 :is(.creatorTabs button,.subtabs11 button,.creatorFoot small,.creatorLinked4,.choice b,.match19){white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+html[lang=pl] #modalRoot .classicCreator11 .creatorFoot{flex-wrap:wrap;gap:4px}
+html[lang=pl] #modalRoot .classicCreator11 .creatorFoot button{white-space:normal}
+html[lang=pl] #modalRoot .ubSide309{min-width:0;overflow-wrap:break-word}
+html[lang=pl] #modalRoot .ubSide309 button{white-space:normal;overflow-wrap:anywhere}
+html[lang=pl] #modalRoot .ubCallTop312{gap:6px;flex-wrap:wrap}
+
+/* Beta 477: longer localized story copy. */
+html[lang=pl] #modalRoot :is(.ubChoices305 button,.caseEyebrow,.roomsLead300 h2,.ubPaper320 h2,.ubFields321 dd,.ubFields321 dt){white-space:normal;overflow-wrap:break-word;min-width:0}
+html[lang=pl] #modalRoot .ubCard305 p{overflow-wrap:break-word;line-height:1.35}
+html[lang=pl] #modalRoot .ubChoices305{flex-wrap:wrap}
+html[lang=pl] #modalRoot .ubChoices305 button{max-width:100%;height:auto;min-height:32px}

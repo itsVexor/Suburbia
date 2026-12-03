@@ -1,0 +1,28 @@
+.news473-launch{position:relative}.news473-launch [data-news473-count]{background:#b94045;color:#fff;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:bold}.news473-launch [hidden]{display:none!important}.news473{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:auto;background:#f8f2e4;color:#244451;border-radius:5px;padding:10px;box-sizing:border-box;font-family:Verdana,Arial,sans-serif;overscroll-behavior:contain}.news473-header{display:flex;align-items:center;gap:8px;padding:3px 1px 9px;border-bottom:1px solid #d5c7aa}.news473-header>span{display:grid;place-items:center;width:34px;height:34px;background:#315b64;color:#fff6de;border-radius:8px;font-size:24px}.news473-header h2{margin:0;font-size:17px;color:#234e60}.news473-header small{color:#766c57;font-size:10px}.news473-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 0}.news473-tabs button{font: bold 10px Verdana,Arial,sans-serif;min-height:30px;border:1px solid #d0c3a9;border-radius:5px;padding:4px 2px;background:#fff9ed;color:#36515c;overflow-wrap:anywhere;cursor:pointer}.news473-tabs button[aria-pressed=true]{background:#315c6b;color:white;border-color:#315c6b}.news473-list{display:grid;gap:7px}.news473-card{display:flex;align-items:flex-start;gap:7px;padding:8px;background:#fffdf6;border:1px solid #e0d4bc;border-radius:8px;box-shadow:0 1px 3px #29414814}.news473-card.news473-live{background:#fff8e4;border-color:#c5a96c}.news473-card small{display:block;color:#9e3f36;font-weight:700;font-size:9px;line-height:1.35}.news473-card h3{margin:4px 0;font-size:13px;color:#274b5b}.news473-card p{margin:0;font-size:11px;line-height:1.55;color:#42505a}.news473-art{max-width:52px;max-height:64px;object-fit:contain;flex-shrink:0}.news473-language{display:block}.news473-language small{display:block;margin-top:3px;font-size:10px}.news473 button:focus-visible{outline:2px solid #bf8d39;outline-offset:1px}@media(max-height:500px){.news473{padding:7px}.news473-header{padding-bottom:5px}.news473-tabs{padding:5px 0}}
+.phone73screen > .news473{flex:1;min-height:0}
+
+.news473-ingame{margin:8px 0;padding:8px;background:#fff9ed;color:#36515c;border:1px solid #d0c3a9;border-radius:6px}.news473-ingame select{max-width:100%;margin-left:8px;min-height:28px}.news473-ingame small{line-height:1.35}.news473-tabs button{min-height:36px}.news473-launch{min-height:32px}.news473-card{flex-shrink:0}.news473-header,.news473-tabs{flex-shrink:0}.news473-list{align-content:start}.news473{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+/* The game stage is scaled as a unit on phones. Enlarge only NEWS, not story panels. */
+@media (max-width: 950px) and (orientation: landscape) {
+ .phone73device:has(.news473){width:600px;max-width:92%}
+ .news473{padding:10px 14px}
+ .news473-header h2{font-size:23px}
+ .news473-header small{font-size:15px}
+ .news473-tabs button{font-size:17px;min-height:48px}
+ .news473-card{padding:12px;gap:12px}
+ .news473-card small{font-size:13px}
+ .news473-card h3{font-size:19px}
+ .news473-card p{font-size:16px;line-height:1.45}
+ .news473-art{max-width:70px;max-height:80px}
+}
+@media (max-width:950px) and (orientation:landscape){#modalRoot .phone73device:has(.news473){width:600px!important;max-width:92%!important}}
+
+/* Beta 478 — keep tabs reachable while reading longer announcements. */
+.news473-tabs{position:sticky;top:0;z-index:2;background:#f8f2e4}
+.news473-card>div{min-width:0;overflow-wrap:break-word}
+.news473-card p{overflow-wrap:break-word}
+.news473-tabs button:focus-visible{outline-offset:-2px}
+
+/* Beta 493: compact language picker with real CSS/vector flags. */
+.langHeading493{display:block;font-weight:700;margin-bottom:6px}.langOptions493{display:flex;gap:7px;min-width:0}.langOptions493 button{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;gap:8px;border:1px solid #aebac0;border-radius:8px;background:#fff9ed;color:#284d60;padding:7px 10px;font:700 13px Verdana,Arial,sans-serif;cursor:pointer;min-height:34px}.langOptions493 button[aria-pressed=true]{background:#e5efdb;border-color:#78964c;box-shadow:inset 0 0 0 1px #78964c}.flag493{display:block;width:27px;height:18px;flex-shrink:0;overflow:hidden;border:1px solid #b0a89f;border-radius:3px}.flagPL493{background:linear-gradient(to bottom,#fff 50%,#dc143c 50%)}.flagUK493 svg{display:block}.news473-language small{display:block;margin-top:6px}.langOptions493 button:focus-visible{outline:2px solid #489abd;outline-offset:2px}
+#help{display:none!important}

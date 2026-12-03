@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "id": "home-christmas",
+      "kind": "event",
+      "title": {
+        "en": "Home for Christmas",
+        "pl": "Home for Christmas"
+      },
+      "text": {
+        "en": "Snow, festive decorations and winter activities with your neighbors.",
+        "pl": "Śnieg, świąteczne dekoracje i zimowe zabawy z sąsiadami."
+      },
+      "annual": {
+        "month": 12,
+        "first": 1,
+        "last": 26
+      },
+      "image": "assets/art/v2_winter106_gifts_0.png"
+    },
+    {
+      "id": "beta492-story-phone",
+      "kind": "update",
+      "title": {
+        "en": "Contacts and story shortcuts",
+        "pl": "Kontakty i zadania fabularne"
+      },
+      "text": {
+        "en": "Contacts are back on the phone home screen. Story calls and messages have a direct shortcut. Find your album in My Day.",
+        "pl": "Kontakty wróciły na ekran główny telefonu. Fabularne połączenia i wiadomości mają bezpośredni skrót. Album znajdziesz w aplikacji Mój dzień."
+      }
+    },
+    {
+      "id": "beta491-phone-achievements",
+      "kind": "update",
+      "title": {
+        "en": "A simpler phone and achievements",
+        "pl": "Prostszy telefon i osiągnięcia"
+      },
+      "text": {
+        "en": "Six main apps, messages and calls in one place, and new milestones in My Day.",
+        "pl": "Sześć głównych aplikacji, wiadomości i połączenia w jednym miejscu oraz nowe osiągnięcia w aplikacji Mój dzień."
+      }
+    },
+    {
+      "id": "beta489-phone-calendar",
+      "kind": "update",
+      "title": {
+        "en": "A proper phone and a neighborhood calendar",
+        "pl": "Telefon i kalendarz sąsiedztwa"
+      },
+      "text": {
+        "en": "A compact portrait phone, a calendar of unlocked activities and a clearer current story objective in My Day.",
+        "pl": "Pionowy telefon, kalendarz odblokowanych aktywności oraz czytelniejszy bieżący cel fabularny w aplikacji Mój dzień."
+      }
+    },
+    {
+      "id": "beta488-friendship",
+      "kind": "update",
+      "title": {
+        "en": "Friendship and everyday conversations",
+        "pl": "Przyjaźnie i codzienne rozmowy"
+      },
+      "text": {
+        "en": "Get to know Natalie during the first renovations. Friendly replies and daily check-ins build your relationship, and the Friends phone page connects them to later visits and picnics.",
+        "pl": "Poznaj Natalie już podczas pierwszych remontów. Odpowiedzi na wiadomości i codzienne rozmowy rozwijają Waszą relację, a aplikacja Znajomi łączy je z późniejszymi wizytami i piknikami."
+      }
+    },
+    {
+      "id": "beta487-neighborhood",
+      "kind": "update",
+      "title": {
+        "en": "A little more neighborhood life",
+        "pl": "Więcej życia w sąsiedztwie"
+      },
+      "text": {
+        "en": "Natalie sends optional friendly messages during early renovations. A new Neighborhood phone page and passing neighbors bring more life to Libertine Heights.",
+        "pl": "Natalie wysyła dodatkowe wiadomości podczas pierwszych remontów. Nowa aplikacja Sąsiedztwo w telefonie i spacerujący mieszkańcy ożywiają Libertine Heights."
+      }
+    },
+    {
+      "id": "beta486-my-day",
+      "kind": "update",
+      "title": {
+        "en": "My Day and phone improvements",
+        "pl": "Mój dzień i ulepszenia telefonu"
+      },
+      "text": {
+        "en": "See your current story objective, energy and daily tasks in one place. A clearer phone and more Polish text.",
+        "pl": "Bieżący cel fabularny, energia i codzienne zadania w jednym miejscu. Czytelniejszy telefon oraz kolejne polskie napisy."
+      }
+    },
+    {
+      "id": "beta484-first-day",
+      "kind": "update",
+      "title": {
+        "en": "First day and language polish",
+        "pl": "Pierwszy dzień i dopracowanie języka"
+      },
+      "text": {
+        "en": "More Polish story, winter and neighborhood text, plus a clearer first-day introduction.",
+        "pl": "Kolejne polskie teksty fabularne, zimowe i sąsiedzkie oraz czytelniejszy początek gry."
+      }
+    },
+    {
+      "id": "beta483-dialogue-qa",
+      "kind": "update",
+      "title": {
+        "en": "Story dialogue and phone polish",
+        "pl": "Dopracowanie rozmów i telefonu"
+      },
+      "text": {
+        "en": "Polish SMS, calls and social scenes have received further localization checks.",
+        "pl": "Sprawdzono kolejne tłumaczenia SMS-ów, połączeń i scen sąsiedzkich."
+      }
+    },
+    {
+      "id": "beta482-polish-qa",
+      "kind": "update",
+      "title": {
+        "en": "Polish localization polish",
+        "pl": "Dopracowanie polskiej wersji"
+      },
+      "text": {
+        "en": "More story clues, tutorial, building, backup and everyday activity messages are now available in Polish.",
+        "pl": "Uzupełniono polskie wskazówki fabularne, samouczek, budowanie, kopie zapasowe i komunikaty codziennych czynności."
+      }
+    },
+    {
+      "id": "beta481-home-finale",
+      "kind": "update",
+      "title": {
+        "en": "Everyday life and finale localization",
+        "pl": "Tłumaczenia codziennego życia i finału"
+      },
+      "text": {
+        "en": "Polish item names, storage search, career timers, neighbor greetings and finale controls have been improved.",
+        "pl": "Uzupełniono polskie nazwy przedmiotów, wyszukiwanie w magazynie, liczniki pracy, powitania sąsiadów oraz przyciski finału."
+      }
+    },
+    {
+      "id": "beta480-club-police",
+      "kind": "update",
+      "title": {
+        "en": "Club and police localization",
+        "pl": "Polskie tłumaczenia klubu i scen policyjnych"
+      },
+      "text": {
+        "en": "The Velvet Room, mocktail menu, police station and crime scene now have more Polish interface text. Testing continues.",
+        "pl": "Uzupełniono polskie napisy w The Velvet Room, menu drinków, komisariacie i miejscu zdarzenia. Testy nadal trwają."
+      }
+    },
+    {
+      "id": "beta479-localization",
+      "kind": "update",
+      "title": {
+        "en": "More Polish translations",
+        "pl": "Kolejne polskie tłumaczenia"
+      },
+      "text": {
+        "en": "More story dialogue, beach activities, neighborhood tasks and building controls are now translated. Localization testing continues.",
+        "pl": "Przetłumaczono kolejne dialogi fabularne, aktywności na plaży, zadania sąsiedzkie i sterowanie budowaniem. Testy tłumaczenia nadal trwają."
+      }
+    },
+    {
+      "id": "beta478-localization",
+      "kind": "update",
+      "title": {
+        "en": "Polish localization progress",
+        "pl": "Kolejne tłumaczenia"
+      },
+      "text": {
+        "en": "Story clues, neighborhood messages, memories, winter activities and everyday interactions have received more Polish translations. Localization testing continues.",
+        "pl": "Rozszerzono polskie tłumaczenia wskazówek fabularnych, wiadomości sąsiadów, wspomnień, zimowych zabaw i codziennych czynności. Testy tłumaczenia nadal trwają."
+      }
+    },
+    {
+      "id": "beta474-polish",
+      "kind": "update",
+      "title": {
+        "en": "Polish language progress",
+        "pl": "Postępy polskiej wersji"
+      },
+      "text": {
+        "en": "Polish is now available for more interface elements and the opening story. Later story text is still being translated.",
+        "pl": "Po polsku dostępne są kolejne elementy interfejsu i początek fabuły. Dalsza część historii nadal jest tłumaczona."
+      }
+    },
+    {
+      "id": "beta473-news",
+      "kind": "update",
+      "title": {
+        "en": "Your new neighborhood news app",
+        "pl": "Nowa aplikacja z aktualnościami"
+      },
+      "text": {
+        "en": "Open NEWS on your phone to see announcements, events and upcoming updates. English and Polish are available for the main menu and NEWS.",
+        "pl": "Otwórz Aktualności w telefonie, aby sprawdzić ogłoszenia, wydarzenia i zapowiedzi. Menu główne i Aktualności są dostępne po polsku i angielsku."
+      }
+    },
+    {
+      "id": "beta472",
+      "kind": "update",
+      "title": {
+        "en": "Welcome to Suburbia Revival",
+        "pl": "Witaj w Suburbia Revival"
+      },
+      "text": {
+        "en": "Play on our website or itch.io. Explore 50 story episodes.",
+        "pl": "Zagraj na naszej stronie lub na itch.io. Odkryj 50 epizodów fabularnych."
+      }
+    },
+    {
+      "id": "language",
+      "kind": "planned",
+      "title": {
+        "en": "Language Update",
+        "pl": "Language Update"
+      },
+      "text": {
+        "en": "Polish language support is in development.",
+        "pl": "Pracujemy nad polską wersją językową."
+      }
+    },
+    {
+      "id": "neighborhood",
+      "kind": "planned",
+      "title": {
+        "en": "The Neighborhood Life Update",
+        "pl": "The Neighborhood Life Update"
+      },
+      "text": {
+        "en": "New activities and improvements for mobile and PC are planned.",
+        "pl": "Planujemy nowe aktywności oraz ulepszenia na telefonach i komputerach."
+      }
+    }
+  ]
+}

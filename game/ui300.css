@@ -708,3 +708,520 @@
 }
 #modalRoot .classicInventory.inventory463 p.inventorySubtitle463{color:#f4dfc2!important;text-shadow:0 1px #362315!important}
 #modalRoot .inventory463 .inventoryCard b,#modalRoot .inventory463 .inventoryCard small,#modalRoot .inventory463 .inventoryTabs button{font-family:Verdana,sans-serif!important}
+
+/* Beta 475: readable longer localized story copy; preserve original art and layouts. */
+html[lang=pl] #modalRoot .ubCard305 p {overflow-wrap:anywhere;line-height:1.42;}
+html[lang=pl] #modalRoot .ubChoices305 button {white-space:normal;line-height:1.2;overflow-wrap:anywhere;}
+html[lang=pl] #modalRoot .shopCategories small {overflow-wrap:anywhere;white-space:normal;}
+html[lang=pl] #modalRoot .ubSide309 p {overflow-wrap:anywhere;line-height:1.35;}
+@media (max-width:950px) and (max-height:520px) {
+ #modalRoot .ubEnvelope453 {max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;}
+ #modalRoot .ubCard305 .ubChoices305 button {min-height:36px;}
+ html[lang=pl] #modalRoot .ubSide309 {min-width:0;overflow-y:auto;overscroll-behavior:contain;}
+}
+
+/* Beta 478 — localized labels may wrap without changing gameplay geometry. */
+html[lang=pl] #modalRoot .phone73screen :is(p,h2,h3,b,small){overflow-wrap:break-word}
+html[lang=pl] #activityStage150{white-space:normal;overflow-wrap:break-word}
+html[lang=pl] #modalRoot .ubCard305 :is(h2,h3){overflow-wrap:break-word}
+
+/* Beta 479: localize long Polish labels without changing world layout. */
+html[lang=pl] #touchBuild292 small,html[lang=pl] #touchBuild292 span,html[lang=pl] #worldDialogue204 p,html[lang=pl] .beach100 .beachCaption,html[lang=pl] .beach100 .beachDesc{overflow-wrap:break-word;white-space:normal}
+
+/* Beta 480: prevent long localized club/police controls from overflowing. */
+html[lang=pl] #clubPanel236 .clubDrinkName423,html[lang=pl] #clubPanel236 .clubDrinkNote423,html[lang=pl] #socialWheel464 .socialLabel464,html[lang=pl] #stationPanel362 button,html[lang=pl] #crimePanel357 button{white-space:normal;overflow-wrap:break-word;}
+html[lang=pl] #socialWheel464 .socialLabel464{line-height:1.04;}
+
+/* Beta 481 — localized shop, inventory and career controls */
+html[lang=pl] .productTitle,html[lang=pl] .inventoryCard b,html[lang=pl] .inventoryTabs button,html[lang=pl] .storageTools268 button,html[lang=pl] .demoEnd button,html[lang=pl] .endCinemaHelp421 button{overflow-wrap:break-word;white-space:normal;}
+html[lang=pl] .endCinemaHelp421 p{overflow-wrap:anywhere;}
+
+/* Beta 482 — Polish map captions: keep original marker positions, allow names to wrap. */
+html[lang=pl] #modalRoot .map87Marker b{white-space:normal;overflow-wrap:normal;max-width:100%;text-align:center;}
+html[lang=pl] #modalRoot .map87Marker small{max-width:100%;white-space:normal;text-align:center;line-height:1.15;}
+html[lang=pl] #modalRoot .backup271 small,html[lang=pl] #modalRoot .backupNote271{overflow-wrap:anywhere;}
+
+/* Beta 484: preserve the original letter and character art, polish first-run readability. */
+.letterScene .arrivalEyebrow484{font:700 13px Verdana,sans-serif;letter-spacing:1.6px;color:#987249;text-align:center;border-bottom:1px solid #b5945d66;padding-bottom:10px;margin-bottom:12px}
+.letterSheet .arrivalGuide484{font:13px/1.45 Verdana,sans-serif;text-align:center;color:#77654b;margin:12px auto 0;max-width:90%}
+.letterSheet .letterActions271{flex-wrap:wrap;gap:10px;margin-top:18px}.letterSheet .letterActions271 button{white-space:normal;line-height:1.2;min-height:44px}
+.creatorGuide484{margin:0 12px 8px;text-align:center;color:#536c7e;font:14px/1.3 Verdana,sans-serif}
+#questHint #questAction{overflow-wrap:anywhere;white-space:normal;line-height:1.2}
+#modalRoot button[data-action]:focus-visible,#bottom button:focus-visible,#cameraControls button:focus-visible{outline:3px solid #e6ba58;outline-offset:2px}
+@media (pointer:coarse) and (max-height:600px){.letterSheet .letterActions271 button{min-height:var(--storyTouch293,76px);padding:10px 18px;font-size:21px}.letterScene .arrivalEyebrow484{font-size:19px}.letterSheet .arrivalGuide484{font-size:18px;line-height:1.35}.creatorGuide484{font-size:18px}.letterSheet{overscroll-behavior:contain;touch-action:pan-y}.letterSheet .letterActions271{margin-top:12px}}
+
+/* First-day layout: keep both buttons and instructions inside the paper. */
+.letterScene .letterSheet{width:660px;max-height:630px;min-height:0;padding:24px 32px 22px;left:90px;font-size:19px;line-height:1.45;overflow:auto}
+.letterScene .letterSheet h1{margin:8px 0 15px}.letterScene .letterSheet p{margin:10px 0}.letterScene .letterSheet .letterActions271{margin-top:18px}.letterScene .letterSheet .arrivalGuide484{margin:10px auto 0}
+@media (pointer:coarse) and (max-height:600px){.letterScene .letterSheet{width:770px;left:45px;padding:24px 30px 20px;font-size:22px;line-height:1.4;max-height:650px}.letterScene .letterSheet h1{font-size:30px;margin:6px 0 12px}.letterScene .letterActions271 button{min-height:var(--storyTouch293,76px);flex:1;max-width:48%}.letterScene .letterSheet .arrivalGuide484{font-size:19px}.letterScene .arrivalEyebrow484{margin-bottom:8px;padding-bottom:8px}#modalRoot .classicCreator11 .creatorSide label{font-size:17px}#modalRoot .classicCreator11 .creatorGuide484{font-size:18px}#modalRoot .classicCreator11 .creatorSide .nameField{font-size:20px;min-height:34px}#modalRoot .classicCreator11 .creatorFoot button{min-height:58px}#modalRoot .classicCreator11 .creatorTabs button{font-size:15px;overflow-wrap:normal}}
+
+@media (pointer:coarse) and (max-height:600px){#modalRoot .classicReward .panelFooter button{min-height:var(--storyTouch293,76px);min-width:145px;font-size:21px}#modalRoot .classicReward .rewardRow small{font-size:17px}#modalRoot .classicReward .speechSmall{font-size:19px;line-height:1.35}}
+
+/* Beta 485 — fit the actual creator, not an enlarged mockup. World stays 1280×720. */
+#modalRoot .panel.classicCreator11{box-sizing:border-box;display:flex;flex-direction:column;width:1100px!important;height:650px!important;max-width:97%!important;max-height:94%!important;padding:13px 15px 15px!important;gap:8px;overflow:hidden!important;}
+#modalRoot .classicCreator11 h1{flex:0 0 auto;font-size:32px!important;line-height:1.15!important;margin:0!important;padding:0 45px;}
+#modalRoot .classicCreator11 .creatorGuide484{flex:none;margin:0!important;padding:0 8px;line-height:1.25;font-size:14px;}
+#modalRoot .classicCreator11 .creatorGrid{flex:1 1 0;min-height:0!important;height:auto!important;grid-template-columns:220px minmax(0,1fr) 405px;grid-template-rows:minmax(0,1fr);gap:8px;padding:7px!important;overflow:hidden;}
+#modalRoot .classicCreator11 :is(.creatorSide,.creatorPreview,.creatorRight){min-width:0!important;min-height:0!important;max-height:100%;}
+#modalRoot .classicCreator11 .creatorSide{overflow:auto;overscroll-behavior:contain;padding:12px!important;touch-action:pan-y;}
+#modalRoot .classicCreator11 .creatorSide label{margin:4px 0 7px!important;line-height:1.15;}
+#modalRoot .classicCreator11 .rule11{margin:8px 0!important;}
+#modalRoot .classicCreator11 .gender11{margin:5px 0 9px!important;}
+#modalRoot .classicCreator11 .nameField{margin-bottom:6px;padding:7px 8px;}
+#modalRoot .classicCreator11 .history20{margin-top:9px;}
+#modalRoot .classicCreator11 .creatorPreview{display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(145deg,#fffdf4,#e8e4d1)!important;}
+#modalRoot .classicCreator11 .creatorPreview canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+#modalRoot .classicCreator11 .motion20{top:7px;max-height:42px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:thin;}
+#modalRoot .classicCreator11 .motion20 button{flex:none;min-height:28px;white-space:nowrap;}
+#modalRoot .classicCreator11 .direction63{top:54px!important;}
+#modalRoot .classicCreator11 .creatorRight{display:flex;flex-direction:column;gap:4px;padding:7px!important;overflow:hidden;}
+#modalRoot .classicCreator11 :is(.creatorTabs,.subtabs11,.page11,.creatorFoot,.match19){flex:0 0 auto;min-width:0;}
+#modalRoot .classicCreator11 .creatorTabs button{height:48px!important;min-width:0;white-space:normal!important;overflow-wrap:normal!important;font-size:11px!important;}
+#modalRoot .classicCreator11 .creatorTabs button:before{width:26px;height:25px;}
+#modalRoot .classicCreator11 .subtabs11{min-height:24px;height:auto;flex-wrap:wrap;}
+#modalRoot .classicCreator11 .choices:not(:has(.facePanel65)):not(:has(.other11)){flex:1 1 0;min-height:0;height:auto!important;grid-auto-rows:134px!important;overflow-y:auto!important;overflow-x:hidden;scrollbar-width:thin;}
+#modalRoot .classicCreator11 .choices .beta4Choice{height:134px!important;min-width:0!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;overflow:hidden;}
+#modalRoot .classicCreator11 .choices .beta4Choice img{height:52px!important;max-height:52px!important;flex:none;}
+#modalRoot .classicCreator11 .choices .beta4Choice b{height:auto!important;min-height:24px;max-height:36px;font-size:11px!important;line-height:12px!important;white-space:normal!important;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+#modalRoot .classicCreator11 .creatorLinked4{min-height:12px!important;max-height:24px!important;font-size:10px!important;line-height:12px!important;white-space:normal!important;}
+#modalRoot .classicCreator11 .choices .beta4Choice small{min-height:21px;flex-shrink:0;line-height:1.1;}
+#modalRoot .classicCreator11 .creatorFoot{display:flex;flex-wrap:nowrap!important;align-items:center;gap:8px;min-height:46px;margin:0!important;}
+#modalRoot .classicCreator11 .creatorFoot small{flex:1;min-width:0;max-width:none!important;font-size:12px;line-height:1.25;}
+#modalRoot .classicCreator11 .creatorFoot button{flex:none;min-width:138px;min-height:44px!important;}
+#modalRoot .classicCreator11 .confirm20{max-width:94%;max-height:94%;overflow:auto;}
+/* Reward window: no overflow, a proper header and stable footer. */
+#modalRoot .panel.classicReward{width:860px!important;max-width:95%;min-height:0!important;height:auto!important;max-height:94%!important;display:flex;flex-direction:column;padding:17px 22px 18px!important;overflow:hidden!important;background:linear-gradient(#c9edf1 0,#a8d7e4 74px,#fff8e8 75px,#f3e4c9 100%)!important;}
+#modalRoot .classicReward h1{font-size:30px!important;line-height:1.2;margin:0 0 18px!important;flex:none;text-align:center;}
+#modalRoot .classicReward .rewardsLayout{flex:1 1 auto;min-height:0;margin:0!important;gap:14px;align-items:center;overflow:auto;overscroll-behavior:contain;}
+#modalRoot .classicReward .rewardObject{flex:0 0 220px;width:220px;min-width:0!important;}
+#modalRoot .classicReward .rewardObject img{width:100%;max-height:230px;height:auto;object-fit:contain;}
+#modalRoot .classicReward .rewardsInfo{min-width:0;padding:14px;}
+#modalRoot .classicReward .speechSmall{font-size:18px!important;line-height:1.4;min-height:0;overflow-wrap:break-word;}
+#modalRoot .classicReward .rewardsInfo h2{margin:10px 0 7px;text-align:center;font-size:20px;}
+#modalRoot .classicReward .rewardRow{gap:12px;flex-wrap:wrap;}
+#modalRoot .classicReward .rewardRow>div{flex:0 1 134px;min-width:100px;}
+#modalRoot .classicReward .rewardRow small{font-size:17px!important;line-height:1.2;}
+#modalRoot .classicReward .panelFooter{flex:none;margin:12px 0 0!important;}
+#modalRoot .classicReward .panelFooter button{min-width:155px;min-height:48px;font-size:19px;}
+/* Early quest notebook: keep close and navigation controls in the frame. */
+#modalRoot .notebookLayout{width:830px;max-width:94%;height:600px;max-height:94%;transform:none;}
+#modalRoot .bookPage{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding-top:18px;padding-bottom:18px;}
+#modalRoot .bookIntro{min-height:110px;gap:16px;}
+#modalRoot .bookIntro img{width:105px;height:125px;flex:none;}
+#modalRoot .bookIntro p{font-size:16px;line-height:1.4;overflow-wrap:break-word;}
+#modalRoot .questTask{min-height:91px;margin:12px 0 16px;gap:10px;}
+#modalRoot .questTask span{min-width:0;}
+#modalRoot .questTask b{font-size:15px;line-height:1.2;overflow-wrap:break-word;}
+#modalRoot .questTask small{font-size:14px;line-height:1.3;overflow-wrap:break-word;}
+#modalRoot .questTask em{flex:none;max-width:104px;white-space:normal;text-align:center;}
+#game #bottom #questAction{overflow-wrap:break-word!important;word-break:normal!important;}
+@media (pointer:coarse) and (max-height:600px){
+ #modalRoot .panel.classicCreator11{width:1190px!important;height:665px!important;padding:11px 12px 12px!important;gap:5px;}
+ #modalRoot .classicCreator11 .creatorGrid{grid-template-columns:265px minmax(0,1fr) 465px;gap:6px;padding:5px!important;}
+ #modalRoot .classicCreator11 h1{font-size:35px!important;}
+ #modalRoot .classicCreator11 .creatorGuide484{font-size:20px;}
+ #modalRoot .classicCreator11 .creatorSide label{font-size:21px!important;}
+ #modalRoot .classicCreator11 .creatorColorNote4{font-size:15px;line-height:1.25;}
+ #modalRoot .classicCreator11 .creatorSide .nameField{min-height:42px;font-size:21px;}
+ #modalRoot .classicCreator11 .creatorTabs button{height:62px!important;font-size:17px!important;}
+ #modalRoot .classicCreator11 .subtabs11,#modalRoot .classicCreator11 .subtabs11 button{font-size:15px;}
+ #modalRoot .classicCreator11 .motion20{max-height:58px;}
+ #modalRoot .classicCreator11 .motion20 button{min-height:41px;font-size:16px;padding:6px 10px;}
+ #modalRoot .classicCreator11 .direction63{top:67px!important;}
+ #modalRoot .classicCreator11 .direction63 button{font-size:16px;min-height:36px;}
+ #modalRoot .classicCreator11 .creatorPreview .turner button{font-size:21px;min-height:56px;}
+ #modalRoot .classicCreator11 .choices:not(:has(.facePanel65)):not(:has(.other11)){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:170px!important;}
+ #modalRoot .classicCreator11 .choices .beta4Choice{height:170px!important;}
+ #modalRoot .classicCreator11 .choices .beta4Choice img{height:64px!important;max-height:64px!important;}
+ #modalRoot .classicCreator11 .choices .beta4Choice b{font-size:17px!important;line-height:19px!important;min-height:38px;max-height:38px;-webkit-line-clamp:2;}
+ #modalRoot .classicCreator11 .creatorLinked4{font-size:14px!important;line-height:16px!important;min-height:16px!important;max-height:16px!important;}
+ #modalRoot .classicCreator11 .choices .beta4Choice small{font-size:17px;min-height:29px;}
+ #modalRoot .classicCreator11 .creatorFoot small{font-size:16px;}
+ #modalRoot .classicCreator11 .creatorFoot button{min-height:64px!important;min-width:155px;font-size:22px;}
+ #modalRoot .classicCreator11 .page11{height:42px;}
+ #modalRoot .classicCreator11 .page11 button{width:43px;height:40px;font-size:17px;}
+ #modalRoot .classicReward{width:990px!important;}
+ #modalRoot .classicReward h1{font-size:36px!important;}
+ #modalRoot .classicReward .speechSmall{font-size:23px!important;}
+ #modalRoot .classicReward .rewardsInfo h2{font-size:24px;}
+ #modalRoot .classicReward .rewardRow small{font-size:22px!important;}
+ #modalRoot .classicReward .panelFooter button{min-height:var(--storyTouch293,76px);min-width:180px;font-size:24px;}
+ #modalRoot .notebookLayout{width:1050px;height:630px;}
+ #modalRoot .bookIntro p{font-size:22px;}
+ #modalRoot .questTask b{font-size:22px;}
+ #modalRoot .questTask small{font-size:19px;}
+ #modalRoot .questTask em{font-size:17px;max-width:140px;}
+}
+
+/* Keep whole catalog rows visible on the desktop, with independently scrollable mobile cards. */
+#modalRoot .classicCreator11 .choices:not(:has(.facePanel65)):not(:has(.other11)){grid-auto-rows:105px!important;}
+#modalRoot .classicCreator11 .choices .beta4Choice{height:105px!important;gap:1px;}
+#modalRoot .classicCreator11 .choices .beta4Choice img{height:33px!important;max-height:33px!important;}
+#modalRoot .classicCreator11 .choices .beta4Choice b{min-height:24px;max-height:24px;-webkit-line-clamp:2;}
+#modalRoot .classicCreator11 .creatorLinked4{min-height:12px!important;max-height:12px!important;}
+#modalRoot .classicCreator11 .creatorPreview{background:#f1eddb!important;}
+#modalRoot .journalSingle462 .journalNav462{flex-wrap:wrap;}
+#modalRoot .journalClassic462 .journalTask462,#modalRoot .journalSingle462 .journalTask462{overflow-wrap:break-word;white-space:normal;}
+@media (pointer:coarse) and (max-height:600px){
+ #modalRoot .classicCreator11 .choices:not(:has(.facePanel65)):not(:has(.other11)){grid-auto-rows:145px!important;}
+ #modalRoot .classicCreator11 .choices .beta4Choice{height:145px!important;gap:1px;}
+ #modalRoot .classicCreator11 .choices .beta4Choice img{height:48px!important;max-height:48px!important;}
+ #modalRoot .classicCreator11 .choices .beta4Choice b{min-height:38px;max-height:38px;}
+ #modalRoot .classicCreator11 .creatorLinked4{min-height:16px!important;max-height:16px!important;}
+ #modalRoot .journalSingle462 .journalNav462{font-size:20px;}
+ #modalRoot .journalSingle462 .journalNav462 button{min-height:53px;font-size:19px;}
+ #modalRoot .journalSingle462 .btnGreen{min-height:62px;font-size:22px;}
+ #modalRoot .journalSingle462 .questTask{min-height:110px;}
+ #modalRoot .journalClassic462{width:1110px!important;height:650px!important;grid-template-rows:minmax(0,1fr) 62px!important;}
+ #modalRoot .journalClassic462 .journalNav462,#modalRoot .journalClassic462 .journalNav462 button{font-size:19px;}
+ #modalRoot .journalClassic462 .journalNav462 button{min-width:55px;min-height:48px;}
+ #modalRoot .journalClassic462 .journalTask462{font-size:21px;}
+ #modalRoot .journalClassic462 .caseEyebrow{font-size:16px;}
+ #modalRoot .journalClassic462 .phase9Page p{font-size:20px;line-height:1.35;}
+}
+
+/* Beta 486 – phone dashboard and readable dock, using the existing visual language. */
+#game #bottom #questHint[role=button]{cursor:pointer;transition:box-shadow .12s,border-color .12s;touch-action:manipulation;}
+#game #bottom #questHint[role=button]:hover,#game #bottom #questHint[role=button]:focus-visible{border-color:#b99142!important;box-shadow:inset 0 0 0 1px #e6bd69;outline:2px solid #e6bd69;outline-offset:1px;}
+#game #bottom #questAction{overflow-wrap:break-word!important;word-break:normal!important;}
+#modalRoot .phone73device:has(.phone73wall),#modalRoot .phone73device:has(.phoneToday486){width:455px!important;max-width:95%!important;height:640px;max-height:91%;}
+#modalRoot .phone73wall{padding:10px 12px 12px!important;}
+#modalRoot .phone73clock{font-size:32px!important;}
+#modalRoot .todayLaunch486{width:100%;margin:12px 0 8px;display:grid;grid-template-columns:42px minmax(0,1fr) 16px;align-items:center;gap:10px;padding:10px;border:1px solid #e4c881;border-radius:12px;background:linear-gradient(135deg,#fff8e4,#ead8a9);color:#284b62;text-align:left;min-height:62px;touch-action:manipulation;box-shadow:0 3px 6px #142b4340;}
+#modalRoot .todayLaunchIcon486{display:grid;place-items:center;background:linear-gradient(#fff5cf,#e9bf65);border:1px solid #cdab65;border-radius:10px;height:42px;font-size:28px;}
+#modalRoot .todayLaunch486 b,#modalRoot .todayLaunch486 small{display:block;white-space:normal;line-height:1.3;}
+#modalRoot .todayLaunch486 b{font:700 19px Georgia,serif;}
+#modalRoot .todayLaunch486 small{font-size:11px;color:#516575;margin-top:3px;}
+#modalRoot .phone73apps{margin:8px 0 10px!important;gap:8px!important;}
+#modalRoot .phone73apps button{padding:6px 4px!important;min-height:73px;}
+#modalRoot .phone73apps i{width:38px!important;height:38px!important;border-radius:10px;}
+#modalRoot .phone73apps i::before{width:24px;height:24px;}
+#modalRoot .phone73apps .phoneAppLabel376{white-space:normal!important;font-size:12px;}
+#modalRoot .phone73wall .phone101albumLink{min-height:38px;margin:6px 0;width:100%;}
+#modalRoot .phoneToday486{padding:12px!important;background:#f8f3e7;display:flex;flex-direction:column;gap:10px;}
+#modalRoot .todayHead486{background:linear-gradient(110deg,#375b75,#567f91);color:#fffdf0;border:1px solid #8da6b6;border-radius:11px;padding:11px 14px;}
+#modalRoot .todayHead486 small{font-size:10px;letter-spacing:1px;color:#ffe1a3;}
+#modalRoot .todayHead486 h2{color:#fffdf0!important;border:0!important;margin:3px 0!important;padding:0!important;font-size:25px!important;}
+#modalRoot .todayHead486 p{margin:3px 0;font-size:12px;}
+#modalRoot .todayStats486{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+#modalRoot .todayStats486>div{border:1px solid #d5c6a9;border-radius:9px;background:#fffdf6;padding:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;}
+#modalRoot .todayStats486 img{width:19px;height:19px;object-fit:contain;}
+#modalRoot .todayStats486 strong{margin-left:auto;font-size:16px;color:#315b76;font-variant-numeric:tabular-nums;}
+#modalRoot .phoneToday486 progress{width:100%;height:9px;accent-color:#77964b;}
+#modalRoot .todayCard486{background:#fffdf7;border:1px solid #d7c6a5;border-radius:10px;padding:11px;}
+#modalRoot .todayCard486>small{font-size:10px;font-weight:bold;letter-spacing:.6px;color:#80683b;}
+#modalRoot .todayCard486 h3{margin:4px 0;font:700 18px/1.2 Georgia,serif;color:#315b76;overflow-wrap:break-word;}
+#modalRoot .todayCard486 p{font-size:13px;line-height:1.4;margin:5px 0 10px;color:#3c5664;}
+#modalRoot .todayCard486 button,#modalRoot .todayBack486{width:100%;min-height:42px;white-space:normal;line-height:1.25;font-size:12px;}
+#modalRoot .todayTaskList486{display:grid;gap:7px;margin:8px 0;}
+#modalRoot .todayTaskList486>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:7px;background:#f4efe2;border:1px solid #e4d8c0;border-radius:7px;}
+#modalRoot .todayTaskList486 b{font-size:12px;line-height:1.35;overflow-wrap:break-word;}
+#modalRoot .todayTaskList486 span{font-size:12px;font-variant-numeric:tabular-nums;}
+#modalRoot .todayTaskList486 progress{grid-column:1/-1;}
+#modalRoot .todayTaskList486 small{grid-column:1/-1;font-size:10px;color:#4d713c;font-weight:bold;}
+#modalRoot .todayCard486 .todayReady486{font-weight:bold;color:#4d713c;}
+@media (pointer:coarse) and (max-height:600px) and (orientation:landscape){
+ #modalRoot .phone73device:has(.phone73wall),#modalRoot .phone73device:has(.phoneToday486),#modalRoot .phone73device:has(.phone73thread),#modalRoot .phone73device:has(.phone73list){width:680px!important;height:650px;max-height:91%;}
+ #modalRoot .phone73device:has(.news473){width:600px!important;}
+ #modalRoot .phone73nav{min-height:64px;font-size:22px;}
+ #modalRoot .phone73nav button{min-width:70px;min-height:58px;font-size:31px;}
+ #modalRoot .phone73status{font-size:18px;}
+ #modalRoot .phone73clock{font-size:42px!important;}
+ #modalRoot .phone73wall>small{font-size:16px;}
+ #modalRoot .todayLaunch486{grid-template-columns:58px minmax(0,1fr) 22px;min-height:78px;}
+ #modalRoot .todayLaunchIcon486{height:56px;font-size:37px;}
+ #modalRoot .todayLaunch486 b{font-size:27px;}
+ #modalRoot .todayLaunch486 small{font-size:19px;}
+ #modalRoot .phone73apps{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+ #modalRoot .phone73apps button{min-height:100px;}
+ #modalRoot .phone73apps .phoneAppLabel376{font-size:19px!important;}
+ #modalRoot .phone73apps i{width:49px!important;height:49px!important;}
+ #modalRoot .phone73apps i::before{width:31px;height:31px;}
+ #modalRoot .phone73wall .phone101albumLink{min-height:62px;font-size:20px;}
+ #modalRoot .phone73wall>p{font-size:17px;}
+ #modalRoot .phone73list,#modalRoot .phone73thread{font-size:22px;}
+ #modalRoot .phone73list h2,#modalRoot .phone73thread h2{font-size:32px;}
+ #modalRoot .phone73row{min-height:79px;}
+ #modalRoot .phone73row small,#modalRoot .phone73row time{font-size:18px;}
+ #modalRoot .phone73bubble{font-size:23px;}
+ #modalRoot .phone73accept,#modalRoot .phone74replies button{min-height:70px;font-size:21px;}
+ #modalRoot .phoneToday486{padding:14px!important;gap:12px;}
+ #modalRoot .todayHead486 small,#modalRoot .todayCard486>small{font-size:17px;}
+ #modalRoot .todayHead486 h2{font-size:34px!important;}
+ #modalRoot .todayHead486 p,#modalRoot .todayStats486>div,#modalRoot .todayCard486 p{font-size:21px;}
+ #modalRoot .todayStats486 strong{font-size:26px;}
+ #modalRoot .todayStats486 img{width:28px;height:28px;}
+ #modalRoot .todayCard486 h3{font-size:27px;}
+ #modalRoot .todayCard486 button,#modalRoot .todayBack486{min-height:70px;font-size:20px;}
+ #modalRoot .todayTaskList486 b,#modalRoot .todayTaskList486 span{font-size:20px;}
+ #modalRoot .todayTaskList486 small{font-size:16px;}
+ #modalRoot .phoneToday486 progress{height:13px;}
+ #modalRoot .phone73close{min-height:46px;font-size:18px;}
+}
+@media(prefers-reduced-motion:reduce){#game #bottom #questHint[role=button]{transition:none;}}
+/* Wider two-column day view in landscape: current goal and daily checklist visible together. */
+#modalRoot .phone73device:has(.phoneToday486){width:690px!important;}
+#modalRoot .phoneToday486{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-content:start;align-items:start;gap:10px;}
+#modalRoot .phoneToday486 .todayHead486,#modalRoot .phoneToday486 .todayStats486,#modalRoot .phoneToday486 .todayBack486{grid-column:1/-1;}
+#modalRoot .phoneToday486 .todayCard486{min-width:0;}
+#modalRoot .todayHead486{padding:9px 13px;}
+#modalRoot .todayHead486 h2{margin:1px 0!important;}
+#modalRoot .todayTaskList486>div{padding:6px;gap:2px 6px;}
+@media (pointer:coarse) and (max-height:600px) and (orientation:landscape){
+ #modalRoot .phone73device:has(.phoneToday486){width:1030px!important;}
+ #modalRoot .phoneToday486{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:10px;padding:12px!important;}
+ #modalRoot .todayHead486{padding:7px 12px;}
+ #modalRoot .todayHead486 small{font-size:15px;}
+ #modalRoot .todayHead486 h2{font-size:28px!important;}
+ #modalRoot .todayHead486 p{display:none;}
+ #modalRoot .todayStats486>div{padding:6px 9px;}
+ #modalRoot .todayCard486{padding:10px;}
+ #modalRoot .todayCard486 h3{font-size:25px;}
+ #modalRoot .todayCard486 p{font-size:21px;margin:4px 0 7px;}
+ #modalRoot .todayTaskList486{gap:4px;margin:4px 0;}
+ #modalRoot .todayTaskList486>div{padding:5px 7px;}
+ #modalRoot .todayTaskList486 b,#modalRoot .todayTaskList486 span{font-size:18px;}
+ #modalRoot .todayTaskList486 small{font-size:14px;}
+ #modalRoot .todayCard486 button,#modalRoot .todayBack486{min-height:62px;font-size:19px;}
+}
+
+/* Beta 487 — neighborhood app, same classic palette and scalable controls. */
+#modalRoot .phone73device:has(.neighborhood487){width:455px!important;max-width:95%!important;height:640px;max-height:91%;}
+#modalRoot .neighborhood487{display:flex;flex-direction:column;gap:10px;overflow:auto;overscroll-behavior:contain;min-height:0;padding:12px!important;color:#284b62;text-align:left;background:#f7f1e4;}
+#modalRoot .neighborhood487 header{padding:9px 12px;border:1px solid #d5bd87;border-radius:10px;background:linear-gradient(115deg,#f9edce,#e5eddb);}
+#modalRoot .neighborhood487 header small,#modalRoot .neighborhoodHeading487 small{font-weight:bold;font-size:10px;letter-spacing:.05em;color:#876839;}
+#modalRoot .neighborhood487 h2{margin:3px 0!important;font-size:23px!important;line-height:1.15;}
+#modalRoot .neighborhood487 h3{margin:2px 0 5px!important;font-size:15px!important;line-height:1.2;}
+#modalRoot .neighborhood487 p{font-size:12px;line-height:1.4;margin:4px 0 8px;overflow-wrap:anywhere;}
+#modalRoot .neighborhood487 article{padding:10px;border:1px solid #d6c6a9;border-radius:10px;background:#fffdf6;min-width:0;}
+#modalRoot .neighborhoodHeading487{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+#modalRoot .neighborhoodHeading487 img{width:50px;height:60px;object-fit:cover;object-position:50% 12%;border-radius:8px;background:#f1ddba;}
+#modalRoot .neighborhoodMsg487{width:100%;display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left;background:#f1f5ee;color:#284b62;padding:8px;border:1px solid #b8c5b1;border-radius:8px;margin:5px 0;min-height:44px;touch-action:manipulation;}
+#modalRoot .neighborhoodMsg487.unread{background:#fff0d4;border-color:#cc9a50;}
+#modalRoot .neighborhoodMsg487 b,#modalRoot .neighborhoodMsg487 small{display:block;line-height:1.35;overflow-wrap:anywhere;white-space:normal;}
+#modalRoot .neighborhoodMsg487 small{font-size:11px;margin-top:3px;}
+#modalRoot .neighborhood487 .btnBlue,#modalRoot .neighborhood487 .btnGreen{min-height:36px;width:100%;white-space:normal;touch-action:manipulation;}
+#modalRoot .neighborhoodState487{display:block;text-align:center;padding:5px 0 0;font-size:11px;color:#527447;}
+#modalRoot .neighborhoodLaunch487{display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:35px;}
+@media (max-width:950px) and (orientation:landscape){
+ #modalRoot .phone73device:has(.neighborhood487){width:990px!important;height:650px!important;max-width:96%!important;max-height:92%!important;}
+ #modalRoot .neighborhood487{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;padding:14px!important;align-content:start;}
+ #modalRoot .neighborhood487 header,#modalRoot .neighborhood487>button{grid-column:1/-1;}
+ #modalRoot .neighborhood487 article:first-of-type{grid-row:span 2;}
+ #modalRoot .neighborhood487 header small,#modalRoot .neighborhoodHeading487 small{font-size:17px;}
+ #modalRoot .neighborhood487 h2{font-size:32px!important;}#modalRoot .neighborhood487 h3{font-size:24px!important;}
+ #modalRoot .neighborhood487 p,#modalRoot .neighborhoodMsg487 b,#modalRoot .neighborhoodState487{font-size:20px;}
+ #modalRoot .neighborhoodMsg487 small{font-size:18px;}
+ #modalRoot .neighborhoodHeading487 img{width:78px;height:86px;}
+ #modalRoot .neighborhood487 .btnBlue,#modalRoot .neighborhood487 .btnGreen{font-size:20px;min-height:64px;}
+}
+
+/* Beta 488: flexible friendship page in the existing phone. */
+#modalRoot .phone73device:has(.friends488){width:540px!important;max-width:95%!important;height:650px;max-height:91%;}
+#modalRoot .friends488{display:flex;flex-direction:column;gap:9px;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px!important;background:#f7f1e4;color:#284b62;text-align:left;}
+#modalRoot .friends488 header{padding:9px 12px;border:1px solid #d5bd87;border-radius:10px;background:linear-gradient(115deg,#f9edce,#e5eddb);}
+#modalRoot .friends488 header small{font-weight:bold;font-size:10px;letter-spacing:.05em;color:#876839;}
+#modalRoot .friends488 h2{margin:3px 0!important;font-size:23px!important;line-height:1.15;}
+#modalRoot .friends488 h3{margin:2px 0 5px!important;font-size:16px!important;line-height:1.25;}
+#modalRoot .friends488 p{font-size:13px;line-height:1.4;margin:4px 0 8px;overflow-wrap:anywhere;}
+#modalRoot .friends488 .friendGrid488{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;min-width:0;}
+#modalRoot .friends488 .friendCard488,#modalRoot .friendCheck488{margin:0;padding:10px;border:1px solid #d6c6a9;border-radius:10px;background:#fffdf6;min-width:0;}
+#modalRoot .friends488 .friend248head{display:flex;gap:8px;align-items:center;justify-content:space-between;}
+#modalRoot .friends488 .friend248head img{width:44px;height:53px;object-fit:cover;object-position:50% 12%;border-radius:8px;background:#f1ddba;}
+#modalRoot .friends488 .friend248head b{flex:1;overflow-wrap:anywhere;}
+#modalRoot .friends488 .friend248head small{white-space:nowrap;}
+#modalRoot .friends488 .friend248track{margin:7px 0;height:9px;}
+#modalRoot .friends488 .friend248level{font-weight:bold;color:#50794b;}
+#modalRoot .friends488 .friendReply488{border-radius:6px;padding:7px;background:#e6efdf;}
+#modalRoot .friends488 .friendChoices488{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px;}
+#modalRoot .friends488 button{min-height:38px;white-space:normal;overflow-wrap:anywhere;width:100%;touch-action:manipulation;}
+#modalRoot .friends488 .friendCheck488>button{margin:5px 0;}
+#modalRoot .friendsLaunch488{display:flex!important;align-items:center;gap:8px;min-height:35px;}
+@media (max-width:950px) and (orientation:landscape){
+ #modalRoot .phone73device:has(.friends488){width:990px!important;height:650px!important;max-width:96%!important;max-height:92%!important;}
+ #modalRoot .friends488{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px!important;align-content:start;}
+ #modalRoot .friends488 header,#modalRoot .friends488>button{grid-column:1/-1;}
+ #modalRoot .friends488 .friendGrid488{grid-row:span 2;grid-template-columns:1fr;}
+ #modalRoot .friends488 h2{font-size:32px!important;}#modalRoot .friends488 h3{font-size:24px!important;}
+ #modalRoot .friends488 p,#modalRoot .friends488 .friend248head b,#modalRoot .friends488 .friend248level{font-size:20px;}
+ #modalRoot .friends488 small{font-size:17px!important;line-height:1.35;}
+ #modalRoot .friends488 .friend248head img{width:76px;height:82px;}
+ #modalRoot .friends488 button{min-height:62px;font-size:20px;}
+}
+
+/* Beta 489 — actual portrait handset, consistent size in every app. No tablet layouts. */
+#game #modalRoot .phone73overlay .phone73device{width:374px!important;height:650px!important;max-width:94%!important;max-height:91%!important;min-width:0;box-sizing:border-box;padding:12px 10px 8px;gap:0;border-radius:33px;}
+#game #modalRoot .phone73overlay .phone73screen{width:100%;min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;border-radius:21px;overflow:hidden;}
+#game #modalRoot .phone73overlay :is(.phone73status,.phone73nav,.phone73home,.phone73speaker){flex-shrink:0;}
+#game #modalRoot .phone73overlay .phone73nav b{min-width:0;line-height:1.15;white-space:normal;overflow-wrap:break-word;text-align:center;}
+#game #modalRoot .phone73overlay .phone73screen>:is(.phone73wall,.phone73list,.phone73thread,.news473){flex:1 1 0;min-height:0;min-width:0;width:100%;box-sizing:border-box;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y;}
+#game #modalRoot .phone73overlay :is(.phoneToday486,.neighborhood487,.friends488,.calendar489){display:flex!important;flex-direction:column;align-items:stretch;gap:9px;padding:12px!important;}
+#game #modalRoot .phone73overlay :is(.phoneToday486,.neighborhood487,.friends488,.calendar489)>*{flex:0 0 auto;min-width:0;max-width:100%;}
+#game #modalRoot .phone73overlay .friendGrid488{grid-template-columns:1fr!important;}
+#game #modalRoot .phone73overlay .todayStats486{grid-template-columns:1fr 1fr;min-width:0;}
+#game #modalRoot .phone73overlay .phone73apps{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:10px 0!important;gap:6px;}
+#game #modalRoot .phone73overlay .phone73apps .phoneAppLabel376{white-space:normal!important;overflow-wrap:break-word;}
+#game #modalRoot .phone73overlay .phone73wall .phone101albumLink{display:flex;align-items:center;gap:8px;white-space:normal;overflow-wrap:break-word;text-align:left;}
+#game #modalRoot .phone73overlay .phone73wall .phone101albumLink small{margin-left:auto;}
+#game #modalRoot .phone73overlay .phone73clock{font-size:30px!important;margin:5px 0 8px;}
+#game #modalRoot .phoneDay489 small{font-size:11px;letter-spacing:1px;color:#fff0c8;}
+#game #modalRoot .phone73overlay .calendar489{background:#f7f1e4;color:#284b62;text-align:left;}
+#game #modalRoot .calendar489 header{padding:10px;border:1px solid #d5bd87;border-radius:9px;background:linear-gradient(115deg,#f9edce,#e5eddb);}
+#game #modalRoot .calendar489 header h2{margin:4px 0!important;padding:0;border:0;}
+#game #modalRoot .calendar489 p{margin:6px 0;line-height:1.4;overflow-wrap:break-word;}
+#game #modalRoot .calendarCard489{border:1px solid #d6c6a9;border-radius:10px;padding:10px;background:#fffdf6;}
+#game #modalRoot .calendarTitle489{display:flex;align-items:center;gap:8px;}
+#game #modalRoot .calendarTitle489>span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:8px;background:#e4edf0;font-size:23px;}
+#game #modalRoot .calendarTitle489 h3{margin:0;font-size:17px;line-height:1.25;}
+#game #modalRoot .calendarTitle489 small{color:#577848;font-weight:bold;font-size:11px;}
+#game #modalRoot .calendar489 button{width:100%;min-height:40px;white-space:normal;overflow-wrap:break-word;}
+#game #modalRoot .calendarNote489{padding:7px;background:#efe8d8;border-radius:6px;}
+#game #modalRoot .phone73overlay .phone73close{min-height:26px;padding:4px 12px;}
+#game #modalRoot .phone73overlay .phone73home{width:64px;height:13px;border-radius:20px;margin-top:8px;}
+#game #modalRoot .phone73overlay .phone73list .clubInvite236{white-space:normal;overflow-wrap:break-word;}
+@media (max-width:950px) and (orientation:landscape){
+ #game #modalRoot .phone73overlay .phone73device{width:402px!important;height:670px!important;max-height:93%!important;padding:10px 8px 7px;border-radius:32px;}
+ #game #modalRoot .phone73overlay .phone73status{font-size:18px;padding:4px 12px;}
+ #game #modalRoot .phone73overlay .phone73nav{min-height:54px;font-size:21px;padding:2px 6px;}
+ #game #modalRoot .phone73overlay .phone73nav button{min-width:54px;min-height:48px;}
+ #game #modalRoot .phone73overlay .phone73clock{font-size:36px!important;}
+ #game #modalRoot .phoneDay489 small{font-size:16px;}
+ #game #modalRoot .phone73overlay .phone73apps button{min-height:75px!important;gap:3px;}
+ #game #modalRoot .phone73overlay .phone73apps .phoneAppLabel376{font-size:19px!important;}
+ #game #modalRoot .phone73overlay .phone73wall .phone101albumLink{min-height:56px;font-size:21px;}
+ #game #modalRoot .phone73overlay .phone73close{min-height:27px;font-size:16px;}
+ #game #modalRoot .phone73overlay .todayStats486>div{padding:7px 5px;min-width:0;}
+ #game #modalRoot .phone73overlay .todayStats486 strong{font-size:22px;}
+ #game #modalRoot .phone73overlay .calendar489 h2{font-size:30px!important;}
+ #game #modalRoot .phone73overlay .calendar489 p{font-size:21px;}
+ #game #modalRoot .phone73overlay .calendar489 h3{font-size:24px;}
+ #game #modalRoot .phone73overlay .calendar489 small{font-size:17px;}
+ #game #modalRoot .phone73overlay .calendar489 button{font-size:20px;min-height:62px;}
+ #game #modalRoot .phone73overlay .calendarTitle489>span{width:50px;height:50px;font-size:30px;}
+ #game #modalRoot .phone73overlay .news473-tabs button{font-size:16px;min-height:53px;}
+ #game #modalRoot .phone73overlay .news473-card{flex-direction:column;gap:5px;}
+ #game #modalRoot .phone73overlay .news473-card p{font-size:20px;}
+ #game #modalRoot .phone73overlay .news473-card h3{font-size:22px;}
+}
+
+/* Compact home grid and a visible story chapter on every screen. */
+#game #modalRoot .phone73overlay .todayHead486 p{display:block!important;line-height:1.2;}
+#game #modalRoot .phone73overlay .phoneApps489{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-content:start;gap:6px;}
+#game #modalRoot .phone73overlay .phoneApps489 button{display:grid!important;grid-template-columns:1fr!important;justify-items:center;align-content:center;align-items:center;text-align:center;min-height:77px!important;width:100%;margin:0!important;padding:5px 2px!important;gap:4px;background:#132d4340;color:#fff;border:1px solid #e0edf04a;border-radius:11px;}
+#game #modalRoot .phone73overlay .phoneApps489 button.app489 i{font-size:24px!important;font-weight:bold;line-height:1;}
+#game #modalRoot .phone73overlay .phoneApps489 button.app489 i::before{display:none;}
+#game #modalRoot .phone73overlay .phoneApps489 .phoneAppLabel376{font-size:12px!important;line-height:1.15;max-width:100%;}
+#game #modalRoot .phone73overlay .phoneApps489 [data-news473-count]{position:absolute;top:3px;right:5px;margin:0;font-size:10px;}
+@media (max-width:950px) and (orientation:landscape){
+ #game #modalRoot .phone73overlay .phoneApps489 button{min-height:92px!important;gap:5px;}
+ #game #modalRoot .phone73overlay .phoneApps489 .phoneAppLabel376{font-size:17px!important;}
+ #game #modalRoot .phone73overlay .phoneApps489 button.app489 i{font-size:31px!important;}
+ #game #modalRoot .phone73overlay .phoneApps489 [data-news473-count]{font-size:16px;}
+ #game #modalRoot .phone73overlay .todayHead486 p{font-size:20px;}
+}
+
+/* Beta 490: stable everyday activity card with readable long Polish stages. */
+#activity119{box-sizing:border-box;min-width:0;max-width:calc(100% - 24px);}
+#activity119 #activityTitle119,#activity119 #activityStage150{min-width:0;white-space:normal;overflow-wrap:anywhere;}
+#activity119 #activityTime119{white-space:nowrap;font-variant-numeric:tabular-nums;}
+#activity119 #activityStop119{white-space:normal;min-height:36px;line-height:1.15;}
+@media (max-width:950px) and (orientation:landscape){#activity119 #activityStop119{min-height:44px;}}
+
+/* Clear action status without a new full-screen panel. */
+#game #activity119{width:356px;padding:10px 12px;gap:12px;}
+#game #activity119 .activity119copy small{font-size:10px;letter-spacing:1px;}
+#game #activity119 #activityTitle119{font-size:14px;line-height:1.2;}
+#game #activity119 #activityStage150{font-size:12px;line-height:1.25;}
+#game #activity119 #activityTime119{font-size:14px;}
+#game #activity119 #activityStop119{width:58px;height:40px;font-size:12px;font-weight:bold;}
+@media (max-width:950px) and (orientation:landscape){
+ #game #activity119{width:420px;padding:9px 12px;gap:12px;}
+ #game #activity119 .activity119copy small{font-size:13px;}
+ #game #activity119 #activityTitle119{font-size:18px;}
+ #game #activity119 #activityStage150{font-size:16px;}
+ #game #activity119 #activityTime119{font-size:18px;}
+ #game #activity119 #activityStop119{width:76px;height:60px;font-size:16px;}
+}
+
+/* Beta 491: six primary tiles, compact two-row layout, unchanged portrait shell. */
+#game #modalRoot .phone73overlay .phoneApps491{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin:12px 0!important;}
+#game #modalRoot .phone73overlay .phoneApps491 button{position:relative;min-height:84px!important;padding:7px 3px!important;gap:5px;border-radius:12px;}
+#game #modalRoot .phone73overlay .phoneApps491 button i{width:37px!important;height:37px!important;display:grid;place-items:center;line-height:1;font-size:24px!important;}
+#game #modalRoot .phone73overlay .phoneApps491 .phoneAppLabel376{font-size:13px!important;line-height:1.15;overflow-wrap:normal;word-break:normal;}
+#game #modalRoot .phone73overlay .phoneApps491 button em{position:absolute;top:3px;right:4px;}
+#game #modalRoot .phoneComms491{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 8px;background:#dce7e9;border-radius:9px;}
+#game #modalRoot .phoneComms491 button{min-width:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;padding:7px 2px;min-height:38px;border:1px solid #aebfc2;border-radius:7px;background:#f8f6ee;color:#294b60;font-weight:bold;font-size:12px;}
+#game #modalRoot .phoneComms491 button[aria-pressed=true]{background:#315c75;color:#fff;}
+#game #modalRoot .phoneComms491 b{background:#a82b35;color:white;border-radius:10px;padding:2px 5px;font-size:10px;}
+#game #modalRoot .achievements491{display:flex;flex-direction:column;gap:8px;padding:12px;background:#f7f1e4;color:#284b62;text-align:left;}
+#game #modalRoot .achievements491>*{flex:0 0 auto;min-width:0;}
+#game #modalRoot .achievements491 header{background:#e5eddb;border:1px solid #c8c9a7;border-radius:9px;padding:10px;}
+#game #modalRoot .achievements491 h2{margin:4px 0!important;}
+#game #modalRoot .achievement491{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;border:1px solid #d6c6a9;border-radius:9px;padding:9px;background:#fffdf6;}
+#game #modalRoot .achievement491.earned491{border-color:#7c9f60;background:#eef3df;}
+#game #modalRoot .achievementIcon491{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;background:#dce7e9;font-size:22px;}
+#game #modalRoot .achievement491.earned491 .achievementIcon491{background:#d6e5ad;color:#42662d;}
+#game #modalRoot .achievement491 h3{margin:0;font-size:16px;line-height:1.2;}
+#game #modalRoot .achievement491 p{margin:5px 0;font-size:13px;line-height:1.35;}
+#game #modalRoot .achievement491 small{display:block;color:#567448;font-weight:bold;}
+#game #modalRoot .achievements491 progress{width:100%;height:8px;accent-color:#77974d;}
+#game #modalRoot .achievements491 button{min-height:42px;white-space:normal;}
+@media (max-width:950px) and (orientation:landscape){
+ #game #modalRoot .phone73overlay .phoneApps491 button{min-height:100px!important;}
+ #game #modalRoot .phone73overlay .phoneApps491 button i{width:47px!important;height:47px!important;font-size:30px!important;}
+ #game #modalRoot .phone73overlay .phoneApps491 .phoneAppLabel376{font-size:17px!important;}
+ #game #modalRoot .phoneComms491 button{min-height:55px;font-size:17px;}
+ #game #modalRoot .achievement491{grid-template-columns:48px minmax(0,1fr);padding:11px;}
+ #game #modalRoot .achievementIcon491{width:45px;height:45px;font-size:28px;}
+ #game #modalRoot .achievement491 h3{font-size:22px;}
+ #game #modalRoot .achievement491 p{font-size:18px;}
+ #game #modalRoot .achievement491 small{font-size:17px;}
+ #game #modalRoot .achievements491 button{min-height:58px;font-size:18px;}
+}
+
+#game #modalRoot .phone73overlay .phoneApps491 button i::before{display:none!important;}
+
+/* Beta 492: keep story communication prominent without widening the phone. */
+#game #modalRoot .phone73overlay .phoneStory492{display:flex;align-items:center;text-align:left;gap:8px;width:100%;margin:4px 0 8px;padding:8px;border:1px solid #d5bd85;border-radius:9px;background:#fff2cf;color:#23495e;white-space:normal;min-height:44px;line-height:1.2;flex-shrink:0;}
+#game #modalRoot .phoneStory492>span{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:#a82b35;color:white;font-weight:bold;}
+#game #modalRoot .phoneStory492 small,#game #modalRoot .phoneStory492 b{display:block;overflow-wrap:anywhere;}
+#game #modalRoot .phoneStory492 small{font-size:10px;margin-bottom:3px;}
+#game #modalRoot .phoneStory492 b{font-size:12px;}
+#game #modalRoot .contactHint492{font-size:13px;line-height:1.35;margin:5px 0 9px;white-space:normal;}
+@media (max-width:950px) and (orientation:landscape){#game #modalRoot .phone73overlay .phoneStory492{min-height:64px;padding:8px;}#game #modalRoot .phoneStory492 small{font-size:15px;}#game #modalRoot .phoneStory492 b,#game #modalRoot .contactHint492{font-size:18px;}#game #modalRoot .phoneStory492>span{flex-basis:32px;height:32px;}}
+
+/* Beta 495 – restrained palette refinement; geometry, state highlights and assets unchanged. */
+#game #bottom :is(.dockQuickAction,.dockVisitFriend,.dockFriendSlot),#game #bottom #btnPhone73,#game #bottom .dockActions button{background:linear-gradient(180deg,#fffefa 0%,#f2f7f8 50%,#dce8ee 100%)!important;border-color:#94afbd!important;color:#254d64!important;}
+#game #bottom .dockQuick #questHint:not(.episodeReady300){background:linear-gradient(180deg,#fffdf5,#f4e8d1)!important;border-color:#bca476!important;}
+#game #bottom #questName{color:#31566b!important;}#game #bottom #questAction{color:#334f5e!important;}
+#game #bottom button.questDock377:not(:disabled),#game #bottom #btnRooms.episodeReady300{background:linear-gradient(#fff8d7,#efd078)!important;border-color:#bc8b2f!important;color:#684a16!important;}
+#game #modalRoot .classicReward .rewardsInfo{background:linear-gradient(#fffdf7,#f5eddb);border-color:#c8b28d;}
+#game #modalRoot .classicReward .rewardRow>div{background:linear-gradient(#fffefa,#edf1e8);border-color:#bfc5af;}
+#game #modalRoot .classicReward .speechSmall{color:#2c5369;}
+#game #modalRoot .phone73overlay .phoneApps491 button{background:linear-gradient(160deg,#ffffff22,#10283a38);border-color:#cfdfeb70;color:#fff;}
+#game #modalRoot .phone73overlay .phoneApps491 button i{border-color:#f7ecd5!important;background:linear-gradient(#fff6dd,#c8dce2)!important;color:#254d64;}
+#game #modalRoot .phone73overlay .phoneApps491 button:hover{background:#ffffff30;}
+#game #modalRoot .phoneComms491 button:not([aria-pressed=true]){background:#fffaf0;color:#294b60;border-color:#b5c5c6;}
+#game #modalRoot .phoneStory492{background:#fff2cf;border-color:#c7a568;color:#294b60;}
+#game #modalRoot .daily250tile:not(.current){background:linear-gradient(#fdfefe,#e3edf0);border-color:#adc5cf;}
+#game #modalRoot .daily250tile.current{background:linear-gradient(#fffbe4,#e2edc8);border-color:#b68a42;}
+#game #modalRoot .dialog275-panel{border-color:#b9a17c;}
+#game #modalRoot .dialog275-panel p{color:#294759;}
+
+/* Beta 496 – full-bleed touch canvas; cinematic is a separate overlay, not a new game world. */
+#game #help{display:none!important}
+#game.fullMobile496{border:0!important;box-shadow:none!important;border-radius:0!important;outline:0!important;overflow:hidden}
+#game .vhs496{z-index:110;background:#080b10;display:flex;align-items:center;justify-content:center;animation:vhsFade496 .65s ease both}
+.vhsScreen496{position:absolute;inset:0;overflow:hidden;background:#080b10;color:#fff;font-family:Verdana,sans-serif}
+.vhsStill496{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;filter:contrast(1.03) saturate(.91)}
+.vhsScan496{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#00000015 0 1px,transparent 1px 5px),linear-gradient(180deg,#04081066,transparent 20%,transparent 55%,#040810cc)}
+.vhsHeader496{position:absolute;inset:24px 32px auto;display:flex;justify-content:space-between;font: bold 22px monospace;text-shadow:0 2px 3px #000;pointer-events:none}
+.vhsCaption496{position:absolute;left:8%;right:8%;bottom:4%;padding:14px 20px;text-align:center;background:linear-gradient(180deg,#111c2cce,#080e18ee);border:1px solid #aebcc86b;border-radius:12px;box-shadow:0 4px 18px #0008;color:#fff}
+.vhsCaption496 small{font-size:17px;color:#d4e4ef;font-weight:bold}.vhsCaption496 p{font-size:25px;line-height:1.35;margin:8px 0 12px;color:#fff;text-shadow:0 2px 4px #000}.vhsCaption496 button{min-width:220px;min-height:50px;font-size:17px;white-space:normal}
+@media (pointer:coarse) and (orientation:landscape){.vhsCaption496{bottom:3%;padding:12px 18px}.vhsCaption496 button{min-height:var(--storyTouch293,76px);font-size:23px}.vhsCaption496 p{font-size:27px}}
+@keyframes vhsFade496{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#game .vhs496{animation:none}}
+
+/* Beta 496a: no decorative frame on touch devices; preserve the original 16:9 playable area. */
+#shell.mobileFit496a{background:#17252b}
+#game.fullMobile496{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important}

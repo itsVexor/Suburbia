@@ -3325,13 +3325,14 @@ function proofHand336(x,y,angle,shadow=false){ctx.save();ctx.translate(x,y);ctx.
 function policeRoad337(x){return {x,y:530.4+x*.52};}
 function drawPoliceProof336(t,gender=state.player.gender){const second=t>=3.15,local=second?t-3.15:t;const reduced=reducedMotion263.matches;const shift=reduced?0:Math.min(1,local/3)*8;const car=policeRoad337(230);ctx.save();ctx.translate(0,-shift*.2);drawWorld();drawPoliceCarAt(car.x,car.y,190);ctx.restore();rect(ctx,0,0,W,H,'rgba(22,34,41,.22)');
  const female=Number(gender)===1,key=female?'female':'male',officer=proofImages336[second?'read':'receive'],player=proofImages336[second?key:key+'Talk'];
- const ready=img=>img?.complete&&img.naturalWidth;
+ const ready=img=>img?.complete&&img.naturalWidth,L=s=>window.SRLocale474?.display(s)??s;
  const px=female?185:179,py=52,ph=900,pw=ph*800/1536;
  const oh=910,ow=ready(officer)?oh*officer.naturalWidth/officer.naturalHeight:420,ox=second?750:590,oy=35;
  if(ready(player))ctx.drawImage(player,px,py,pw,ph);
  if(ready(officer))ctx.drawImage(officer,ox-shift,oy,ow,oh);
  if(!second){const paper={x:ox+55-shift,y:oy+oh*.342,a:-.22};proofPaper336(paper.x,paper.y,paper.a);}
- const vignette=ctx.createLinearGradient(0,H-170,0,H);vignette.addColorStop(0,'rgba(8,15,22,0)');vignette.addColorStop(1,'rgba(8,15,22,.95)');ctx.fillStyle=vignette;ctx.fillRect(0,H-170,W,170);rect(ctx,0,0,W,30,'#101820');rect(ctx,0,H-26,W,26,'#101820');text(ctx,second?'POLICE OFFICER':'YOU',W/2,H-91,14,'#e4c995');text(ctx,second?'The papers are in order. You may stay.':'Here is the deed. My uncle James left me this house.',W/2,H-58,20,'#fff6e3');
+ const speaker=L(second?'POLICE OFFICER':'YOU'),lineText=L(second?'The papers are in order. You may stay.':'Here is the deed. My uncle James left me this house.');
+ const vignette=ctx.createLinearGradient(0,H-190,0,H);vignette.addColorStop(0,'rgba(8,15,22,0)');vignette.addColorStop(1,'rgba(8,15,22,.96)');ctx.fillStyle=vignette;ctx.fillRect(0,H-190,W,190);rect(ctx,0,0,W,30,'#101820');rect(ctx,0,H-34,W,34,'#101820');rect(ctx,W/2-430,H-162,860,74,'rgba(7,12,18,.86)');text(ctx,speaker,W/2,H-137,15,'#e4c995');text(ctx,lineText,W/2,H-110,20,'#fff6e3');
  const fade=second?Math.max(1-smooth01(local/.28),smooth01(clamp01((local-2.85)/.60))):Math.max(1-smooth01(t/.45),smooth01(clamp01((t-2.90)/.25)));if(fade>0)rect(ctx,0,0,W,H,`rgba(5,9,13,${fade})`);
 }
 function drawPoliceDeparture(){const t=policeExit.elapsed,proof=!!policeExit.proof336;if(proof&&t<6.6){drawPoliceProof336(t,policeExit.gender);return;}const local=t-(proof?6.6:0),m=policeDeparturePose336(t,proof);const pan=smooth01(local/.9)*(1-smooth01((local-4.1)/1.8));ctx.save();ctx.translate(-30*pan,-24*pan);ctx.scale(1+.12*pan,1+.12*pan);drawWorld();const car=policeRoad337(230-760*m.drive);drawPoliceCarAt(car.x,car.y,190);if(m.opacity>0)drawPoliceOfficerAt(m.x,m.y,m.run<.015?'idle':'run',m.opacity,-1,m.stride);ctx.restore();rect(ctx,0,0,W,29,'rgba(5,8,12,.94)');rect(ctx,0,H-34,W,34,'rgba(5,8,12,.94)');if(proof&&local<.65)rect(ctx,0,0,W,H,`rgba(5,9,13,${1-smooth01(local/.65)})`);}
@@ -3358,7 +3359,7 @@ function drawPoliceArrival(){
  }
  ctx.restore();
  ctx.fillStyle='rgba(5,8,12,.94)';ctx.fillRect(0,0,W,29);ctx.fillRect(0,H-34,W,34);
- if(t>5.4)text(ctx,'A POLICE OFFICER HAS ARRIVED!',W/2,80,21,'#fcf2db');
+ if(t>5.4){rect(ctx,W/2-360,H-162,720,70,'rgba(7,12,18,.86)');text(ctx,'POLICE OFFICER',W/2,H-137,15,'#e4c995');text(ctx,'Stop! Put your hands on the police car.',W/2,H-110,20,'#fff6e3');}
 }
 
 // Episode 4 — brief optional cat encounter with animated limbs, percussion and escape.
@@ -6411,7 +6412,8 @@ if(hoveredHotspot&&!overlay&&!placing&&!interaction){const h=hoveredHotspot,puls
   ctx.shadowBlur=0;
   if(h.kind!=='storyPerson138'){
   const labels={weed:'MOW GRASS',litter:'CLEAN UP',stone:'DIG UP',tape:'REMOVE TAPE','packed-furniture':'UNPACK',unpack:'UNPACK','old-box':'OPEN BOX',cat:'SCARE CAT',natalie:'CHAT','police-car':'QUEST','police-officer':'QUEST','repair-sink':'REPAIR','repair-toilet':'REPAIR',evidence:'EXAMINE',fence:'FENCE'};
-  const label=h.label||labels[h.kind]||(h.kind.startsWith('kitchen-')?'REPAIR':'OPTIONS');
+  const rawLabel=h.label||labels[h.kind]||(h.kind.startsWith('kitchen-')?'REPAIR':'OPTIONS');
+  const label=window.SRLocale474?.display(rawLabel)??rawLabel;
   const energy=h.cost?'  −'+h.cost+' ⚡':'', title=label+energy, bw=Math.max(62,title.length*6.5+18), bx=Math.max(8,Math.min(W-bw-8,h.x-bw/2)),by=Math.max(49,h.y-h.labelOffset-13);
   const enough=!h.cost||state.energy>=h.cost;
   ctx.beginPath();ctx.roundRect(bx,by,bw,26,8);ctx.fillStyle=enough?'#fffdf0':'#ffe5df';ctx.fill();ctx.strokeStyle=enough?'#92bd9a':'#ca7364';ctx.lineWidth=1.6;ctx.stroke();
@@ -6765,7 +6767,7 @@ function showLevelUp(level,gained=1){
  const previous=levelNotice270?.owner===state&&!el.classList.contains('hidden')?levelNotice270.gained:0;
  const total=previous+gained;levelNotice270={owner:state,gained:total};
  el.innerHTML=`<div class="levelCard" role="dialog" aria-modal="true" aria-label="Level ${level} unlocked">
-  <div class="levelHeader">YOU ARE NOW<br>LEVEL</div>
+  <div class="levelHeader">YOU ARE NOW LEVEL</div>
   <div class="levelNumber">${Number(level)}</div>
   <div class="levelPrize"><span>+${total}</span> <span class="levelGem">♦</span></div>
   <button type="button" id="levelConfirm" class="levelConfirm">OK</button>
@@ -9585,7 +9587,7 @@ function syncHelp326(t){if(t-helpLast326<180)return;helpLast326=t;const game=$('
 function activeEpisode327(){return endObjective416()||finaleObjective415()||ubObjective365()||ubObjective361()||ubObjective356()||ubObjective355()||ubObjective338()||ubObjective335()||ubObjective333()||ubObjective331()||ubObjective329()||ubObjective324()||ubObjective323()||ubObjective321()||ubObjective320()||ubObjective319()||ubObjective316()||ubObjective315()||ubObjective314()||ubObjective313()||ubObjective312()||ubObjective311()||ubObjective310()||ubObjective309()||ubObjective308()||ubObjective307()||ubObjective305();}
 function clue327(){if(inStation362())return null;if(inCrime357())return null;
  if(state.phase!=='world')return null;
- const marker=(p,label,dy=50)=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{x:p.x,y:p.y-dy,hitX:p.x,hitY:p.y,label}:null;const g424=gather424(),target424=gatherTarget424(g424);if(target424&&homeWorld243())return marker(target424,finaleTask424(g424.step424),target424.guest?105:45);
+ const marker=(p,label,dy=50)=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{x:p.x,y:p.y-dy,hitX:p.x,hitY:p.y,label:window.SRLocale474?.display(label)??label}:null;const g424=gather424(),target424=gatherTarget424(g424);if(target424&&homeWorld243())return marker(target424,finaleTask424(g424.step424),target424.guest?105:45);
  if(treeGuideActive330()){const cut=treeState104().stage==='cut';return marker({x:treePoint104.x,y:treePoint104.y-12},cut?(winter106()?'REMOVE LIGHTS & CUT TREE':'CUT DOWN TREE'):'CLEAR THE BRANCHES',cut?95:30);}
  if(state.location==='willow'){
   if(inClub236()){if(questHome344())return null;if(ubClubReady308()||ubClubReady313()){const p=clubP236(11.2,3.85);return marker({x:p.x,y:p.y-40},'TALK TO CRISTIAN AND KURT');}const c=clubData236();if(c?.stage==='after'&&!clubAction236&&!clubMove236&&!clubSelected236){const id=clubGuests236()[0],q=id&&clubGuestPoint236(id);if(q){const p=clubP236(q.u,q.v);return marker({x:p.x,y:p.y-36},'SAY GOODBYE TO '+(CLUB_NAMES236.find(n=>n[0]===id)?.[1]||id).toUpperCase(),60);}}return null;}
